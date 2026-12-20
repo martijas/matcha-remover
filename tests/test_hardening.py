@@ -282,7 +282,7 @@ def test_task_pointing_at_rebuilt_copy(fake, monkeypatch, tmp_path):
     exe = write(fake.users / "kid" / "AppData" / "Roaming" / "Updater" / "upd.exe", packed_pe(seed=12))
     fake.tasks.append(engine.TaskInfo("\\", "BrandNewName", [(str(exe), "")]))
     report = engine.scan()
-    assert "\\BrandNewName" in targets(report, Kind.TASK)
+    assert nc("\\BrandNewName") in targets(report, Kind.TASK)
     assert nc(exe) in found(report)
 
 
@@ -321,12 +321,18 @@ def test_startup_folder_copy_and_shortcut(known):
 
 # ---------------------------------------------------- services / drivers ---
 
+# On Windows the pytest temp folder is itself inside a user profile (AppData\Local\Temp),
+# so a "legitimate" driver must point at the real Windows folder there.
+GOOD_DRIVER = os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "System32", "drivers", "good.sys")
+
+
 def test_services_and_driver_leftovers(known, monkeypatch):
     drv_known = write(known.users / "kid" / "AppData" / "Local" / "Temp" / "abc.sys", STAND_IN)
     S = engine.ServiceInfo
     services = [S("abcdrv", "\\??\\" + str(drv_known), 1, 3),
                 S("oddrv", str(known.users / "kid" / "AppData" / "Local" / "Temp" / "gone.sys"), 1, 3),
-                S("good", str(known.tmp / "Windows" / "System32" / "drivers" / "good.sys"), 1, 0)]
+                S("good", GOOD_DRIVER if engine.IS_WINDOWS
+                  else str(known.tmp / "Windows" / "System32" / "drivers" / "good.sys"), 1, 0)]
     monkeypatch.setattr(engine, "_query_services", lambda: services)
     removed = []
     monkeypatch.setattr(engine, "_delete_service", lambda n: (removed.append(n) or (True, "")))

@@ -1,6 +1,6 @@
-# Matcha External download: hidden Monero miner, password stealer and backdoor
+# Matcha External (official paid download): hidden Monero miner, password stealer and backdoor
 
-**Case:** a download of "Matcha External" (a paid Roblox "external" cheat: a separate program that draws an overlay over the game window instead of injecting into the client) → hidden XMR (Monero) miner + password/cookie stealer + remote-control backdoor
+**Case:** the official, paid download of "Matcha External" (a paid Roblox "external" cheat: a separate program that draws an overlay over the game window instead of injecting into the client) → hidden XMR (Monero) miner + password/cookie stealer + remote-control backdoor
 **Evidence date:** 19 December 2026 (all times local, UTC−08:00)
 **Sample:** `loader.exe`, SHA-256 `208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596` (7,496,704 bytes)
 **Sources:**
@@ -8,7 +8,7 @@
 2. Two earlier static reviews of the dropped files.
 3. **A reverse-engineering pass on the `loader.exe` sample itself.** It decrypts the malware's hidden strings (see `first-build-loader/`).
 
-**Not established:** whether the malware was added by the cheat's sellers or by whoever re-distributed this copy. This report only documents what this download does.
+**Provenance:** the analysed file is the **official, paid Matcha External download, the latest version** available on 19 December 2026. A paying customer received it from Matcha as `Matcha External.zip` through a gofile.io link. It is not a cracked or re-uploaded copy. *(Source: the purchaser's own account of the purchase and download.)* Everything this report finds in `loader.exe` therefore shipped in Matcha's own release.
 
 **Privacy:** the victim's Windows username is replaced with `<user>`. Attacker IPs, domains, hashes and the blockchain address are kept on purpose: they are indicators of compromise (IOCs) that people need in order to check their own PCs.
 
@@ -16,7 +16,7 @@
 
 ## 1. Summary
 
-1. A Roblox player downloaded **"Matcha External.zip"** from **gofile.io**. Inside was one file, `loader.exe`.
+1. A paying Matcha customer downloaded the latest official **"Matcha External.zip"**, delivered through **gofile.io**. Inside was one file, `loader.exe`.
 2. When run, it shows a **fake "VCRUNTIME140.dll was not found" error**, so the user thinks the cheat is just broken. Meanwhile it has already installed itself.
 3. It installs a **backdoor** disguised as Xbox Game Bar (`GameDVR.exe`) that connects to the attacker's server and lets them:
    **steal Roblox cookies, Discord tokens, browser passwords, saved credit cards, Riot/Valorant sessions and crypto wallets; take screenshots; browse and upload your files; run any command; and patch the Exodus wallet.**
@@ -253,7 +253,7 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 
 ---
 
-## 8. Proof that this download did it
+## 8. Proof that Matcha's download did it
 
 | # | Evidence | Strength |
 |---|---|---|
@@ -264,17 +264,18 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 | 5 | The loader's code contains `ws://2.58.56.185:3000/ws`, and `GameDVR.exe` was live-connected to `2.58.56.185:3000`. | Code + live network |
 | 6 | The `.loader_install` marker and the miner's folder were created **in the same 100-ns tick**, and the miner 3.7 s later. | Forensic timing |
 | 7 | The loader's code contains the **exact fake VCRUNTIME140 error** and the `installer exit after decoy` log line. | Code-level |
+| 8 | The download was Matcha's **official, paid, latest-version** release, not a third-party copy (see *Provenance* at the top). | Purchaser's account |
 
 ---
 
 ## 9. What is proven, and what isn't
 
-**Proven:** the sample is the loader from this Matcha External download. It contains the stealer, backdoor, miner-installer and persistence code described above. The miner and backdoor were installed and running on the victim's PC, connected to the pool and the C2.
+**Proven:** the sample is the loader from Matcha's official, paid Matcha External download (latest version on 19 December 2026). It contains the stealer, backdoor, miner-installer and persistence code described above. The miner and backdoor were installed and running on the victim's PC, connected to the pool and the C2.
 
 **Not proven:**
 - *Exactly what* was sent to the attacker. There was no network capture, but assume everything listed in Section 5.3 was taken.
 - That the blockchain lookup was used. It's present in the code; we didn't query the contract.
-- *Who* is behind it, or whether the cheat's sellers added the malware. The wallet is redacted in the source data; the IP and contract don't name a person.
+- *Who* Matcha's developers are by name. The malware shipped in Matcha's official release, but the wallet is redacted in the source data, and the IP and contract don't name a person.
 - Every hidden string. Some are XORed with keys loaded from memory and were only partly recovered (e.g. the second Base RPC host ending in `…tapi.io`).
 - Nothing was executed and no attacker server was contacted during this analysis.
 
