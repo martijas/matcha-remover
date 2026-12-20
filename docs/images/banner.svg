@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Matcha Remover: removes the fake Matcha External Roblox cheat">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2e17"/>
+      <stop offset="1" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2ea043"/><stop offset="1" stop-color="#116329"/>
+    </linearGradient>
+    <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d4ecb4"/><stop offset="1" stop-color="#9ccc65"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#dots)"/>
+  <!-- big faded leaves -->
+  <path d="M1060 -40 C1260 -60 1320 90 1270 230 C1140 236 1030 140 1060 -40 Z" fill="#9ccc65" opacity="0.08"/>
+  <path d="M960 300 C1060 290 1100 360 1080 430 C1010 432 950 380 960 300 Z" fill="#9ccc65" opacity="0.06"/>
+  <!-- logo -->
+  <g transform="translate(90 72) scale(1)">
+    <path d="M128 14 L222 48 V120 C222 180 182 222 128 242 C74 222 34 180 34 120 V48 Z" fill="#06200d"/>
+    <path d="M128 28 L208 57 V120 C208 172 174 208 128 226 C82 208 48 172 48 120 V57 Z" fill="url(#sh)"/>
+    <path d="M150 50 C194 46 208 78 198 110 C170 112 146 92 150 50 Z" fill="url(#lf)"/>
+    <path d="M152 54 C166 74 180 92 198 110" stroke="#5a8f2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M80 132 L114 166 L178 100" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="372" y="178" font-size="82" font-weight="800" fill="#ffffff" letter-spacing="-1.5">Matcha Remover</text>
+    <text x="376" y="232" font-size="28" fill="#c8e6c9">Finds and removes the fake “Matcha External” Roblox cheat.</text>
+    <!-- pills -->
+    <g font-size="21" font-weight="700">
+      <rect x="376" y="268" width="148" height="42" rx="21" fill="#ffffff" opacity="0.12"/>
+      <text x="450" y="296" text-anchor="middle" fill="#ffffff">Free</text>
+      <rect x="536" y="268" width="196" height="42" rx="21" fill="#ffffff" opacity="0.12"/>
+      <text x="634" y="296" text-anchor="middle" fill="#ffffff">Open source</text>
+      <rect x="744" y="268" width="196" height="42" rx="21" fill="#ffffff" opacity="0.12"/>
+      <text x="842" y="296" text-anchor="middle" fill="#ffffff">3 clicks</text>
+      <rect x="952" y="268" width="196" height="42" rx="21" fill="#ffffff" opacity="0.12"/>
+      <text x="1050" y="296" text-anchor="middle" fill="#ffffff">No install</text>
+    </g>
+  </g>
+</svg>

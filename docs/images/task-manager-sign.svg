@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Warning sign: in Task Manager, Notepad uses a lot of CPU even though you did not open it">
+  <defs>
+    <filter id="sd" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <g filter="url(#sd)"><rect x="20" y="16" width="860" height="262" rx="12" fill="#ffffff"/></g>
+    <!-- title bar -->
+    <rect x="20" y="16" width="860" height="44" rx="12" fill="#f3f3f3"/>
+    <rect x="20" y="40" width="860" height="20" fill="#f3f3f3"/>
+    <text x="44" y="44" font-size="15" fill="#1f2328">Task Manager</text>
+    <text x="760" y="44" font-size="15" fill="#57606a">—    ☐    ✕</text>
+    <!-- header -->
+    <g font-size="13" fill="#57606a">
+      <text x="44" y="88">Name</text>
+      <text x="520" y="88" text-anchor="end">Status</text>
+      <text x="640" y="88" text-anchor="end">CPU</text>
+      <text x="760" y="88" text-anchor="end">Memory</text>
+      <text x="850" y="88" text-anchor="end">Power usage</text>
+    </g>
+    <line x1="40" y1="100" x2="860" y2="100" stroke="#e5e5e5"/>
+    <!-- rows -->
+    <g font-size="15" fill="#1f2328">
+      <rect x="560" y="106" width="96" height="38" fill="#fff4ce"/>
+      <rect x="40" y="148" width="820" height="44" rx="4" fill="#ffd8d3"/>
+      <rect x="560" y="148" width="96" height="44" fill="#ff9e8f"/>
+      <rect x="40" y="196" width="820" height="38" fill="#ffffff"/>
+      <rect x="560" y="196" width="96" height="38" fill="#fffbe8"/>
+
+      <rect x="50" y="115" width="18" height="18" rx="3" fill="#00a2ed"/>
+      <text x="80" y="130">Roblox</text>
+      <text x="640" y="130" text-anchor="end">21.8%</text>
+      <text x="760" y="130" text-anchor="end">1,240 MB</text>
+      <text x="850" y="130" text-anchor="end">Moderate</text>
+
+      <rect x="50" y="160" width="18" height="20" rx="2" fill="#4cc2ff"/>
+      <rect x="54" y="166" width="10" height="2" fill="#fff"/><rect x="54" y="171" width="10" height="2" fill="#fff"/>
+      <text x="80" y="176" font-weight="700">Notepad</text>
+      <text x="520" y="176" text-anchor="end" fill="#57606a" font-size="13">(you didn’t open it)</text>
+      <text x="640" y="176" text-anchor="end" font-weight="800" fill="#a40e26">88.9%</text>
+      <text x="760" y="176" text-anchor="end">2,386 MB</text>
+      <text x="850" y="176" text-anchor="end" font-weight="700" fill="#a40e26">Very high</text>
+
+      <rect x="50" y="206" width="18" height="18" rx="9" fill="#5865f2"/>
+      <text x="80" y="221">Discord</text>
+      <text x="640" y="221" text-anchor="end">0.4%</text>
+      <text x="760" y="221" text-anchor="end">310 MB</text>
+      <text x="850" y="221" text-anchor="end">Very low</text>
+    </g>
+    <text x="44" y="262" font-size="13" fill="#57606a">Illustration based on a real infected PC: the hidden miner used about 3.5 of 4 CPU cores while posing as Notepad.</text>
+  </g>
+</svg>

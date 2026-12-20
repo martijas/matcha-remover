@@ -1,53 +1,119 @@
-# Matcha Remover
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Matcha Remover: finds and removes the fake Matcha External Roblox cheat" width="100%">
+</p>
 
-**A free, open-source tool that removes the "Matcha External" malware from Windows PCs.**
+<p align="center">
+  <a href="https://github.com/martijas/matcha-remover/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/martijas/matcha-remover?style=for-the-badge&color=1a7f37&label=download"></a>
+  <a href="https://github.com/martijas/matcha-remover/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/martijas/matcha-remover/build.yml?style=for-the-badge&label=build"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0b5cad?style=for-the-badge"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/for-Windows-0078d4?style=for-the-badge">
+</p>
 
-No command line. Download it, double-click it, press **Scan my PC**, then **Remove everything**.
+<h3 align="center">Ran “Matcha External”? Your PC is probably infected.<br>This free tool removes it in three clicks. No command line.</h3>
+
+<p align="center">
+  <a href="https://github.com/martijas/matcha-remover/releases/latest/download/MatchaRemover.exe">
+    <img alt="Download MatchaRemover.exe" src="https://img.shields.io/badge/%E2%AC%87%20%20Download-MatchaRemover.exe-1a7f37?style=for-the-badge&labelColor=116329" height="44">
+  </a>
+</p>
+
+<p align="center">
+  <img src="docs/images/three-steps.png" alt="Step 1: Scan my PC. Step 2: Remove everything. Step 3: Protect your accounts." width="100%">
+</p>
 
 ---
 
-## What is Matcha?
+## 🍵 What is Matcha?
 
-"Matcha External" pretends to be a free Roblox cheat (an "external"). It is
-actually malware. When you run its `loader.exe`, it secretly installs **two** things:
+“Matcha External” pretends to be a free Roblox cheat (an “external”). It is
+actually **malware**. When you run its `loader.exe`, it secretly installs **two** things:
+
+<p align="center">
+  <img src="docs/images/how-matcha-works.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
+</p>
 
 1. **A password stealer with remote control.** It steals your Roblox login,
    your Discord login, passwords and cards saved in your browser, and crypto
    wallets. The attacker can also see your screen and run commands on your PC.
 2. **A hidden crypto miner.** It uses your PC to make money for the attacker,
    which makes your PC slow, hot and loud. It hides inside Notepad so Task
-   Manager just says "Notepad".
+   Manager just says “Notepad”.
 
-## Am I infected?
+## 🔍 Am I infected?
 
-You might be if **you ran "Matcha External"** or a `loader.exe` from it, and:
+You might be if **you ran “Matcha External”** or a `loader.exe` from it, and:
 
-- **Notepad is using a lot of CPU** in Task Manager (often 30% or more), even
-  though you didn't open Notepad. Real Notepad uses almost nothing.
-- Your PC got **slow, hot or loud** for no reason, even when you're not playing.
-- There is a hidden file called **`msedgewebview2.exe`** inside
-  `AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\`.
-  (The *real* Microsoft Edge WebView lives in `C:\Program Files (x86)`, not in AppData.)
-- There is a file called **`GameDVR.exe`** inside `AppData\Local\Microsoft\GameDVR\`.
-- Your Roblox or Discord account suddenly logged out, traded items, or sent
-  messages you didn't send.
+**🔥 Notepad is using a lot of CPU in Task Manager** (often 30% or more), even
+though you didn’t open Notepad. Real Notepad uses almost nothing.
 
-Not sure? Just run Matcha Remover. The scan only **looks**; it doesn't delete
-anything until you click Remove.
+<p align="center">
+  <img src="docs/images/task-manager-sign.svg" alt="Task Manager showing Notepad using 88.9% CPU and very high power usage, even though it was never opened" width="85%">
+</p>
 
-## How to use it
+**🕵️ There is a fake `msedgewebview2.exe` in AppData.** The real Microsoft Edge
+WebView lives in `C:\Program Files (x86)`, never in your user folder:
 
-1. Go to the [**Releases**](https://github.com/martijas/matcha-remover/releases)
+<p align="center">
+  <img src="docs/images/real-vs-fake.svg" alt="Real Edge WebView: C:\Program Files (x86)\Microsoft\EdgeWebView. Fake one from Matcha: C:\Users\you\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92" width="90%">
+</p>
+
+Other signs:
+
+- 🐢 Your PC got **slow, hot or loud** for no reason, even when you’re not playing.
+- 📁 There is a file called **`GameDVR.exe`** inside `AppData\Local\Microsoft\GameDVR\`.
+- 🚨 Your Roblox or Discord account suddenly logged out, traded items, or sent
+  messages you didn’t send.
+
+> [!TIP]
+> **Not sure? Just run Matcha Remover.** The scan only **looks**; it doesn’t
+> delete anything until you click Remove.
+
+## 🛡️ How to use it
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+1. Go to the [**Releases**](https://github.com/martijas/matcha-remover/releases/latest)
    page and download **`MatchaRemover.exe`**. Only download it from there.
 2. **Double-click** `MatchaRemover.exe`.
-3. Windows asks *"Do you want to allow this app to make changes?"* Click **Yes**.
+3. Windows asks *“Do you want to allow this app to make changes?”* Click **Yes**.
    (It needs admin rights to remove the hidden parts of Matcha.)
 4. Click **Scan my PC** and wait about a minute.
-5. If Matcha is found, click **Remove everything**.
-6. **Restart your PC** if the tool asks you to.
-7. **Protect your accounts** (very important, see below).
 
-### "Windows protected your PC"?
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/screen-welcome.png" alt="Matcha Remover welcome screen with a big green Scan my PC button">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+5. If Matcha is found, the window turns red and lists what it found.
+   Click **Remove everything**.
+
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/screen-found.png" alt="Results screen: Matcha was found on your PC, with a list of 7 items and a Remove everything button">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+6. **Restart your PC** if the tool asks you to.
+7. Click **Next: protect your accounts** and follow the steps
+   (very important, see [below](#-after-removing-protect-your-accounts)).
+
+</td>
+<td width="50%" valign="top">
+<img src="docs/images/screen-removed.png" alt="Done screen: Matcha has been removed, every item marked Removed">
+</td>
+</tr>
+</table>
+
+<sub>Screenshots show the real app with example scan results.</sub>
+
+### 🟦 “Windows protected your PC”?
 
 Windows might show a blue box that says **"Windows protected your PC"**
 (this is called SmartScreen). Click **More info**, then **Run anyway**.
@@ -74,11 +140,16 @@ The long code it shows must match the one in `SHA256SUMS.txt` (upper/lower
 case doesn't matter). If it doesn't match, **don't run it**; download it again
 from the Releases page.
 
-## After removing: protect your accounts
+## 🔐 After removing: protect your accounts
 
-**Removing Matcha does not un-steal anything.** Whatever it took before you
-removed it is already with the attacker. Do these steps **on a different
-device** (your phone or a family member's computer), starting today:
+<p align="center">
+  <img src="docs/images/screen-protect.png" alt="The protect your accounts screen: lists what Matcha could have taken and what to do on a different device" width="70%">
+</p>
+
+> [!IMPORTANT]
+> **Removing Matcha does not un-steal anything.** Whatever it took before you
+> removed it is already with the attacker. Do these steps **on a different
+> device** (your phone or a family member's computer), starting today:
 
 1. **Email:** change your email password first, then turn on 2-step verification (2FA).
 2. **Roblox:** Settings → Security → **"Log out of all other sessions"**, then change your password.
@@ -90,14 +161,15 @@ device** (your phone or a family member's computer), starting today:
 6. **Crypto:** make a **new** wallet on a clean device and move everything to it.
 7. **Riot Games (Valorant / League):** change your password.
 
-**For 100% safety, reinstall Windows.** Matcha's remote-control part could run
-*any* command the attacker wanted. Matcha Remover removes everything we know
-about, but nobody can promise nothing else was added. Back up your files
-(photos, schoolwork, not programs) and reinstall Windows; ask an adult to help.
+> [!CAUTION]
+> **For 100% safety, reinstall Windows.** Matcha's remote-control part could run
+> *any* command the attacker wanted. Matcha Remover removes everything we know
+> about, but nobody can promise nothing else was added. Back up your files
+> (photos, schoolwork, not programs) and reinstall Windows; ask an adult to help.
 
 ---
 
-## For parents, techs and the curious
+## 🧰 For parents, techs and the curious
 
 ### What the tool changes
 
@@ -167,6 +239,9 @@ runs the tests and publishes `SHA256SUMS.txt`.
 
 ### Technical indicators
 
+<details>
+<summary><b>Hashes, paths, persistence and network indicators</b> (click to expand)</summary>
+
 All values live in [`matcha_remover/indicators.py`](matcha_remover/indicators.py).
 
 **SHA-256 hashes**
@@ -216,6 +291,8 @@ and being unsigned. The agent holds the mutex `Local\TaskHostWindow`.
 **Hollowing targets:** the miner injects itself into `notepad.exe` or
 `RuntimeBroker.exe`.
 
+</details>
+
 ### The investigation
 
 For how every indicator was found, the timeline and the evidence, see the
@@ -228,6 +305,8 @@ Matcha Remover is provided as-is, without warranty. It removes the Matcha
 variants we know about. It is not a full antivirus; keep Windows Security
 turned on. If in doubt, reinstall Windows.
 
-## License
+## 📄 License
 
 [MIT](LICENSE) © 2026 Matcha Remover contributors
+
+<p align="center"><br><img src="docs/images/logo.svg" alt="" width="72"><br><sub>Made by volunteers to help Roblox players. Stay safe out there. 🍵</sub></p>
