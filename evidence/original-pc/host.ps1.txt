@@ -1,0 +1,30 @@
+$pat='xmrig|xmr-stak|nanominer|unmineable|nicehash|moneroocean|stratum|supportxmr|hashvault|c3pool|cryptonight|gminer|lolminer'
+Get-Date -Format o
+$p=Get-CimInstance Win32_Process -ErrorAction Stop
+"Processes inspected $($p.Count)"
+$m=$p | Where-Object {($_.Name+' '+$_.ExecutablePath) -match $pat}
+"Matching processes $(@($m).Count)"
+$m | Select-Object Name,ProcessId,ParentProcessId,ExecutablePath | Format-List
+'Top CPU seconds in ~5 seconds'
+$x=@{}; Get-Process | ForEach-Object {$x[$_.Id]=$_.CPU};Start-Sleep -Seconds 5
+Get-Process | Where-Object {$x.ContainsKey($_.Id) -and $_.Id -gt 0} | Select-Object Name,Id,@{n='Delta';e={[math]::Round($_.CPU-$x[$_.Id],2)}} | Sort-Object Delta -Descending | Select-Object -First 8 | Format-Table
+$t=Get-NetTCPConnection -State Established
+"Established TCP total $($t.Count). Matching PIDs or selected pool ports"
+$t | Where-Object {$_.OwningProcess -in $m.ProcessId -or $_.RemotePort -in 3333,4444,5555,7777,14444,14433} | Select-Object OwningProcess,RemoteAddress,RemotePort | Format-Table
+$d=Get-DnsClientCache
+"DNS cache entries $($d.Count). Matching names"
+$d | Where-Object {$_.Entry -match $pat} | Select-Object -ExpandProperty Entry -Unique
+$a=Get-ScheduledTask
+"Scheduled tasks $($a.Count). Matching names or actions"
+$a | Where-Object {($_.TaskName+' '+$_.Actions.Execute+' '+$_.Actions.Arguments) -match $pat} | Select-Object TaskName
+$s=Get-CimInstance Win32_Service
+"Services $($s.Count). Matching paths"
+$s | Where-Object PathName -match $pat | Select-Object Name
+'Run and RunOnce matches'
+foreach($h in 'HKCU:\Software','HKLM:\Software','HKLM:\SOFTWARE\WOW6432Node'){foreach($k in 'Run','RunOnce'){
+$key="$h\Microsoft\Windows\CurrentVersion\$k"
+if(Test-Path $key){(Get-ItemProperty $key).PSObject.Properties | Where-Object {($_.Name+' '+$_.Value) -match $pat} | Select-Object Name}}}
+'Startup folder name matches'
+Get-ChildItem ([Environment]::GetFolderPath('Startup')),([Environment]::GetFolderPath('CommonStartup')) | Where-Object Name -match $pat | Select-Object Name
+'Prefetch matches'
+Get-ChildItem "$env:windir\Prefetch" | Where-Object Name -match $pat | Select-Object Name,LastWriteTime

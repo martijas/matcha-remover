@@ -1,0 +1,39 @@
+﻿Image,Area,String,Encoding,Count,First offset
+Desktop loader,raw,cryptunprotectdata,ascii,1,7118224
+Desktop loader,raw,bitblt,ascii,1,7119438
+Desktop loader,raw,shellexecute,ascii,2,7119550
+Desktop loader,raw,ncryptdecrypt,ascii,2,5791237
+Desktop loader,raw,getcursorinfo,ascii,1,7119342
+Desktop loader,raw,regsetvalue,ascii,1,7118836
+Desktop loader,raw,taskhostw.exe,utf-16le,1,7434308
+GameDVR,raw,cryptunprotectdata,ascii,1,7630736
+GameDVR,raw,getclipboarddata,ascii,1,7631970
+GameDVR,raw,bitblt,ascii,1,7632226
+GameDVR,raw,shellexecute,ascii,2,7632338
+GameDVR,raw,clipboard,ascii,3,7631940
+GameDVR,raw,ncryptdecrypt,ascii,2,6176709
+GameDVR,raw,getcursorinfo,ascii,1,7632130
+GameDVR,raw,regsetvalue,ascii,1,7631496
+GameDVR,raw,taskhostw.exe,utf-16le,1,7990852
+AppData WebView,raw,pool.supportxmr.com,ascii,1,1390765
+AppData WebView,raw,stratum+,ascii,14,6834936
+AppData WebView,raw,xmrig,ascii,177,6915667
+AppData WebView,raw,xmrig,utf-16le,5,8071936
+AppData WebView,raw,randomx,ascii,583,1556305
+AppData WebView,raw,cryptonight,ascii,46,7450832
+AppData WebView,raw,mining_url,ascii,2,1390752
+AppData WebView,raw,rvn.2miners.com,ascii,1,1391054
+AppData WebView,raw,notepad.exe,utf-16le,1,1300800
+AppData WebView,raw,powershell.exe,utf-16le,2,1303166
+AppData WebView,raw,cmd.exe,utf-16le,2,1300988
+AppData WebView,raw,127.0.0.1,ascii,2,7466393
+AppData WebView,raw,ncryptdecrypt,ascii,1,6215645
+AppData WebView,raw,taskhostw.exe,utf-16le,1,1301174
+AppData WebView / resource 1555592,raw,stratum+,ascii,4,5279344
+AppData WebView / resource 1555592,raw,xmrig,ascii,177,5360075
+AppData WebView / resource 1555592,raw,xmrig,utf-16le,5,6516344
+AppData WebView / resource 1555592,raw,randomx,ascii,583,713
+AppData WebView / resource 1555592,raw,cryptonight,ascii,46,5895240
+AppData WebView / resource 1555592,raw,127.0.0.1,ascii,2,5910801
+AppData WebView / resource 1555592,raw,ncryptdecrypt,ascii,1,4660053
+AppData WebView / resource 8119432,raw,stratum+,ascii,10,625783

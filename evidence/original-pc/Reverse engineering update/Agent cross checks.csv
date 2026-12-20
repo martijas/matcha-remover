@@ -1,0 +1,7 @@
+﻿Caller file offset,Direct reference file offset,Target file offset,Interpretation
+1693104,1694671,1689264,startup to installation logic
+1693104,1697099,2323744,startup to Roblox session collection routine
+2008496,2008844,1662000,browser categories to collection code
+2293600,2293972,2295824,WebView file handling to startup settings
+2295824,2295849,2297184,shared startup logic to Run entry
+2295824,2295861,2297680,shared startup logic to task name

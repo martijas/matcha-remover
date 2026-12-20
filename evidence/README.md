@@ -18,6 +18,7 @@ database. Security and abuse teams can request a sample as a password-protected 
 | [`provenance/PROVENANCE.md`](provenance/PROVENANCE.md) | A fresh download through the official Matcha Discord app's `/download` command (2026-12-20) is byte-for-byte the analysed file. Includes a redacted screenshot of the official message ("Close anti-virus", "Open with Administrator") |
 | [`blockchain/BASE-CONTRACT.md`](blockchain/BASE-CONTRACT.md) | Read-only check of the Base contract the loader uses as a backup: created 2026-11-07, updated once, still stores the C2 `2.58.56.185:3000`. Script and raw responses included |
 | [`third-party/CORROBORATION.md`](third-party/CORROBORATION.md) | Independent public sources (sandboxes, threat-intel pages, explorer records) that confirm the indicators, plus caveats |
+| [`original-pc/`](original-pc/) | The forensic snapshot from the infected PC on 19 Dec 2026, redacted: the malware's own install log, process and network samples, startup entries, import tables and 13 review slides. Username, SID and anything about another program on the same PC removed |
 | [`second-build/STATIC-ANALYSIS.md`](second-build/STATIC-ANALYSIS.md) | Static analysis of the second, packed build (`loader.zip`): hashes, sections, import fingerprints and what can and cannot be read from it |
 
 ## The two builds
@@ -39,9 +40,8 @@ it. Use them on an isolated machine anyway, as with any malware sample.
 ## What is deliberately left out
 
 - **Malware samples**, for safety.
-- **The raw forensic snapshot of the infected PC** (process lists, screenshots, logs). It contains the victim's
-  personal data. The relevant parts are quoted in the report and the evidence pack with the username replaced by
-  `<user>`.
+- **The unredacted forensic snapshot of the infected PC.** The redacted version is in [`original-pc/`](original-pc/),
+  with the username replaced by `<user>` and entries about an unrelated program on the same PC removed.
 - **The developers' names.** The analysed file is Matcha's own official, paid release (see the provenance note at
   the top of [`REPORT.md`](REPORT.md)), so the malware shipped in Matcha's release. The evidence does not identify
   the people behind Matcha by name.

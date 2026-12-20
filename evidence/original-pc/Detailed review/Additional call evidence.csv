@@ -1,0 +1,16 @@
+﻿Image,Relative call file offset,Import jump file offset,Symbol
+Desktop loader,1545293,4337197,CryptUnprotectData
+Desktop loader,1568964,4337197,CryptUnprotectData
+Desktop loader,1571761,4337197,CryptUnprotectData
+Desktop loader,1572372,4337197,CryptUnprotectData
+Desktop loader,1576439,4337197,CryptUnprotectData
+Desktop loader,1577030,4337197,CryptUnprotectData
+Desktop loader,1593339,4337293,GdipSaveImageToStream
+Desktop loader,1594075,4337251,NCryptDecrypt
+Desktop loader,1594276,4337251,NCryptDecrypt
+Desktop loader,1816181,4337197,CryptUnprotectData
+GameDVR,1642726,4777283,CryptUnprotectData
+GameDVR,1644302,4777367,NCryptDecrypt
+GameDVR,1644571,4777367,NCryptDecrypt
+GameDVR,2057632,4777409,GdipSaveImageToStream
+GameDVR,2358614,4777283,CryptUnprotectData

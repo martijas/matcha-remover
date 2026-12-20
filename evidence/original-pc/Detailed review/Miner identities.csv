@@ -1,0 +1,14 @@
+﻿Image start in outer file,Offset in outer file,Offset in image,Literal,Encoding
+0,1299660,1299660,No hollow target executable found,ascii
+0,1314091,1314091,/api/miners/submit,ascii
+0,1390765,1390765,pool.supportxmr.com:443,ascii
+0,1391054,1391054,rvn.2miners.com:6060,ascii
+0,1300800,1300800,notepad.exe,utf-16le
+1555592,7461256,5905664,XMRig 6.26.0,ascii
+1555592,8071996,6516404,XMRig miner,utf-16le
+1555592,1556304,712,_RANDOMX,ascii
+1555592,6834936,5279344,stratum+tcp://,ascii
+8119432,8746666,627234,"Gamma Rig, Pearl (PRL) GPU miner",ascii
+8119432,8745242,625810,stratum+ssl://,ascii
+8119432,8764251,644819,nvcuda.dll,ascii
+8119432,8763479,644047,CUDA_PATH,ascii

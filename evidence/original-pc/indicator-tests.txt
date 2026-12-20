@@ -1,0 +1,26 @@
+Exact ASCII and UTF16-LE, all single-byte XOR keys incl 0, and standard Base64 prefix of whole 3-byte groups. Offsets decimal. First match per term/encoding. Case sensitive.
+Terms: pool.supportxmr.com, 104.243.43.115, 2.58.56.185, stratum+, xmrig, XMRig, RANDOMX, RandomX, cryptonight, moneroocean, mining_url, notepad.exe, GameDVR.exe, .bootstrap.log, Login Data, Local State, logins.json, key4.db, wallet.dat, Local Storage\leveldb, .ROBLOSECURITY, api/webhooks/, CryptUnprotectData, GetClipboardData, BitBlt, Network\Cookies, FileZilla, discord.com/api, api.telegram.org, GetAsyncKeyState
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+C:\Users\<user>\Desktop\loader.exe bytes=7496704 sha256=208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596
+CryptUnprotectData ascii XOR 0 offset 7118224
+BitBlt ascii XOR 0 offset 7119438
+
+C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe bytes=8057344 sha256=a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9
+CryptUnprotectData ascii XOR 0 offset 7630736
+GetClipboardData ascii XOR 0 offset 7631970
+BitBlt ascii XOR 0 offset 7632226
+
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe bytes=33140224 sha256=e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef
+pool.supportxmr.com ascii XOR 0 offset 1390765
+stratum+ ascii XOR 0 offset 6834936
+xmrig ascii XOR 32 offset 6915667
+xmrig utf16le XOR 0 offset 8071936
+XMRig ascii XOR 0 offset 7459496
+XMRig utf16le XOR 0 offset 8071996
+RANDOMX ascii XOR 0 offset 1556305
+RandomX ascii XOR 0 offset 7464438
+cryptonight ascii XOR 0 offset 7450832
+mining_url ascii XOR 0 offset 1390752
+notepad.exe utf16le XOR 0 offset 1300800

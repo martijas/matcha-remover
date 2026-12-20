@@ -1,0 +1,15 @@
+Process,PID,Elapsed,CPUSeconds,AverageCores,PrivateMB
+Notepad.exe,2820,16.52,58.73,3.555,2386
+RobloxPlayerBeta.exe,19252,16.52,14.44,0.874,4497.6
+msedgewebview2.exe,6340,16.52,0.28,0.017,1688.2
+Notepad.exe,20444,16.52,0.02,0.001,3.3
+GameDVR.exe,14444,16.52,0.02,0.001,7.9
+Notepad.exe,21084,16.52,0,0,3.2
+Notepad.exe,20008,16.52,0,0,3.2
+Notepad.exe,18724,16.52,0,0,3.3
+Notepad.exe,18312,16.52,0,0,3.2
+Notepad.exe,18284,16.52,0,0,3.4
+Notepad.exe,14876,16.52,0,0,3.3
+Notepad.exe,23220,16.52,0,0,3.2
+Notepad.exe,17428,16.52,0,0,102.8
+Notepad.exe,23300,16.52,0,0,3.3

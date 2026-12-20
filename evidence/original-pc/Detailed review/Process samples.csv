@@ -1,0 +1,57 @@
+Time,Name,PID,Parent,Started,TotalCPUSeconds,PrivateBytes,Threads,Path
+2026-12-19T14:36:49.4342779-08:00,msedgewebview2.exe,6340,2156,2026-12-19T09:07:36.4210480-08:00,350.359375,1768763392,1,
+2026-12-19T14:36:49.4342779-08:00,GameDVR.exe,14444,13332,2026-12-19T09:27:52.3138700-08:00,13.859375,8323072,12,
+2026-12-19T14:36:49.4342779-08:00,RobloxPlayerBeta.exe,19252,6776,2026-12-19T09:33:38.9662400-08:00,19316.140625,4727390208,110,C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,18284,15520,2026-12-19T09:48:55.7120090-08:00,2.703125,3596288,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,17428,18284,2026-12-19T09:48:55.7712720-08:00,16.0625,107749376,56,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,18312,16748,2026-12-19T09:52:09.5949920-08:00,2.578125,3362816,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,20008,21196,2026-12-19T09:57:33.1147020-08:00,2.375,3391488,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,18724,11000,2026-12-19T10:19:06.9411540-08:00,2.265625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,21084,4744,2026-12-19T11:01:59.2620060-08:00,1.96875,3375104,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,20444,19700,2026-12-19T11:06:21.2811810-08:00,1.53125,3432448,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,14876,25000,2026-12-19T11:10:58.9855210-08:00,1.875,3436544,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,23220,9060,2026-12-19T11:19:16.6012970-08:00,1.671875,3387392,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,23300,13240,2026-12-19T11:22:05.3204090-08:00,1.515625,3432448,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:49.4342779-08:00,Notepad.exe,2820,6776,2026-12-19T14:24:43.7855440-08:00,2606.15625,2501877760,16,
+2026-12-19T14:36:55.2533268-08:00,msedgewebview2.exe,6340,2156,2026-12-19T09:07:36.4210480-08:00,350.453125,1769226240,1,
+2026-12-19T14:36:55.2533268-08:00,GameDVR.exe,14444,13332,2026-12-19T09:27:52.3138700-08:00,13.875,8323072,12,
+2026-12-19T14:36:55.2533268-08:00,RobloxPlayerBeta.exe,19252,6776,2026-12-19T09:33:38.9662400-08:00,19321.25,4716605440,110,C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,18284,15520,2026-12-19T09:48:55.7120090-08:00,2.703125,3596288,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,17428,18284,2026-12-19T09:48:55.7712720-08:00,16.0625,107749376,56,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,18312,16748,2026-12-19T09:52:09.5949920-08:00,2.578125,3362816,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,20008,21196,2026-12-19T09:57:33.1147020-08:00,2.375,3391488,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,18724,11000,2026-12-19T10:19:06.9411540-08:00,2.265625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,21084,4744,2026-12-19T11:01:59.2620060-08:00,1.96875,3375104,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,20444,19700,2026-12-19T11:06:21.2811810-08:00,1.546875,3432448,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,14876,25000,2026-12-19T11:10:58.9855210-08:00,1.875,3436544,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,23220,9060,2026-12-19T11:19:16.6012970-08:00,1.671875,3391488,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,23300,13240,2026-12-19T11:22:05.3204090-08:00,1.515625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:36:55.2533268-08:00,Notepad.exe,2820,6776,2026-12-19T14:24:43.7855440-08:00,2627.484375,2501877760,16,
+2026-12-19T14:37:00.6127496-08:00,msedgewebview2.exe,6340,2156,2026-12-19T09:07:36.4210480-08:00,350.546875,1769783296,1,
+2026-12-19T14:37:00.6127496-08:00,GameDVR.exe,14444,13332,2026-12-19T09:27:52.3138700-08:00,13.875,8323072,12,
+2026-12-19T14:37:00.6127496-08:00,RobloxPlayerBeta.exe,19252,6776,2026-12-19T09:33:38.9662400-08:00,19325.71875,4716199936,110,C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,18284,15520,2026-12-19T09:48:55.7120090-08:00,2.703125,3596288,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,17428,18284,2026-12-19T09:48:55.7712720-08:00,16.0625,107749376,56,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,18312,16748,2026-12-19T09:52:09.5949920-08:00,2.578125,3362816,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,20008,21196,2026-12-19T09:57:33.1147020-08:00,2.375,3399680,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,18724,11000,2026-12-19T10:19:06.9411540-08:00,2.265625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,21084,4744,2026-12-19T11:01:59.2620060-08:00,1.96875,3375104,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,20444,19700,2026-12-19T11:06:21.2811810-08:00,1.546875,3432448,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,14876,25000,2026-12-19T11:10:58.9855210-08:00,1.875,3436544,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,23220,9060,2026-12-19T11:19:16.6012970-08:00,1.671875,3383296,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,23300,13240,2026-12-19T11:22:05.3204090-08:00,1.515625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:00.6127496-08:00,Notepad.exe,2820,6776,2026-12-19T14:24:43.7855440-08:00,2646.21875,2501877760,16,
+2026-12-19T14:37:05.9559131-08:00,msedgewebview2.exe,6340,2156,2026-12-19T09:07:36.4210480-08:00,350.640625,1770250240,1,
+2026-12-19T14:37:05.9559131-08:00,GameDVR.exe,14444,13332,2026-12-19T09:27:52.3138700-08:00,13.875,8323072,12,
+2026-12-19T14:37:05.9559131-08:00,RobloxPlayerBeta.exe,19252,6776,2026-12-19T09:33:38.9662400-08:00,19330.578125,4716068864,110,C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,18284,15520,2026-12-19T09:48:55.7120090-08:00,2.703125,3600384,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,17428,18284,2026-12-19T09:48:55.7712720-08:00,16.0625,107749376,56,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,18312,16748,2026-12-19T09:52:09.5949920-08:00,2.578125,3362816,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,20008,21196,2026-12-19T09:57:33.1147020-08:00,2.375,3391488,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,18724,11000,2026-12-19T10:19:06.9411540-08:00,2.265625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,21084,4744,2026-12-19T11:01:59.2620060-08:00,1.96875,3375104,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,20444,19700,2026-12-19T11:06:21.2811810-08:00,1.546875,3436544,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,14876,25000,2026-12-19T11:10:58.9855210-08:00,1.875,3444736,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,23220,9060,2026-12-19T11:19:16.6012970-08:00,1.671875,3383296,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,23300,13240,2026-12-19T11:22:05.3204090-08:00,1.515625,3420160,2,C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+2026-12-19T14:37:05.9559131-08:00,Notepad.exe,2820,6776,2026-12-19T14:24:43.7855440-08:00,2664.890625,2501877760,16,

@@ -1,0 +1,15 @@
+﻿Check,Status,What it establishes
+Agent literal recovery,PASS,921 candidate strings in selected sections. Only corroborated or relevant labels retained.
+Roblox session-cookie target,PASS,"Same code range references the platform, session store, session identifier and error handling."
+Direct startup relationship,PASS,"The same startup code has direct calls to installation and the Roblox collection routine, plus two log messages."
+Financial and login collection,PASS,"Cardholder, password, card and browser data markers occur together in one routine."
+Other account and wallet targets,PASS,"Related code groups support browser, file, app and wallet collection intent."
+Agent references exact miner folder and name,PASS,"Version, directory and executable name match the observed file."
+Startup entries related in code,PASS,The same code path links a partial WebView download name and the observed Run value and scheduled task names.
+Registry-writing call site,PASS,A registry write reference occurs in the range naming MicrosoftEdgeWebView.
+Log independently matches hidden messages,PASS,Five message labels match the prior preserved bootstrap log.
+Server corroboration,PASS,The same endpoint occurs in the code and four earlier live observations. No connection made by analysis.
+Separate Matcha archive corroboration,PASS,Roblox session-store label and a call through the Windows data-unprotection import jump occur in one range.
+Matcha reference grouping,PASS,Four recovered labels point to the same browser and payment collection code range in the ZIP member.
+Exact startup task in Matcha archive,PASS,"Full name matched, independent of a generic Microsoft prefix."
+Matcha loader and GameDVR point to identical miner location,PASS,Five exact path components are associated in one Matcha loader function and independently referenced by the agent.

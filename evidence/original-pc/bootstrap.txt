@@ -1,0 +1,116 @@
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Downloads\Matcha External\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+p: start f=0
+p: app missing
+setupPersistence: installer exit after decoy
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Downloads\Matcha External\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing
+AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\<user>\Desktop\loader.exe
+LaunchDetached ok -> C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy
+p: start f=0
+p: app missing

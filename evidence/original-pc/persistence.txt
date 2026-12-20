@@ -1,0 +1,63 @@
+2026-12-19T14:30:01.5391126-08:00
+
+Task       : Host Process for Windows Tasks
+Path       : C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+Registered : 2026-12-19T14:07:53
+LastRun    : 12/19/2026 9:07:36 AM
+Result     : 0
+RunLevel   : Highest
+State      : Ready
+
+Task       : MicrosoftEdgeWebViewUpdate
+Path       : C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe
+Registered : 2026-12-19T14:28:03
+LastRun    : 12/19/2026 9:07:36 AM
+Result     : 0
+RunLevel   : Limited
+State      : Ready
+
+Task       : MicrosoftEdgeWebViewUpdateElevated
+Path       : C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe
+Registered : 2026-12-19T14:28:03
+LastRun    : 12/19/2026 9:07:36 AM
+Result     : 0
+RunLevel   : Highest
+State      : Ready
+
+Task       : MicrosoftEdgeWebViewUpdateMaintenance
+Path       : C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe
+Registered : 2026-12-19T14:28:03
+LastRun    : 12/19/2026 9:13:35 AM
+Result     : 2147946720
+RunLevel   : Limited
+State      : Ready
+
+Task       : WindowsUpdateTask
+Path       : C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe
+Registered : 
+LastRun    : 11/30/1999 12:00:00 AM
+Result     : 267011
+RunLevel   : Highest
+State      : Ready
+
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe
+
+Name            : msedgewebview2.exe
+ProcessId       : 6340
+ParentProcessId : 2156
+ExecutablePath  : 
+CreationDate    : 12/19/2026 9:07:36 AM
+
+
+Name            : GameDVR.exe
+ProcessId       : 14444
+ParentProcessId : 13332
+ExecutablePath  : 
+CreationDate    : 12/19/2026 9:27:52 AM
+
+
+OwningProcess RemoteAddress RemotePort       State
+------------- ------------- ----------       -----
+        14444 0.0.0.0                0       Bound
+        14444 2.58.56.185         3000 Established
+

@@ -1,0 +1,25 @@
+WINDOWS INCIDENT REVIEW   |   19 December 2026   |   Local time UTC-08:00
+
+Treat this computer as compromised. A disguised CPU miner is installed and the observed activity strongly indicates mining. A separate persistent agent has signs of remote control. Credential theft remains possible. No stolen data or transfer of passwords was verified.
+
+Disconnect the PC from the network. From a clean device, secure email and password manager accounts first, then other accounts used here. Change passwords, sign out other sessions and enable multifactor authentication. Preserve this folder privately. For a reliable recovery, back up personal documents only and reinstall Windows from trusted installation media made on a clean PC. Do not restore old executables, scripts or browser profiles. Nothing was removed or disabled during this review.
+
+WHAT LINKS THE FILES
+
+08:47:36   Downloads\Matcha External.zip was created. Its loader.exe has exactly the same SHA-256 as Desktop\loader.exe. Do not run either. See origin.txt.
+08:47:48   The GameDVR bootstrap log was created. It identifies the Matcha External installer and, in subsequent entries, the Desktop loader. It records launching the user-profile GameDVR.exe, persistence, a decoy and successful C2 initialization. See bootstrap.txt. Log lines lack individual timestamps.
+08:47:52   The disguised miner appeared four seconds after log creation. This makes the Matcha package a strong lead. We have no direct file-write event proving which process installed the miner. The bootstrap log directly links the loader to the GameDVR agent. The current GameDVR file dates to 09:27:52 and differs from the original loader.
+14:28–14:30   The GameDVR process (14444) had a connection to 2.58.56.185 port 3000. Its namesake file imports Windows data decryption, clipboard access and screen copying functions. Imports establish capabilities only. The session contents and running image path were unavailable. See persistence.txt and GameDVR.exe-imports.txt.
+
+MINER EVIDENCE
+
+The specific file is %LOCALAPPDATA%\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe. Do not confuse it with legitimate WebView under Program Files. Four scheduled tasks and a Run entry reference this exact user-profile file. A fifth task points to GameDVR.exe. See persistence.txt.
+At decimal file offset 1390720, the configuration enables CPU mining at pool.supportxmr.com port 443, with usage settings of 75 idle and 25 non-idle. GPU mining is disabled in this configuration. The file contains XMRig, RandomX, Stratum, a Notepad host reference and a list of monitored programs. See miner-offsets.txt and indicator-tests.txt.
+Notepad.exe PID 2820 started at 14:24:43 and connected one second later to 104.243.43.115 port 443. It consumed 18.39 CPU seconds in about five seconds, with 2.50 GB of private memory in a later sample. This combination strongly supports active mining. We did not inspect process memory or prove injection. See host.txt, followup.txt and trace.txt. Huntress independently lists the endpoint as a mining pool. This does not identify the infection route.
+https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+Recovery guidance
+https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows
+https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it

@@ -1,0 +1,37 @@
+2026-12-19T14:28:07.8279400-08:00
+Processes inspected 251
+Matching processes 7
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+Top CPU seconds in ~5 seconds
+
+Name                Id Delta
+----                -- -----
+Notepad           2820 18.39
+RobloxPlayerBeta 19252  4.94
+firefox          17364  0.52
+firefox          14716  0.28
+firefox           5552  0.23
+pwsh             19304  0.12
+msedgewebview2    6340  0.09
+ChatGPT          13756  0.08
+
+Established TCP total 72. Matching PIDs or selected pool ports
+
+OwningProcess RemoteAddress RemotePort
+------------- ------------- ----------
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+DNS cache entries 24. Matching names
+Scheduled tasks 189. Matching names or actions
+Services 263. Matching paths
+Run and RunOnce matches
+Startup folder name matches
+Prefetch matches
+Get-ChildItem: C:\Users\<user>\<analysis folder>\host.ps1:30
+Line |
+  30 |  Get-ChildItem "$env:windir\Prefetch" | Where-Object Name -match $pat  …
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Access to the path 'C:\Windows\Prefetch' is denied.
+

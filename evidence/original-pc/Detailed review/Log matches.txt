@@ -1,0 +1,7 @@
+Application records returned 195
+Microsoft-Windows-PowerShell/Operational records returned 92
+Microsoft-Windows-Bits-Client/Operational records returned 120
+Microsoft-Windows-CodeIntegrity/Operational records returned 68
+Microsoft-Windows-TaskScheduler/Operational unavailable or disabled
+Microsoft-Windows-Sysmon/Operational unavailable or disabled
+Security unavailable or disabled

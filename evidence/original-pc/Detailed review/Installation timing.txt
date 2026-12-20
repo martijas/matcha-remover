@@ -1,0 +1,10 @@
+Manifest size 85
+name = [value omitted]
+version = 133.0.3065.92
+installed = True
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView  2026-12-19T08:47:48.6429920-08:00
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application  2026-12-19T08:47:48.6429920-08:00
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92  2026-12-19T08:47:48.6429920-08:00
+C:\Users\<user>\AppData\Local\Microsoft\GameDVR\.bootstrap.log  2026-12-19T08:47:48.5769447-08:00
+C:\Users\<user>\AppData\Local\Microsoft\GameDVR\.loader_install  2026-12-19T08:47:48.6429920-08:00
+C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe  2026-12-19T08:47:52.3822442-08:00

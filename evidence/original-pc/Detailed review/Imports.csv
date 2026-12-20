@@ -1,0 +1,1339 @@
+﻿Image,Library,Symbol,IAT RVA,Lookup file offset,Source
+Desktop loader,WS2_32.dll,#23,0x54b810,7117352,as stored
+Desktop loader,WS2_32.dll,#22,0x54b818,7117360,as stored
+Desktop loader,WS2_32.dll,#21,0x54b820,7117368,as stored
+Desktop loader,WS2_32.dll,#19,0x54b828,7117376,as stored
+Desktop loader,WS2_32.dll,#16,0x54b830,7117384,as stored
+Desktop loader,WS2_32.dll,#15,0x54b838,7117392,as stored
+Desktop loader,WS2_32.dll,#7,0x54b840,7117400,as stored
+Desktop loader,WS2_32.dll,#6,0x54b848,7117408,as stored
+Desktop loader,WS2_32.dll,#5,0x54b850,7117416,as stored
+Desktop loader,WS2_32.dll,#10,0x54b858,7117424,as stored
+Desktop loader,WS2_32.dll,#4,0x54b860,7117432,as stored
+Desktop loader,WS2_32.dll,#115,0x54b868,7117440,as stored
+Desktop loader,WS2_32.dll,#116,0x54b870,7117448,as stored
+Desktop loader,WS2_32.dll,#111,0x54b878,7117456,as stored
+Desktop loader,WS2_32.dll,WSASocketW,0x54b880,7117464,as stored
+Desktop loader,WS2_32.dll,WSAPoll,0x54b888,7117472,as stored
+Desktop loader,WS2_32.dll,getaddrinfo,0x54b890,7117480,as stored
+Desktop loader,WS2_32.dll,getnameinfo,0x54b898,7117488,as stored
+Desktop loader,WS2_32.dll,#3,0x54b8a0,7117496,as stored
+Desktop loader,WS2_32.dll,inet_pton,0x54b8a8,7117504,as stored
+Desktop loader,WS2_32.dll,#18,0x54b8b0,7117512,as stored
+Desktop loader,WS2_32.dll,WSAIoctl,0x54b8b8,7117520,as stored
+Desktop loader,WS2_32.dll,#1,0x54b8c0,7117528,as stored
+Desktop loader,WS2_32.dll,#2,0x54b8c8,7117536,as stored
+Desktop loader,WS2_32.dll,#8,0x54b8d0,7117544,as stored
+Desktop loader,WS2_32.dll,#55,0x54b8d8,7117552,as stored
+Desktop loader,WS2_32.dll,#56,0x54b8e0,7117560,as stored
+Desktop loader,WS2_32.dll,#52,0x54b8e8,7117568,as stored
+Desktop loader,WS2_32.dll,#51,0x54b8f0,7117576,as stored
+Desktop loader,WS2_32.dll,#12,0x54b8f8,7117584,as stored
+Desktop loader,WS2_32.dll,#11,0x54b900,7117592,as stored
+Desktop loader,WS2_32.dll,#9,0x54b908,7117600,as stored
+Desktop loader,WS2_32.dll,#20,0x54b910,7117608,as stored
+Desktop loader,WS2_32.dll,#17,0x54b918,7117616,as stored
+Desktop loader,WS2_32.dll,#112,0x54b920,7117624,as stored
+Desktop loader,WS2_32.dll,WSASocketA,0x54b928,7117632,as stored
+Desktop loader,WS2_32.dll,#13,0x54b930,7117640,as stored
+Desktop loader,WS2_32.dll,freeaddrinfo,0x54b938,7117648,as stored
+Desktop loader,CRYPT32.dll,CertVerifyCertificateChainPolicy,0x54b0e8,7115520,as stored
+Desktop loader,CRYPT32.dll,CryptStringToBinaryA,0x54b0f0,7115528,as stored
+Desktop loader,CRYPT32.dll,CryptUnprotectData,0x54b0f8,7115536,as stored
+Desktop loader,CRYPT32.dll,CertOpenStore,0x54b100,7115544,as stored
+Desktop loader,CRYPT32.dll,CertFreeCertificateChain,0x54b108,7115552,as stored
+Desktop loader,CRYPT32.dll,CertFindCertificateInStore,0x54b110,7115560,as stored
+Desktop loader,CRYPT32.dll,CertGetCertificateChain,0x54b118,7115568,as stored
+Desktop loader,CRYPT32.dll,CertOpenSystemStoreW,0x54b120,7115576,as stored
+Desktop loader,CRYPT32.dll,CertGetCertificateContextProperty,0x54b128,7115584,as stored
+Desktop loader,CRYPT32.dll,CertDuplicateCertificateContext,0x54b130,7115592,as stored
+Desktop loader,CRYPT32.dll,CertCloseStore,0x54b138,7115600,as stored
+Desktop loader,CRYPT32.dll,CertEnumCertificatesInStore,0x54b140,7115608,as stored
+Desktop loader,CRYPT32.dll,CertCreateCertificateContext,0x54b148,7115616,as stored
+Desktop loader,CRYPT32.dll,CertFreeCertificateContext,0x54b150,7115624,as stored
+Desktop loader,bcrypt.dll,BCryptCloseAlgorithmProvider,0x54b948,7117664,as stored
+Desktop loader,bcrypt.dll,BCryptGenerateSymmetricKey,0x54b950,7117672,as stored
+Desktop loader,bcrypt.dll,BCryptDecrypt,0x54b958,7117680,as stored
+Desktop loader,bcrypt.dll,BCryptDestroyKey,0x54b960,7117688,as stored
+Desktop loader,bcrypt.dll,BCryptSetProperty,0x54b968,7117696,as stored
+Desktop loader,bcrypt.dll,BCryptOpenAlgorithmProvider,0x54b970,7117704,as stored
+Desktop loader,ncrypt.dll,NCryptOpenKey,0x54b9d0,7117800,as stored
+Desktop loader,ncrypt.dll,NCryptFreeObject,0x54b9d8,7117808,as stored
+Desktop loader,ncrypt.dll,NCryptDecrypt,0x54b9e0,7117816,as stored
+Desktop loader,ncrypt.dll,NCryptOpenStorageProvider,0x54b9e8,7117824,as stored
+Desktop loader,ADVAPI32.dll,RegOpenKeyExA,0x54b000,7115288,as stored
+Desktop loader,ADVAPI32.dll,OpenProcessToken,0x54b008,7115296,as stored
+Desktop loader,ADVAPI32.dll,AdjustTokenPrivileges,0x54b010,7115304,as stored
+Desktop loader,ADVAPI32.dll,DuplicateTokenEx,0x54b018,7115312,as stored
+Desktop loader,ADVAPI32.dll,GetTokenInformation,0x54b020,7115320,as stored
+Desktop loader,ADVAPI32.dll,RevertToSelf,0x54b028,7115328,as stored
+Desktop loader,ADVAPI32.dll,LookupPrivilegeValueW,0x54b030,7115336,as stored
+Desktop loader,ADVAPI32.dll,CryptEnumProvidersW,0x54b038,7115344,as stored
+Desktop loader,ADVAPI32.dll,CryptSignHashW,0x54b040,7115352,as stored
+Desktop loader,ADVAPI32.dll,CryptDestroyHash,0x54b048,7115360,as stored
+Desktop loader,ADVAPI32.dll,CryptCreateHash,0x54b050,7115368,as stored
+Desktop loader,ADVAPI32.dll,CryptDecrypt,0x54b058,7115376,as stored
+Desktop loader,ADVAPI32.dll,CryptExportKey,0x54b060,7115384,as stored
+Desktop loader,ADVAPI32.dll,CryptGetUserKey,0x54b068,7115392,as stored
+Desktop loader,ADVAPI32.dll,CryptGetProvParam,0x54b070,7115400,as stored
+Desktop loader,ADVAPI32.dll,CryptSetHashParam,0x54b078,7115408,as stored
+Desktop loader,ADVAPI32.dll,CryptDestroyKey,0x54b080,7115416,as stored
+Desktop loader,ADVAPI32.dll,CryptGenRandom,0x54b088,7115424,as stored
+Desktop loader,ADVAPI32.dll,CryptReleaseContext,0x54b090,7115432,as stored
+Desktop loader,ADVAPI32.dll,CryptAcquireContextW,0x54b098,7115440,as stored
+Desktop loader,ADVAPI32.dll,ReportEventW,0x54b0a0,7115448,as stored
+Desktop loader,ADVAPI32.dll,RegisterEventSourceW,0x54b0a8,7115456,as stored
+Desktop loader,ADVAPI32.dll,DeregisterEventSource,0x54b0b0,7115464,as stored
+Desktop loader,ADVAPI32.dll,RegSetValueExA,0x54b0b8,7115472,as stored
+Desktop loader,ADVAPI32.dll,RegQueryValueExA,0x54b0c0,7115480,as stored
+Desktop loader,ADVAPI32.dll,GetUserNameW,0x54b0c8,7115488,as stored
+Desktop loader,ADVAPI32.dll,RegCloseKey,0x54b0d0,7115496,as stored
+Desktop loader,ADVAPI32.dll,SetThreadToken,0x54b0d8,7115504,as stored
+Desktop loader,USER32.dll,DrawIconEx,0x54b7a0,7117240,as stored
+Desktop loader,USER32.dll,GetIconInfo,0x54b7a8,7117248,as stored
+Desktop loader,USER32.dll,SystemParametersInfoW,0x54b7b0,7117256,as stored
+Desktop loader,USER32.dll,ReleaseDC,0x54b7b8,7117264,as stored
+Desktop loader,USER32.dll,EnumDisplayMonitors,0x54b7c0,7117272,as stored
+Desktop loader,USER32.dll,SetProcessDpiAwarenessContext,0x54b7c8,7117280,as stored
+Desktop loader,USER32.dll,GetCursorInfo,0x54b7d0,7117288,as stored
+Desktop loader,USER32.dll,GetProcessWindowStation,0x54b7d8,7117296,as stored
+Desktop loader,USER32.dll,MessageBoxA,0x54b7e0,7117304,as stored
+Desktop loader,USER32.dll,GetDC,0x54b7e8,7117312,as stored
+Desktop loader,USER32.dll,GetMonitorInfoA,0x54b7f0,7117320,as stored
+Desktop loader,USER32.dll,GetUserObjectInformationW,0x54b7f8,7117328,as stored
+Desktop loader,USER32.dll,MessageBoxW,0x54b800,7117336,as stored
+Desktop loader,GDI32.dll,BitBlt,0x54b160,7115640,as stored
+Desktop loader,GDI32.dll,CreateCompatibleBitmap,0x54b168,7115648,as stored
+Desktop loader,GDI32.dll,CreateCompatibleDC,0x54b170,7115656,as stored
+Desktop loader,GDI32.dll,DeleteDC,0x54b178,7115664,as stored
+Desktop loader,GDI32.dll,DeleteObject,0x54b180,7115672,as stored
+Desktop loader,GDI32.dll,SelectObject,0x54b188,7115680,as stored
+Desktop loader,SHELL32.dll,ShellExecuteExW,0x54b788,7117216,as stored
+Desktop loader,SHELL32.dll,ShellExecuteA,0x54b790,7117224,as stored
+Desktop loader,ole32.dll,CreateStreamOnHGlobal,0x54b9f8,7117840,as stored
+Desktop loader,gdiplus.dll,GdipGetImageEncoders,0x54b980,7117720,as stored
+Desktop loader,gdiplus.dll,GdipGetImageEncodersSize,0x54b988,7117728,as stored
+Desktop loader,gdiplus.dll,GdipCreateBitmapFromHBITMAP,0x54b990,7117736,as stored
+Desktop loader,gdiplus.dll,GdipSaveImageToStream,0x54b998,7117744,as stored
+Desktop loader,gdiplus.dll,GdipDisposeImage,0x54b9a0,7117752,as stored
+Desktop loader,gdiplus.dll,GdipCloneImage,0x54b9a8,7117760,as stored
+Desktop loader,gdiplus.dll,GdiplusStartup,0x54b9b0,7117768,as stored
+Desktop loader,gdiplus.dll,GdipAlloc,0x54b9b8,7117776,as stored
+Desktop loader,gdiplus.dll,GdipFree,0x54b9c0,7117784,as stored
+Desktop loader,KERNEL32.dll,FlsGetValue,0x54b198,7115696,as stored
+Desktop loader,KERNEL32.dll,FlsSetValue,0x54b1a0,7115704,as stored
+Desktop loader,KERNEL32.dll,FlsFree,0x54b1a8,7115712,as stored
+Desktop loader,KERNEL32.dll,FlsAlloc,0x54b1b0,7115720,as stored
+Desktop loader,KERNEL32.dll,RtlUnwindEx,0x54b1b8,7115728,as stored
+Desktop loader,KERNEL32.dll,RtlLookupFunctionEntry,0x54b1c0,7115736,as stored
+Desktop loader,KERNEL32.dll,CreateThread,0x54b1c8,7115744,as stored
+Desktop loader,KERNEL32.dll,InitializeSListHead,0x54b1d0,7115752,as stored
+Desktop loader,KERNEL32.dll,GetStartupInfoW,0x54b1d8,7115760,as stored
+Desktop loader,KERNEL32.dll,SetUnhandledExceptionFilter,0x54b1e0,7115768,as stored
+Desktop loader,KERNEL32.dll,GetStringTypeW,0x54b1e8,7115776,as stored
+Desktop loader,KERNEL32.dll,LCMapStringEx,0x54b1f0,7115784,as stored
+Desktop loader,KERNEL32.dll,GetCPInfo,0x54b1f8,7115792,as stored
+Desktop loader,KERNEL32.dll,CompareStringEx,0x54b200,7115800,as stored
+Desktop loader,KERNEL32.dll,ExitThread,0x54b208,7115808,as stored
+Desktop loader,KERNEL32.dll,FreeLibraryAndExitThread,0x54b210,7115816,as stored
+Desktop loader,KERNEL32.dll,GetCommandLineA,0x54b218,7115824,as stored
+Desktop loader,KERNEL32.dll,GetCommandLineW,0x54b220,7115832,as stored
+Desktop loader,KERNEL32.dll,GetDriveTypeW,0x54b228,7115840,as stored
+Desktop loader,KERNEL32.dll,SystemTimeToTzSpecificLocalTime,0x54b230,7115848,as stored
+Desktop loader,KERNEL32.dll,FileTimeToSystemTime,0x54b238,7115856,as stored
+Desktop loader,KERNEL32.dll,SetStdHandle,0x54b240,7115864,as stored
+Desktop loader,KERNEL32.dll,SetFilePointerEx,0x54b248,7115872,as stored
+Desktop loader,KERNEL32.dll,GetConsoleOutputCP,0x54b250,7115880,as stored
+Desktop loader,KERNEL32.dll,SetConsoleCtrlHandler,0x54b258,7115888,as stored
+Desktop loader,KERNEL32.dll,IsProcessorFeaturePresent,0x54b260,7115896,as stored
+Desktop loader,KERNEL32.dll,RtlCaptureContext,0x54b268,7115904,as stored
+Desktop loader,KERNEL32.dll,IsDebuggerPresent,0x54b270,7115912,as stored
+Desktop loader,KERNEL32.dll,UnhandledExceptionFilter,0x54b278,7115920,as stored
+Desktop loader,KERNEL32.dll,LoadLibraryExW,0x54b280,7115928,as stored
+Desktop loader,KERNEL32.dll,CompareStringW,0x54b288,7115936,as stored
+Desktop loader,KERNEL32.dll,LCMapStringW,0x54b290,7115944,as stored
+Desktop loader,KERNEL32.dll,GetLocaleInfoW,0x54b298,7115952,as stored
+Desktop loader,KERNEL32.dll,IsValidLocale,0x54b2a0,7115960,as stored
+Desktop loader,KERNEL32.dll,GetUserDefaultLCID,0x54b2a8,7115968,as stored
+Desktop loader,KERNEL32.dll,EnumSystemLocalesW,0x54b2b0,7115976,as stored
+Desktop loader,KERNEL32.dll,GetTimeZoneInformation,0x54b2b8,7115984,as stored
+Desktop loader,KERNEL32.dll,IsValidCodePage,0x54b2c0,7115992,as stored
+Desktop loader,KERNEL32.dll,DecodePointer,0x54b2c8,7116000,as stored
+Desktop loader,KERNEL32.dll,EncodePointer,0x54b2d0,7116008,as stored
+Desktop loader,KERNEL32.dll,InitializeCriticalSectionEx,0x54b2d8,7116016,as stored
+Desktop loader,KERNEL32.dll,WakeAllConditionVariable,0x54b2e0,7116024,as stored
+Desktop loader,KERNEL32.dll,WakeConditionVariable,0x54b2e8,7116032,as stored
+Desktop loader,KERNEL32.dll,RtlPcToFileHeader,0x54b2f0,7116040,as stored
+Desktop loader,KERNEL32.dll,GetFileInformationByHandleEx,0x54b2f8,7116048,as stored
+Desktop loader,KERNEL32.dll,MoveFileExW,0x54b300,7116056,as stored
+Desktop loader,KERNEL32.dll,CopyFile2,0x54b308,7116064,as stored
+Desktop loader,KERNEL32.dll,CreateFile2,0x54b310,7116072,as stored
+Desktop loader,KERNEL32.dll,GetOEMCP,0x54b318,7116080,as stored
+Desktop loader,KERNEL32.dll,GetEnvironmentStringsW,0x54b320,7116088,as stored
+Desktop loader,KERNEL32.dll,FreeEnvironmentStringsW,0x54b328,7116096,as stored
+Desktop loader,KERNEL32.dll,SetEnvironmentVariableW,0x54b330,7116104,as stored
+Desktop loader,KERNEL32.dll,WriteConsoleW,0x54b338,7116112,as stored
+Desktop loader,KERNEL32.dll,GetCurrentThreadId,0x54b340,7116120,as stored
+Desktop loader,KERNEL32.dll,SetFileInformationByHandle,0x54b348,7116128,as stored
+Desktop loader,KERNEL32.dll,GetFinalPathNameByHandleW,0x54b350,7116136,as stored
+Desktop loader,KERNEL32.dll,GetFileInformationByHandle,0x54b358,7116144,as stored
+Desktop loader,KERNEL32.dll,FindFirstFileExW,0x54b360,7116152,as stored
+Desktop loader,KERNEL32.dll,CreateDirectoryW,0x54b368,7116160,as stored
+Desktop loader,KERNEL32.dll,GetCurrentDirectoryW,0x54b370,7116168,as stored
+Desktop loader,KERNEL32.dll,SleepConditionVariableSRW,0x54b378,7116176,as stored
+Desktop loader,KERNEL32.dll,TryAcquireSRWLockExclusive,0x54b380,7116184,as stored
+Desktop loader,KERNEL32.dll,GetLastError,0x54b388,7116192,as stored
+Desktop loader,KERNEL32.dll,MultiByteToWideChar,0x54b390,7116200,as stored
+Desktop loader,KERNEL32.dll,SetCurrentDirectoryA,0x54b398,7116208,as stored
+Desktop loader,KERNEL32.dll,CreateFileA,0x54b3a0,7116216,as stored
+Desktop loader,KERNEL32.dll,GetFileSizeEx,0x54b3a8,7116224,as stored
+Desktop loader,KERNEL32.dll,GetFullPathNameW,0x54b3b0,7116232,as stored
+Desktop loader,KERNEL32.dll,ReadFile,0x54b3b8,7116240,as stored
+Desktop loader,KERNEL32.dll,SetFileAttributesW,0x54b3c0,7116248,as stored
+Desktop loader,KERNEL32.dll,WriteFile,0x54b3c8,7116256,as stored
+Desktop loader,KERNEL32.dll,GetTempPathA,0x54b3d0,7116264,as stored
+Desktop loader,KERNEL32.dll,CloseHandle,0x54b3d8,7116272,as stored
+Desktop loader,KERNEL32.dll,SetHandleInformation,0x54b3e0,7116280,as stored
+Desktop loader,KERNEL32.dll,CreatePipe,0x54b3e8,7116288,as stored
+Desktop loader,KERNEL32.dll,PeekNamedPipe,0x54b3f0,7116296,as stored
+Desktop loader,KERNEL32.dll,WaitForSingleObject,0x54b3f8,7116304,as stored
+Desktop loader,KERNEL32.dll,CreateMutexA,0x54b400,7116312,as stored
+Desktop loader,KERNEL32.dll,Sleep,0x54b408,7116320,as stored
+Desktop loader,KERNEL32.dll,GetCurrentProcess,0x54b410,7116328,as stored
+Desktop loader,KERNEL32.dll,GetCurrentProcessId,0x54b418,7116336,as stored
+Desktop loader,KERNEL32.dll,ExitProcess,0x54b420,7116344,as stored
+Desktop loader,KERNEL32.dll,TerminateProcess,0x54b428,7116352,as stored
+Desktop loader,KERNEL32.dll,CreateProcessA,0x54b430,7116360,as stored
+Desktop loader,KERNEL32.dll,OpenProcess,0x54b438,7116368,as stored
+Desktop loader,KERNEL32.dll,GetSystemDirectoryA,0x54b440,7116376,as stored
+Desktop loader,KERNEL32.dll,GetModuleFileNameA,0x54b448,7116384,as stored
+Desktop loader,KERNEL32.dll,GetModuleFileNameW,0x54b450,7116392,as stored
+Desktop loader,KERNEL32.dll,LocalFree,0x54b458,7116400,as stored
+Desktop loader,KERNEL32.dll,QueryFullProcessImageNameW,0x54b460,7116408,as stored
+Desktop loader,KERNEL32.dll,GetComputerNameW,0x54b468,7116416,as stored
+Desktop loader,KERNEL32.dll,WideCharToMultiByte,0x54b470,7116424,as stored
+Desktop loader,KERNEL32.dll,CreateToolhelp32Snapshot,0x54b478,7116432,as stored
+Desktop loader,KERNEL32.dll,Process32FirstW,0x54b480,7116440,as stored
+Desktop loader,KERNEL32.dll,Process32NextW,0x54b488,7116448,as stored
+Desktop loader,KERNEL32.dll,SetLastError,0x54b490,7116456,as stored
+Desktop loader,KERNEL32.dll,InitializeSRWLock,0x54b498,7116464,as stored
+Desktop loader,KERNEL32.dll,ReleaseSRWLockExclusive,0x54b4a0,7116472,as stored
+Desktop loader,KERNEL32.dll,ReleaseSRWLockShared,0x54b4a8,7116480,as stored
+Desktop loader,KERNEL32.dll,AcquireSRWLockExclusive,0x54b4b0,7116488,as stored
+Desktop loader,KERNEL32.dll,AcquireSRWLockShared,0x54b4b8,7116496,as stored
+Desktop loader,KERNEL32.dll,RtlUnwind,0x54b4c0,7116504,as stored
+Desktop loader,KERNEL32.dll,TlsAlloc,0x54b4c8,7116512,as stored
+Desktop loader,KERNEL32.dll,TlsGetValue,0x54b4d0,7116520,as stored
+Desktop loader,KERNEL32.dll,TlsSetValue,0x54b4d8,7116528,as stored
+Desktop loader,KERNEL32.dll,TlsFree,0x54b4e0,7116536,as stored
+Desktop loader,KERNEL32.dll,GetSystemInfo,0x54b4e8,7116544,as stored
+Desktop loader,KERNEL32.dll,VirtualProtect,0x54b4f0,7116552,as stored
+Desktop loader,KERNEL32.dll,VirtualFree,0x54b4f8,7116560,as stored
+Desktop loader,KERNEL32.dll,SwitchToFiber,0x54b500,7116568,as stored
+Desktop loader,KERNEL32.dll,DeleteFiber,0x54b508,7116576,as stored
+Desktop loader,KERNEL32.dll,CreateFiberEx,0x54b510,7116584,as stored
+Desktop loader,KERNEL32.dll,GetFileType,0x54b518,7116592,as stored
+Desktop loader,KERNEL32.dll,GetSystemTime,0x54b520,7116600,as stored
+Desktop loader,KERNEL32.dll,SystemTimeToFileTime,0x54b528,7116608,as stored
+Desktop loader,KERNEL32.dll,FindClose,0x54b530,7116616,as stored
+Desktop loader,KERNEL32.dll,FindFirstFileW,0x54b538,7116624,as stored
+Desktop loader,KERNEL32.dll,FindNextFileW,0x54b540,7116632,as stored
+Desktop loader,KERNEL32.dll,GetModuleHandleExW,0x54b548,7116640,as stored
+Desktop loader,KERNEL32.dll,FreeLibrary,0x54b550,7116648,as stored
+Desktop loader,KERNEL32.dll,GetProcAddress,0x54b558,7116656,as stored
+Desktop loader,KERNEL32.dll,LoadLibraryA,0x54b560,7116664,as stored
+Desktop loader,KERNEL32.dll,FormatMessageA,0x54b568,7116672,as stored
+Desktop loader,KERNEL32.dll,InitializeCriticalSection,0x54b570,7116680,as stored
+Desktop loader,KERNEL32.dll,EnterCriticalSection,0x54b578,7116688,as stored
+Desktop loader,KERNEL32.dll,LeaveCriticalSection,0x54b580,7116696,as stored
+Desktop loader,KERNEL32.dll,TryEnterCriticalSection,0x54b588,7116704,as stored
+Desktop loader,KERNEL32.dll,DeleteCriticalSection,0x54b590,7116712,as stored
+Desktop loader,KERNEL32.dll,ReleaseSemaphore,0x54b598,7116720,as stored
+Desktop loader,KERNEL32.dll,GetExitCodeThread,0x54b5a0,7116728,as stored
+Desktop loader,KERNEL32.dll,CreateSemaphoreA,0x54b5a8,7116736,as stored
+Desktop loader,KERNEL32.dll,GetEnvironmentVariableW,0x54b5b0,7116744,as stored
+Desktop loader,KERNEL32.dll,GetACP,0x54b5b8,7116752,as stored
+Desktop loader,KERNEL32.dll,GetStdHandle,0x54b5c0,7116760,as stored
+Desktop loader,KERNEL32.dll,GetModuleHandleW,0x54b5c8,7116768,as stored
+Desktop loader,KERNEL32.dll,ConvertFiberToThread,0x54b5d0,7116776,as stored
+Desktop loader,KERNEL32.dll,ConvertThreadToFiberEx,0x54b5d8,7116784,as stored
+Desktop loader,KERNEL32.dll,GetSystemTimeAsFileTime,0x54b5e0,7116792,as stored
+Desktop loader,KERNEL32.dll,RtlVirtualUnwind,0x54b5e8,7116800,as stored
+Desktop loader,KERNEL32.dll,LoadLibraryW,0x54b5f0,7116808,as stored
+Desktop loader,KERNEL32.dll,GetConsoleMode,0x54b5f8,7116816,as stored
+Desktop loader,KERNEL32.dll,SetConsoleMode,0x54b600,7116824,as stored
+Desktop loader,KERNEL32.dll,ReadConsoleA,0x54b608,7116832,as stored
+Desktop loader,KERNEL32.dll,ReadConsoleW,0x54b610,7116840,as stored
+Desktop loader,KERNEL32.dll,FlushFileBuffers,0x54b618,7116848,as stored
+Desktop loader,KERNEL32.dll,GetTickCount,0x54b620,7116856,as stored
+Desktop loader,KERNEL32.dll,QueryPerformanceCounter,0x54b628,7116864,as stored
+Desktop loader,KERNEL32.dll,MapViewOfFile,0x54b630,7116872,as stored
+Desktop loader,KERNEL32.dll,CreateFileMappingW,0x54b638,7116880,as stored
+Desktop loader,KERNEL32.dll,GetProcessHeap,0x54b640,7116888,as stored
+Desktop loader,KERNEL32.dll,GetFileSize,0x54b648,7116896,as stored
+Desktop loader,KERNEL32.dll,LockFileEx,0x54b650,7116904,as stored
+Desktop loader,KERNEL32.dll,UnlockFile,0x54b658,7116912,as stored
+Desktop loader,KERNEL32.dll,HeapDestroy,0x54b660,7116920,as stored
+Desktop loader,KERNEL32.dll,HeapCompact,0x54b668,7116928,as stored
+Desktop loader,KERNEL32.dll,HeapAlloc,0x54b670,7116936,as stored
+Desktop loader,KERNEL32.dll,HeapReAlloc,0x54b678,7116944,as stored
+Desktop loader,KERNEL32.dll,DeleteFileW,0x54b680,7116952,as stored
+Desktop loader,KERNEL32.dll,DeleteFileA,0x54b688,7116960,as stored
+Desktop loader,KERNEL32.dll,WaitForSingleObjectEx,0x54b690,7116968,as stored
+Desktop loader,KERNEL32.dll,FlushViewOfFile,0x54b698,7116976,as stored
+Desktop loader,KERNEL32.dll,OutputDebugStringW,0x54b6a0,7116984,as stored
+Desktop loader,KERNEL32.dll,GetFileAttributesExW,0x54b6a8,7116992,as stored
+Desktop loader,KERNEL32.dll,GetFileAttributesA,0x54b6b0,7117000,as stored
+Desktop loader,KERNEL32.dll,GetDiskFreeSpaceA,0x54b6b8,7117008,as stored
+Desktop loader,KERNEL32.dll,FormatMessageW,0x54b6c0,7117016,as stored
+Desktop loader,KERNEL32.dll,HeapSize,0x54b6c8,7117024,as stored
+Desktop loader,KERNEL32.dll,HeapValidate,0x54b6d0,7117032,as stored
+Desktop loader,KERNEL32.dll,UnmapViewOfFile,0x54b6d8,7117040,as stored
+Desktop loader,KERNEL32.dll,GetFileAttributesW,0x54b6e0,7117048,as stored
+Desktop loader,KERNEL32.dll,CreateFileW,0x54b6e8,7117056,as stored
+Desktop loader,KERNEL32.dll,CreateMutexW,0x54b6f0,7117064,as stored
+Desktop loader,KERNEL32.dll,GetTempPathW,0x54b6f8,7117072,as stored
+Desktop loader,KERNEL32.dll,UnlockFileEx,0x54b700,7117080,as stored
+Desktop loader,KERNEL32.dll,SetEndOfFile,0x54b708,7117088,as stored
+Desktop loader,KERNEL32.dll,GetFullPathNameA,0x54b710,7117096,as stored
+Desktop loader,KERNEL32.dll,SetFilePointer,0x54b718,7117104,as stored
+Desktop loader,KERNEL32.dll,LockFile,0x54b720,7117112,as stored
+Desktop loader,KERNEL32.dll,OutputDebugStringA,0x54b728,7117120,as stored
+Desktop loader,KERNEL32.dll,GetDiskFreeSpaceW,0x54b730,7117128,as stored
+Desktop loader,KERNEL32.dll,HeapFree,0x54b738,7117136,as stored
+Desktop loader,KERNEL32.dll,HeapCreate,0x54b740,7117144,as stored
+Desktop loader,KERNEL32.dll,AreFileApisANSI,0x54b748,7117152,as stored
+Desktop loader,KERNEL32.dll,RaiseException,0x54b750,7117160,as stored
+Desktop loader,KERNEL32.dll,QueryPerformanceFrequency,0x54b758,7117168,as stored
+Desktop loader,KERNEL32.dll,GetSystemTimePreciseAsFileTime,0x54b760,7117176,as stored
+Desktop loader,KERNEL32.dll,GetLocaleInfoEx,0x54b768,7117184,as stored
+Desktop loader,KERNEL32.dll,InitOnceBeginInitialize,0x54b770,7117192,as stored
+Desktop loader,KERNEL32.dll,InitOnceComplete,0x54b778,7117200,as stored
+GameDVR,WS2_32.dll,getaddrinfo,0x5c3828,7629768,as stored
+GameDVR,WS2_32.dll,WSAPoll,0x5c3830,7629776,as stored
+GameDVR,WS2_32.dll,WSASocketW,0x5c3838,7629784,as stored
+GameDVR,WS2_32.dll,#111,0x5c3840,7629792,as stored
+GameDVR,WS2_32.dll,#116,0x5c3848,7629800,as stored
+GameDVR,WS2_32.dll,#115,0x5c3850,7629808,as stored
+GameDVR,WS2_32.dll,#23,0x5c3858,7629816,as stored
+GameDVR,WS2_32.dll,#22,0x5c3860,7629824,as stored
+GameDVR,WS2_32.dll,#21,0x5c3868,7629832,as stored
+GameDVR,WS2_32.dll,#19,0x5c3870,7629840,as stored
+GameDVR,WS2_32.dll,#16,0x5c3878,7629848,as stored
+GameDVR,WS2_32.dll,#15,0x5c3880,7629856,as stored
+GameDVR,WS2_32.dll,#7,0x5c3888,7629864,as stored
+GameDVR,WS2_32.dll,#3,0x5c3890,7629872,as stored
+GameDVR,WS2_32.dll,#6,0x5c3898,7629880,as stored
+GameDVR,WS2_32.dll,#5,0x5c38a0,7629888,as stored
+GameDVR,WS2_32.dll,#10,0x5c38a8,7629896,as stored
+GameDVR,WS2_32.dll,#4,0x5c38b0,7629904,as stored
+GameDVR,WS2_32.dll,getnameinfo,0x5c38b8,7629912,as stored
+GameDVR,WS2_32.dll,inet_pton,0x5c38c0,7629920,as stored
+GameDVR,WS2_32.dll,#18,0x5c38c8,7629928,as stored
+GameDVR,WS2_32.dll,WSAIoctl,0x5c38d0,7629936,as stored
+GameDVR,WS2_32.dll,#1,0x5c38d8,7629944,as stored
+GameDVR,WS2_32.dll,#2,0x5c38e0,7629952,as stored
+GameDVR,WS2_32.dll,#13,0x5c38e8,7629960,as stored
+GameDVR,WS2_32.dll,WSASocketA,0x5c38f0,7629968,as stored
+GameDVR,WS2_32.dll,#112,0x5c38f8,7629976,as stored
+GameDVR,WS2_32.dll,#17,0x5c3900,7629984,as stored
+GameDVR,WS2_32.dll,#20,0x5c3908,7629992,as stored
+GameDVR,WS2_32.dll,#9,0x5c3910,7630000,as stored
+GameDVR,WS2_32.dll,#11,0x5c3918,7630008,as stored
+GameDVR,WS2_32.dll,#12,0x5c3920,7630016,as stored
+GameDVR,WS2_32.dll,#51,0x5c3928,7630024,as stored
+GameDVR,WS2_32.dll,#52,0x5c3930,7630032,as stored
+GameDVR,WS2_32.dll,#56,0x5c3938,7630040,as stored
+GameDVR,WS2_32.dll,freeaddrinfo,0x5c3940,7630048,as stored
+GameDVR,WS2_32.dll,#55,0x5c3948,7630056,as stored
+GameDVR,WS2_32.dll,#8,0x5c3950,7630064,as stored
+GameDVR,CRYPT32.dll,CertGetCertificateContextProperty,0x5c3110,7627952,as stored
+GameDVR,CRYPT32.dll,CertDuplicateCertificateContext,0x5c3118,7627960,as stored
+GameDVR,CRYPT32.dll,CertFindCertificateInStore,0x5c3120,7627968,as stored
+GameDVR,CRYPT32.dll,CertOpenStore,0x5c3128,7627976,as stored
+GameDVR,CRYPT32.dll,CryptUnprotectData,0x5c3130,7627984,as stored
+GameDVR,CRYPT32.dll,CertCloseStore,0x5c3138,7627992,as stored
+GameDVR,CRYPT32.dll,CertEnumCertificatesInStore,0x5c3140,7628000,as stored
+GameDVR,CRYPT32.dll,CertCreateCertificateContext,0x5c3148,7628008,as stored
+GameDVR,CRYPT32.dll,CertFreeCertificateContext,0x5c3150,7628016,as stored
+GameDVR,CRYPT32.dll,CertOpenSystemStoreW,0x5c3158,7628024,as stored
+GameDVR,CRYPT32.dll,CertGetCertificateChain,0x5c3160,7628032,as stored
+GameDVR,CRYPT32.dll,CertFreeCertificateChain,0x5c3168,7628040,as stored
+GameDVR,CRYPT32.dll,CertVerifyCertificateChainPolicy,0x5c3170,7628048,as stored
+GameDVR,CRYPT32.dll,CryptStringToBinaryA,0x5c3178,7628056,as stored
+GameDVR,bcrypt.dll,BCryptSetProperty,0x5c3960,7630080,as stored
+GameDVR,bcrypt.dll,BCryptCloseAlgorithmProvider,0x5c3968,7630088,as stored
+GameDVR,bcrypt.dll,BCryptGenerateSymmetricKey,0x5c3970,7630096,as stored
+GameDVR,bcrypt.dll,BCryptDecrypt,0x5c3978,7630104,as stored
+GameDVR,bcrypt.dll,BCryptOpenAlgorithmProvider,0x5c3980,7630112,as stored
+GameDVR,bcrypt.dll,BCryptCreateHash,0x5c3988,7630120,as stored
+GameDVR,bcrypt.dll,BCryptHashData,0x5c3990,7630128,as stored
+GameDVR,bcrypt.dll,BCryptFinishHash,0x5c3998,7630136,as stored
+GameDVR,bcrypt.dll,BCryptDestroyHash,0x5c39a0,7630144,as stored
+GameDVR,bcrypt.dll,BCryptGenRandom,0x5c39a8,7630152,as stored
+GameDVR,bcrypt.dll,BCryptDestroyKey,0x5c39b0,7630160,as stored
+GameDVR,ncrypt.dll,NCryptOpenKey,0x5c3a48,7630312,as stored
+GameDVR,ncrypt.dll,NCryptFreeObject,0x5c3a50,7630320,as stored
+GameDVR,ncrypt.dll,NCryptDecrypt,0x5c3a58,7630328,as stored
+GameDVR,ncrypt.dll,NCryptOpenStorageProvider,0x5c3a60,7630336,as stored
+GameDVR,ADVAPI32.dll,RegQueryValueExA,0x5c3000,7627680,as stored
+GameDVR,ADVAPI32.dll,OpenProcessToken,0x5c3008,7627688,as stored
+GameDVR,ADVAPI32.dll,AdjustTokenPrivileges,0x5c3010,7627696,as stored
+GameDVR,ADVAPI32.dll,DuplicateTokenEx,0x5c3018,7627704,as stored
+GameDVR,ADVAPI32.dll,GetTokenInformation,0x5c3020,7627712,as stored
+GameDVR,ADVAPI32.dll,RevertToSelf,0x5c3028,7627720,as stored
+GameDVR,ADVAPI32.dll,LookupPrivilegeValueW,0x5c3030,7627728,as stored
+GameDVR,ADVAPI32.dll,CryptEnumProvidersW,0x5c3038,7627736,as stored
+GameDVR,ADVAPI32.dll,CryptSignHashW,0x5c3040,7627744,as stored
+GameDVR,ADVAPI32.dll,CryptDecrypt,0x5c3048,7627752,as stored
+GameDVR,ADVAPI32.dll,CryptExportKey,0x5c3050,7627760,as stored
+GameDVR,ADVAPI32.dll,CryptGetUserKey,0x5c3058,7627768,as stored
+GameDVR,ADVAPI32.dll,CryptGetProvParam,0x5c3060,7627776,as stored
+GameDVR,ADVAPI32.dll,CryptSetHashParam,0x5c3068,7627784,as stored
+GameDVR,ADVAPI32.dll,CryptDestroyKey,0x5c3070,7627792,as stored
+GameDVR,ADVAPI32.dll,CryptGenRandom,0x5c3078,7627800,as stored
+GameDVR,ADVAPI32.dll,ReportEventW,0x5c3080,7627808,as stored
+GameDVR,ADVAPI32.dll,RegisterEventSourceW,0x5c3088,7627816,as stored
+GameDVR,ADVAPI32.dll,DeregisterEventSource,0x5c3090,7627824,as stored
+GameDVR,ADVAPI32.dll,CryptDestroyHash,0x5c3098,7627832,as stored
+GameDVR,ADVAPI32.dll,CryptHashData,0x5c30a0,7627840,as stored
+GameDVR,ADVAPI32.dll,CryptCreateHash,0x5c30a8,7627848,as stored
+GameDVR,ADVAPI32.dll,CryptGetHashParam,0x5c30b0,7627856,as stored
+GameDVR,ADVAPI32.dll,CryptReleaseContext,0x5c30b8,7627864,as stored
+GameDVR,ADVAPI32.dll,CryptAcquireContextW,0x5c30c0,7627872,as stored
+GameDVR,ADVAPI32.dll,RegSetValueExA,0x5c30c8,7627880,as stored
+GameDVR,ADVAPI32.dll,RegQueryValueExW,0x5c30d0,7627888,as stored
+GameDVR,ADVAPI32.dll,SetThreadToken,0x5c30d8,7627896,as stored
+GameDVR,ADVAPI32.dll,RegOpenKeyExW,0x5c30e0,7627904,as stored
+GameDVR,ADVAPI32.dll,RegOpenKeyExA,0x5c30e8,7627912,as stored
+GameDVR,ADVAPI32.dll,RegEnumKeyExW,0x5c30f0,7627920,as stored
+GameDVR,ADVAPI32.dll,RegCloseKey,0x5c30f8,7627928,as stored
+GameDVR,ADVAPI32.dll,GetUserNameW,0x5c3100,7627936,as stored
+GameDVR,USER32.dll,GetClipboardData,0x5c3790,7629616,as stored
+GameDVR,USER32.dll,GetSystemMetrics,0x5c3798,7629624,as stored
+GameDVR,USER32.dll,GetDC,0x5c37a0,7629632,as stored
+GameDVR,USER32.dll,ReleaseDC,0x5c37a8,7629640,as stored
+GameDVR,USER32.dll,DrawIconEx,0x5c37b0,7629648,as stored
+GameDVR,USER32.dll,GetIconInfo,0x5c37b8,7629656,as stored
+GameDVR,USER32.dll,CloseDesktop,0x5c37c0,7629664,as stored
+GameDVR,USER32.dll,EnumDisplayMonitors,0x5c37c8,7629672,as stored
+GameDVR,USER32.dll,SetProcessDpiAwarenessContext,0x5c37d0,7629680,as stored
+GameDVR,USER32.dll,GetCursorInfo,0x5c37d8,7629688,as stored
+GameDVR,USER32.dll,GetProcessWindowStation,0x5c37e0,7629696,as stored
+GameDVR,USER32.dll,GetUserObjectInformationW,0x5c37e8,7629704,as stored
+GameDVR,USER32.dll,MessageBoxW,0x5c37f0,7629712,as stored
+GameDVR,USER32.dll,SetThreadDesktop,0x5c37f8,7629720,as stored
+GameDVR,USER32.dll,OpenClipboard,0x5c3800,7629728,as stored
+GameDVR,USER32.dll,OpenInputDesktop,0x5c3808,7629736,as stored
+GameDVR,USER32.dll,GetMonitorInfoA,0x5c3810,7629744,as stored
+GameDVR,USER32.dll,CloseClipboard,0x5c3818,7629752,as stored
+GameDVR,GDI32.dll,CreateCompatibleDC,0x5c3188,7628072,as stored
+GameDVR,GDI32.dll,CreateCompatibleBitmap,0x5c3190,7628080,as stored
+GameDVR,GDI32.dll,BitBlt,0x5c3198,7628088,as stored
+GameDVR,GDI32.dll,DeleteDC,0x5c31a0,7628096,as stored
+GameDVR,GDI32.dll,SelectObject,0x5c31a8,7628104,as stored
+GameDVR,GDI32.dll,DeleteObject,0x5c31b0,7628112,as stored
+GameDVR,SHELL32.dll,SHGetFolderPathW,0x5c3770,7629584,as stored
+GameDVR,SHELL32.dll,ShellExecuteA,0x5c3778,7629592,as stored
+GameDVR,SHELL32.dll,ShellExecuteExW,0x5c3780,7629600,as stored
+GameDVR,ole32.dll,CreateStreamOnHGlobal,0x5c3a70,7630352,as stored
+GameDVR,gdiplus.dll,GdipGetImageEncoders,0x5c39c0,7630176,as stored
+GameDVR,gdiplus.dll,GdipGetImageEncodersSize,0x5c39c8,7630184,as stored
+GameDVR,gdiplus.dll,GdipDrawImageRectI,0x5c39d0,7630192,as stored
+GameDVR,gdiplus.dll,GdipSetInterpolationMode,0x5c39d8,7630200,as stored
+GameDVR,gdiplus.dll,GdipDeleteGraphics,0x5c39e0,7630208,as stored
+GameDVR,gdiplus.dll,GdipCreateBitmapFromHBITMAP,0x5c39e8,7630216,as stored
+GameDVR,gdiplus.dll,GdipCreateBitmapFromScan0,0x5c39f0,7630224,as stored
+GameDVR,gdiplus.dll,GdipAlloc,0x5c39f8,7630232,as stored
+GameDVR,gdiplus.dll,GdipFree,0x5c3a00,7630240,as stored
+GameDVR,gdiplus.dll,GdiplusStartup,0x5c3a08,7630248,as stored
+GameDVR,gdiplus.dll,GdipCloneImage,0x5c3a10,7630256,as stored
+GameDVR,gdiplus.dll,GdipDisposeImage,0x5c3a18,7630264,as stored
+GameDVR,gdiplus.dll,GdipSaveImageToStream,0x5c3a20,7630272,as stored
+GameDVR,gdiplus.dll,GdipGetImageGraphicsContext,0x5c3a28,7630280,as stored
+GameDVR,gdiplus.dll,GdipGetImageWidth,0x5c3a30,7630288,as stored
+GameDVR,gdiplus.dll,GdipGetImageHeight,0x5c3a38,7630296,as stored
+GameDVR,KERNEL32.dll,IsDebuggerPresent,0x5c31c0,7628128,as stored
+GameDVR,KERNEL32.dll,IsProcessorFeaturePresent,0x5c31c8,7628136,as stored
+GameDVR,KERNEL32.dll,SetUnhandledExceptionFilter,0x5c31d0,7628144,as stored
+GameDVR,KERNEL32.dll,UnhandledExceptionFilter,0x5c31d8,7628152,as stored
+GameDVR,KERNEL32.dll,RtlLookupFunctionEntry,0x5c31e0,7628160,as stored
+GameDVR,KERNEL32.dll,RtlCaptureContext,0x5c31e8,7628168,as stored
+GameDVR,KERNEL32.dll,GetStringTypeW,0x5c31f0,7628176,as stored
+GameDVR,KERNEL32.dll,LCMapStringEx,0x5c31f8,7628184,as stored
+GameDVR,KERNEL32.dll,GetCPInfo,0x5c3200,7628192,as stored
+GameDVR,KERNEL32.dll,GetStartupInfoW,0x5c3208,7628200,as stored
+GameDVR,KERNEL32.dll,DecodePointer,0x5c3210,7628208,as stored
+GameDVR,KERNEL32.dll,EncodePointer,0x5c3218,7628216,as stored
+GameDVR,KERNEL32.dll,InitializeSListHead,0x5c3220,7628224,as stored
+GameDVR,KERNEL32.dll,RtlUnwindEx,0x5c3228,7628232,as stored
+GameDVR,KERNEL32.dll,InitializeCriticalSectionAndSpinCount,0x5c3230,7628240,as stored
+GameDVR,KERNEL32.dll,LoadLibraryExW,0x5c3238,7628248,as stored
+GameDVR,KERNEL32.dll,CreateThread,0x5c3240,7628256,as stored
+GameDVR,KERNEL32.dll,ExitThread,0x5c3248,7628264,as stored
+GameDVR,KERNEL32.dll,FreeLibraryAndExitThread,0x5c3250,7628272,as stored
+GameDVR,KERNEL32.dll,GetCommandLineA,0x5c3258,7628280,as stored
+GameDVR,KERNEL32.dll,GetCommandLineW,0x5c3260,7628288,as stored
+GameDVR,KERNEL32.dll,SystemTimeToTzSpecificLocalTime,0x5c3268,7628296,as stored
+GameDVR,KERNEL32.dll,FileTimeToSystemTime,0x5c3270,7628304,as stored
+GameDVR,KERNEL32.dll,SetStdHandle,0x5c3278,7628312,as stored
+GameDVR,KERNEL32.dll,GetConsoleOutputCP,0x5c3280,7628320,as stored
+GameDVR,KERNEL32.dll,SetConsoleCtrlHandler,0x5c3288,7628328,as stored
+GameDVR,KERNEL32.dll,FlsAlloc,0x5c3290,7628336,as stored
+GameDVR,KERNEL32.dll,FlsGetValue,0x5c3298,7628344,as stored
+GameDVR,KERNEL32.dll,FlsSetValue,0x5c32a0,7628352,as stored
+GameDVR,KERNEL32.dll,FlsFree,0x5c32a8,7628360,as stored
+GameDVR,KERNEL32.dll,CompareStringW,0x5c32b0,7628368,as stored
+GameDVR,KERNEL32.dll,LCMapStringW,0x5c32b8,7628376,as stored
+GameDVR,KERNEL32.dll,GetLocaleInfoW,0x5c32c0,7628384,as stored
+GameDVR,KERNEL32.dll,IsValidLocale,0x5c32c8,7628392,as stored
+GameDVR,KERNEL32.dll,GetUserDefaultLCID,0x5c32d0,7628400,as stored
+GameDVR,KERNEL32.dll,EnumSystemLocalesW,0x5c32d8,7628408,as stored
+GameDVR,KERNEL32.dll,GetTimeZoneInformation,0x5c32e0,7628416,as stored
+GameDVR,KERNEL32.dll,IsValidCodePage,0x5c32e8,7628424,as stored
+GameDVR,KERNEL32.dll,GetOEMCP,0x5c32f0,7628432,as stored
+GameDVR,KERNEL32.dll,InitializeCriticalSectionEx,0x5c32f8,7628440,as stored
+GameDVR,KERNEL32.dll,WakeAllConditionVariable,0x5c3300,7628448,as stored
+GameDVR,KERNEL32.dll,WakeConditionVariable,0x5c3308,7628456,as stored
+GameDVR,KERNEL32.dll,RtlPcToFileHeader,0x5c3310,7628464,as stored
+GameDVR,KERNEL32.dll,GetFileInformationByHandleEx,0x5c3318,7628472,as stored
+GameDVR,KERNEL32.dll,MoveFileExW,0x5c3320,7628480,as stored
+GameDVR,KERNEL32.dll,CopyFileW,0x5c3328,7628488,as stored
+GameDVR,KERNEL32.dll,GetEnvironmentStringsW,0x5c3330,7628496,as stored
+GameDVR,KERNEL32.dll,FreeEnvironmentStringsW,0x5c3338,7628504,as stored
+GameDVR,KERNEL32.dll,SetEnvironmentVariableW,0x5c3340,7628512,as stored
+GameDVR,KERNEL32.dll,WriteConsoleW,0x5c3348,7628520,as stored
+GameDVR,KERNEL32.dll,CompareStringEx,0x5c3350,7628528,as stored
+GameDVR,KERNEL32.dll,GlobalLock,0x5c3358,7628536,as stored
+GameDVR,KERNEL32.dll,SetFileInformationByHandle,0x5c3360,7628544,as stored
+GameDVR,KERNEL32.dll,GetFinalPathNameByHandleW,0x5c3368,7628552,as stored
+GameDVR,KERNEL32.dll,GetFileInformationByHandle,0x5c3370,7628560,as stored
+GameDVR,KERNEL32.dll,FindFirstFileExW,0x5c3378,7628568,as stored
+GameDVR,KERNEL32.dll,CreateDirectoryW,0x5c3380,7628576,as stored
+GameDVR,KERNEL32.dll,GetCurrentDirectoryW,0x5c3388,7628584,as stored
+GameDVR,KERNEL32.dll,SleepConditionVariableSRW,0x5c3390,7628592,as stored
+GameDVR,KERNEL32.dll,InitOnceComplete,0x5c3398,7628600,as stored
+GameDVR,KERNEL32.dll,InitOnceBeginInitialize,0x5c33a0,7628608,as stored
+GameDVR,KERNEL32.dll,GetLocaleInfoEx,0x5c33a8,7628616,as stored
+GameDVR,KERNEL32.dll,QueryPerformanceFrequency,0x5c33b0,7628624,as stored
+GameDVR,KERNEL32.dll,TryAcquireSRWLockExclusive,0x5c33b8,7628632,as stored
+GameDVR,KERNEL32.dll,GetOverlappedResult,0x5c33c0,7628640,as stored
+GameDVR,KERNEL32.dll,RaiseException,0x5c33c8,7628648,as stored
+GameDVR,KERNEL32.dll,AreFileApisANSI,0x5c33d0,7628656,as stored
+GameDVR,KERNEL32.dll,GetLastError,0x5c33d8,7628664,as stored
+GameDVR,KERNEL32.dll,MultiByteToWideChar,0x5c33e0,7628672,as stored
+GameDVR,KERNEL32.dll,SetCurrentDirectoryA,0x5c33e8,7628680,as stored
+GameDVR,KERNEL32.dll,GetFullPathNameW,0x5c33f0,7628688,as stored
+GameDVR,KERNEL32.dll,ReadFile,0x5c33f8,7628696,as stored
+GameDVR,KERNEL32.dll,SetFileAttributesW,0x5c3400,7628704,as stored
+GameDVR,KERNEL32.dll,WriteFile,0x5c3408,7628712,as stored
+GameDVR,KERNEL32.dll,GetTempPathA,0x5c3410,7628720,as stored
+GameDVR,KERNEL32.dll,GetVolumeInformationA,0x5c3418,7628728,as stored
+GameDVR,KERNEL32.dll,CloseHandle,0x5c3420,7628736,as stored
+GameDVR,KERNEL32.dll,SetHandleInformation,0x5c3428,7628744,as stored
+GameDVR,KERNEL32.dll,CreatePipe,0x5c3430,7628752,as stored
+GameDVR,KERNEL32.dll,PeekNamedPipe,0x5c3438,7628760,as stored
+GameDVR,KERNEL32.dll,WaitForSingleObject,0x5c3440,7628768,as stored
+GameDVR,KERNEL32.dll,CreateMutexA,0x5c3448,7628776,as stored
+GameDVR,KERNEL32.dll,Sleep,0x5c3450,7628784,as stored
+GameDVR,KERNEL32.dll,GetCurrentProcess,0x5c3458,7628792,as stored
+GameDVR,KERNEL32.dll,GetCurrentProcessId,0x5c3460,7628800,as stored
+GameDVR,KERNEL32.dll,ExitProcess,0x5c3468,7628808,as stored
+GameDVR,KERNEL32.dll,TerminateProcess,0x5c3470,7628816,as stored
+GameDVR,KERNEL32.dll,CreateProcessA,0x5c3478,7628824,as stored
+GameDVR,KERNEL32.dll,OpenProcess,0x5c3480,7628832,as stored
+GameDVR,KERNEL32.dll,GetTickCount64,0x5c3488,7628840,as stored
+GameDVR,KERNEL32.dll,GetSystemDirectoryA,0x5c3490,7628848,as stored
+GameDVR,KERNEL32.dll,FreeLibrary,0x5c3498,7628856,as stored
+GameDVR,KERNEL32.dll,GetModuleFileNameA,0x5c34a0,7628864,as stored
+GameDVR,KERNEL32.dll,GetModuleFileNameW,0x5c34a8,7628872,as stored
+GameDVR,KERNEL32.dll,GetProcAddress,0x5c34b0,7628880,as stored
+GameDVR,KERNEL32.dll,LoadLibraryW,0x5c34b8,7628888,as stored
+GameDVR,KERNEL32.dll,GlobalUnlock,0x5c34c0,7628896,as stored
+GameDVR,KERNEL32.dll,RtlUnwind,0x5c34c8,7628904,as stored
+GameDVR,KERNEL32.dll,LocalFree,0x5c34d0,7628912,as stored
+GameDVR,KERNEL32.dll,QueryFullProcessImageNameW,0x5c34d8,7628920,as stored
+GameDVR,KERNEL32.dll,SetDllDirectoryW,0x5c34e0,7628928,as stored
+GameDVR,KERNEL32.dll,GetComputerNameW,0x5c34e8,7628936,as stored
+GameDVR,KERNEL32.dll,WideCharToMultiByte,0x5c34f0,7628944,as stored
+GameDVR,KERNEL32.dll,CreateToolhelp32Snapshot,0x5c34f8,7628952,as stored
+GameDVR,KERNEL32.dll,Process32FirstW,0x5c3500,7628960,as stored
+GameDVR,KERNEL32.dll,Process32NextW,0x5c3508,7628968,as stored
+GameDVR,KERNEL32.dll,SetLastError,0x5c3510,7628976,as stored
+GameDVR,KERNEL32.dll,InitializeSRWLock,0x5c3518,7628984,as stored
+GameDVR,KERNEL32.dll,ReleaseSRWLockExclusive,0x5c3520,7628992,as stored
+GameDVR,KERNEL32.dll,ReleaseSRWLockShared,0x5c3528,7629000,as stored
+GameDVR,KERNEL32.dll,AcquireSRWLockExclusive,0x5c3530,7629008,as stored
+GameDVR,KERNEL32.dll,AcquireSRWLockShared,0x5c3538,7629016,as stored
+GameDVR,KERNEL32.dll,GetCurrentThreadId,0x5c3540,7629024,as stored
+GameDVR,KERNEL32.dll,TlsAlloc,0x5c3548,7629032,as stored
+GameDVR,KERNEL32.dll,TlsGetValue,0x5c3550,7629040,as stored
+GameDVR,KERNEL32.dll,TlsSetValue,0x5c3558,7629048,as stored
+GameDVR,KERNEL32.dll,TlsFree,0x5c3560,7629056,as stored
+GameDVR,KERNEL32.dll,GetSystemInfo,0x5c3568,7629064,as stored
+GameDVR,KERNEL32.dll,VirtualProtect,0x5c3570,7629072,as stored
+GameDVR,KERNEL32.dll,VirtualFree,0x5c3578,7629080,as stored
+GameDVR,KERNEL32.dll,SwitchToFiber,0x5c3580,7629088,as stored
+GameDVR,KERNEL32.dll,DeleteFiber,0x5c3588,7629096,as stored
+GameDVR,KERNEL32.dll,CreateFiberEx,0x5c3590,7629104,as stored
+GameDVR,KERNEL32.dll,GetFileType,0x5c3598,7629112,as stored
+GameDVR,KERNEL32.dll,GetSystemTime,0x5c35a0,7629120,as stored
+GameDVR,KERNEL32.dll,SystemTimeToFileTime,0x5c35a8,7629128,as stored
+GameDVR,KERNEL32.dll,FindClose,0x5c35b0,7629136,as stored
+GameDVR,KERNEL32.dll,FindFirstFileW,0x5c35b8,7629144,as stored
+GameDVR,KERNEL32.dll,FindNextFileW,0x5c35c0,7629152,as stored
+GameDVR,KERNEL32.dll,GetModuleHandleExW,0x5c35c8,7629160,as stored
+GameDVR,KERNEL32.dll,LoadLibraryA,0x5c35d0,7629168,as stored
+GameDVR,KERNEL32.dll,FormatMessageA,0x5c35d8,7629176,as stored
+GameDVR,KERNEL32.dll,InitializeCriticalSection,0x5c35e0,7629184,as stored
+GameDVR,KERNEL32.dll,EnterCriticalSection,0x5c35e8,7629192,as stored
+GameDVR,KERNEL32.dll,LeaveCriticalSection,0x5c35f0,7629200,as stored
+GameDVR,KERNEL32.dll,TryEnterCriticalSection,0x5c35f8,7629208,as stored
+GameDVR,KERNEL32.dll,DeleteCriticalSection,0x5c3600,7629216,as stored
+GameDVR,KERNEL32.dll,ReleaseSemaphore,0x5c3608,7629224,as stored
+GameDVR,KERNEL32.dll,GetExitCodeThread,0x5c3610,7629232,as stored
+GameDVR,KERNEL32.dll,CreateSemaphoreA,0x5c3618,7629240,as stored
+GameDVR,KERNEL32.dll,GetEnvironmentVariableW,0x5c3620,7629248,as stored
+GameDVR,KERNEL32.dll,GetACP,0x5c3628,7629256,as stored
+GameDVR,KERNEL32.dll,GetStdHandle,0x5c3630,7629264,as stored
+GameDVR,KERNEL32.dll,GetModuleHandleW,0x5c3638,7629272,as stored
+GameDVR,KERNEL32.dll,RtlVirtualUnwind,0x5c3640,7629280,as stored
+GameDVR,KERNEL32.dll,GetSystemTimeAsFileTime,0x5c3648,7629288,as stored
+GameDVR,KERNEL32.dll,ConvertFiberToThread,0x5c3650,7629296,as stored
+GameDVR,KERNEL32.dll,ConvertThreadToFiberEx,0x5c3658,7629304,as stored
+GameDVR,KERNEL32.dll,GetConsoleMode,0x5c3660,7629312,as stored
+GameDVR,KERNEL32.dll,SetConsoleMode,0x5c3668,7629320,as stored
+GameDVR,KERNEL32.dll,ReadConsoleA,0x5c3670,7629328,as stored
+GameDVR,KERNEL32.dll,ReadConsoleW,0x5c3678,7629336,as stored
+GameDVR,KERNEL32.dll,FlushFileBuffers,0x5c3680,7629344,as stored
+GameDVR,KERNEL32.dll,GetDriveTypeW,0x5c3688,7629352,as stored
+GameDVR,KERNEL32.dll,QueryPerformanceCounter,0x5c3690,7629360,as stored
+GameDVR,KERNEL32.dll,MapViewOfFile,0x5c3698,7629368,as stored
+GameDVR,KERNEL32.dll,CreateFileMappingW,0x5c36a0,7629376,as stored
+GameDVR,KERNEL32.dll,GetProcessHeap,0x5c36a8,7629384,as stored
+GameDVR,KERNEL32.dll,LockFileEx,0x5c36b0,7629392,as stored
+GameDVR,KERNEL32.dll,SetFilePointerEx,0x5c36b8,7629400,as stored
+GameDVR,KERNEL32.dll,HeapDestroy,0x5c36c0,7629408,as stored
+GameDVR,KERNEL32.dll,HeapCompact,0x5c36c8,7629416,as stored
+GameDVR,KERNEL32.dll,HeapAlloc,0x5c36d0,7629424,as stored
+GameDVR,KERNEL32.dll,HeapReAlloc,0x5c36d8,7629432,as stored
+GameDVR,KERNEL32.dll,DeleteFileW,0x5c36e0,7629440,as stored
+GameDVR,KERNEL32.dll,WaitForSingleObjectEx,0x5c36e8,7629448,as stored
+GameDVR,KERNEL32.dll,FlushViewOfFile,0x5c36f0,7629456,as stored
+GameDVR,KERNEL32.dll,GetFileAttributesExW,0x5c36f8,7629464,as stored
+GameDVR,KERNEL32.dll,FormatMessageW,0x5c3700,7629472,as stored
+GameDVR,KERNEL32.dll,HeapSize,0x5c3708,7629480,as stored
+GameDVR,KERNEL32.dll,HeapValidate,0x5c3710,7629488,as stored
+GameDVR,KERNEL32.dll,UnmapViewOfFile,0x5c3718,7629496,as stored
+GameDVR,KERNEL32.dll,GetFileAttributesW,0x5c3720,7629504,as stored
+GameDVR,KERNEL32.dll,CreateFileW,0x5c3728,7629512,as stored
+GameDVR,KERNEL32.dll,GetTempPathW,0x5c3730,7629520,as stored
+GameDVR,KERNEL32.dll,UnlockFileEx,0x5c3738,7629528,as stored
+GameDVR,KERNEL32.dll,SetEndOfFile,0x5c3740,7629536,as stored
+GameDVR,KERNEL32.dll,OutputDebugStringA,0x5c3748,7629544,as stored
+GameDVR,KERNEL32.dll,HeapFree,0x5c3750,7629552,as stored
+GameDVR,KERNEL32.dll,HeapCreate,0x5c3758,7629560,as stored
+GameDVR,KERNEL32.dll,GetFileSizeEx,0x5c3760,7629568,as stored
+AppData WebView,ADVAPI32.dll,AllocateAndInitializeSid,0x17e6b0,1547408,as stored
+AppData WebView,ADVAPI32.dll,CheckTokenMembership,0x17e6b8,1547416,as stored
+AppData WebView,ADVAPI32.dll,FreeSid,0x17e6c0,1547424,as stored
+AppData WebView,ADVAPI32.dll,GetUserNameA,0x17e6c8,1547432,as stored
+AppData WebView,ADVAPI32.dll,GetUserNameW,0x17e6d0,1547440,as stored
+AppData WebView,KERNEL32.dll,AssignProcessToJobObject,0x17e6e0,1547456,as stored
+AppData WebView,KERNEL32.dll,CloseHandle,0x17e6e8,1547464,as stored
+AppData WebView,KERNEL32.dll,CopyFileA,0x17e6f0,1547472,as stored
+AppData WebView,KERNEL32.dll,CreateFileA,0x17e6f8,1547480,as stored
+AppData WebView,KERNEL32.dll,CreateFileMappingW,0x17e700,1547488,as stored
+AppData WebView,KERNEL32.dll,CreateFileW,0x17e708,1547496,as stored
+AppData WebView,KERNEL32.dll,CreateJobObjectW,0x17e710,1547504,as stored
+AppData WebView,KERNEL32.dll,CreateProcessW,0x17e718,1547512,as stored
+AppData WebView,KERNEL32.dll,CreateThread,0x17e720,1547520,as stored
+AppData WebView,KERNEL32.dll,DeleteCriticalSection,0x17e728,1547528,as stored
+AppData WebView,KERNEL32.dll,DeleteFileW,0x17e730,1547536,as stored
+AppData WebView,KERNEL32.dll,DeleteProcThreadAttributeList,0x17e738,1547544,as stored
+AppData WebView,KERNEL32.dll,DuplicateHandle,0x17e740,1547552,as stored
+AppData WebView,KERNEL32.dll,EnterCriticalSection,0x17e748,1547560,as stored
+AppData WebView,KERNEL32.dll,ExitThread,0x17e750,1547568,as stored
+AppData WebView,KERNEL32.dll,FindResourceW,0x17e758,1547576,as stored
+AppData WebView,KERNEL32.dll,FlushInstructionCache,0x17e760,1547584,as stored
+AppData WebView,KERNEL32.dll,FlushViewOfFile,0x17e768,1547592,as stored
+AppData WebView,KERNEL32.dll,FormatMessageA,0x17e770,1547600,as stored
+AppData WebView,KERNEL32.dll,GetCommandLineW,0x17e778,1547608,as stored
+AppData WebView,KERNEL32.dll,GetCurrentProcess,0x17e780,1547616,as stored
+AppData WebView,KERNEL32.dll,GetCurrentThread,0x17e788,1547624,as stored
+AppData WebView,KERNEL32.dll,GetCurrentThreadId,0x17e790,1547632,as stored
+AppData WebView,KERNEL32.dll,GetEnvironmentVariableA,0x17e798,1547640,as stored
+AppData WebView,KERNEL32.dll,GetExitCodeProcess,0x17e7a0,1547648,as stored
+AppData WebView,KERNEL32.dll,GetExitCodeThread,0x17e7a8,1547656,as stored
+AppData WebView,KERNEL32.dll,GetFileAttributesW,0x17e7b0,1547664,as stored
+AppData WebView,KERNEL32.dll,GetFileSize,0x17e7b8,1547672,as stored
+AppData WebView,KERNEL32.dll,GetLastError,0x17e7c0,1547680,as stored
+AppData WebView,KERNEL32.dll,GetModuleFileNameA,0x17e7c8,1547688,as stored
+AppData WebView,KERNEL32.dll,GetModuleHandleA,0x17e7d0,1547696,as stored
+AppData WebView,KERNEL32.dll,GetModuleHandleW,0x17e7d8,1547704,as stored
+AppData WebView,KERNEL32.dll,GetProcAddress,0x17e7e0,1547712,as stored
+AppData WebView,KERNEL32.dll,GetProcessHeap,0x17e7e8,1547720,as stored
+AppData WebView,KERNEL32.dll,GetSystemInfo,0x17e7f0,1547728,as stored
+AppData WebView,KERNEL32.dll,GetSystemTimeAsFileTime,0x17e7f8,1547736,as stored
+AppData WebView,KERNEL32.dll,GetTempFileNameW,0x17e800,1547744,as stored
+AppData WebView,KERNEL32.dll,GetTempPathW,0x17e808,1547752,as stored
+AppData WebView,KERNEL32.dll,GetThreadId,0x17e810,1547760,as stored
+AppData WebView,KERNEL32.dll,GetTickCount,0x17e818,1547768,as stored
+AppData WebView,KERNEL32.dll,GetTickCount64,0x17e820,1547776,as stored
+AppData WebView,KERNEL32.dll,GetTimeZoneInformation,0x17e828,1547784,as stored
+AppData WebView,KERNEL32.dll,HeapAlloc,0x17e830,1547792,as stored
+AppData WebView,KERNEL32.dll,HeapFree,0x17e838,1547800,as stored
+AppData WebView,KERNEL32.dll,InitializeConditionVariable,0x17e840,1547808,as stored
+AppData WebView,KERNEL32.dll,InitializeCriticalSection,0x17e848,1547816,as stored
+AppData WebView,KERNEL32.dll,InitializeProcThreadAttributeList,0x17e850,1547824,as stored
+AppData WebView,KERNEL32.dll,IsDBCSLeadByteEx,0x17e858,1547832,as stored
+AppData WebView,KERNEL32.dll,LeaveCriticalSection,0x17e860,1547840,as stored
+AppData WebView,KERNEL32.dll,LoadLibraryW,0x17e868,1547848,as stored
+AppData WebView,KERNEL32.dll,LoadResource,0x17e870,1547856,as stored
+AppData WebView,KERNEL32.dll,LocalFree,0x17e878,1547864,as stored
+AppData WebView,KERNEL32.dll,LockResource,0x17e880,1547872,as stored
+AppData WebView,KERNEL32.dll,MapViewOfFile,0x17e888,1547880,as stored
+AppData WebView,KERNEL32.dll,MultiByteToWideChar,0x17e890,1547888,as stored
+AppData WebView,KERNEL32.dll,OpenProcess,0x17e898,1547896,as stored
+AppData WebView,KERNEL32.dll,RaiseException,0x17e8a0,1547904,as stored
+AppData WebView,KERNEL32.dll,ReadFile,0x17e8a8,1547912,as stored
+AppData WebView,KERNEL32.dll,ResumeThread,0x17e8b0,1547920,as stored
+AppData WebView,KERNEL32.dll,RtlCaptureContext,0x17e8b8,1547928,as stored
+AppData WebView,KERNEL32.dll,RtlLookupFunctionEntry,0x17e8c0,1547936,as stored
+AppData WebView,KERNEL32.dll,RtlUnwindEx,0x17e8c8,1547944,as stored
+AppData WebView,KERNEL32.dll,RtlVirtualUnwind,0x17e8d0,1547952,as stored
+AppData WebView,KERNEL32.dll,SetConsoleCtrlHandler,0x17e8d8,1547960,as stored
+AppData WebView,KERNEL32.dll,SetEnvironmentVariableW,0x17e8e0,1547968,as stored
+AppData WebView,KERNEL32.dll,SetInformationJobObject,0x17e8e8,1547976,as stored
+AppData WebView,KERNEL32.dll,SetLastError,0x17e8f0,1547984,as stored
+AppData WebView,KERNEL32.dll,SetUnhandledExceptionFilter,0x17e8f8,1547992,as stored
+AppData WebView,KERNEL32.dll,SizeofResource,0x17e900,1548000,as stored
+AppData WebView,KERNEL32.dll,Sleep,0x17e908,1548008,as stored
+AppData WebView,KERNEL32.dll,SleepConditionVariableCS,0x17e910,1548016,as stored
+AppData WebView,KERNEL32.dll,TerminateProcess,0x17e918,1548024,as stored
+AppData WebView,KERNEL32.dll,TlsAlloc,0x17e920,1548032,as stored
+AppData WebView,KERNEL32.dll,TlsFree,0x17e928,1548040,as stored
+AppData WebView,KERNEL32.dll,TlsGetValue,0x17e930,1548048,as stored
+AppData WebView,KERNEL32.dll,TlsSetValue,0x17e938,1548056,as stored
+AppData WebView,KERNEL32.dll,TryEnterCriticalSection,0x17e940,1548064,as stored
+AppData WebView,KERNEL32.dll,UnmapViewOfFile,0x17e948,1548072,as stored
+AppData WebView,KERNEL32.dll,UpdateProcThreadAttribute,0x17e950,1548080,as stored
+AppData WebView,KERNEL32.dll,VirtualAlloc,0x17e958,1548088,as stored
+AppData WebView,KERNEL32.dll,VirtualFree,0x17e960,1548096,as stored
+AppData WebView,KERNEL32.dll,VirtualProtect,0x17e968,1548104,as stored
+AppData WebView,KERNEL32.dll,VirtualQuery,0x17e970,1548112,as stored
+AppData WebView,KERNEL32.dll,WaitForSingleObject,0x17e978,1548120,as stored
+AppData WebView,KERNEL32.dll,WakeAllConditionVariable,0x17e980,1548128,as stored
+AppData WebView,KERNEL32.dll,WakeConditionVariable,0x17e988,1548136,as stored
+AppData WebView,KERNEL32.dll,WideCharToMultiByte,0x17e990,1548144,as stored
+AppData WebView,KERNEL32.dll,WriteFile,0x17e998,1548152,as stored
+AppData WebView,KERNEL32.dll,__C_specific_handler,0x17e9a0,1548160,as stored
+AppData WebView,msvcrt.dll,___lc_codepage_func,0x17e9b0,1548176,as stored
+AppData WebView,msvcrt.dll,___mb_cur_max_func,0x17e9b8,1548184,as stored
+AppData WebView,msvcrt.dll,__getmainargs,0x17e9c0,1548192,as stored
+AppData WebView,msvcrt.dll,__initenv,0x17e9c8,1548200,as stored
+AppData WebView,msvcrt.dll,__iob_func,0x17e9d0,1548208,as stored
+AppData WebView,msvcrt.dll,__set_app_type,0x17e9d8,1548216,as stored
+AppData WebView,msvcrt.dll,__setusermatherr,0x17e9e0,1548224,as stored
+AppData WebView,msvcrt.dll,_amsg_exit,0x17e9e8,1548232,as stored
+AppData WebView,msvcrt.dll,_cexit,0x17e9f0,1548240,as stored
+AppData WebView,msvcrt.dll,_commode,0x17e9f8,1548248,as stored
+AppData WebView,msvcrt.dll,_errno,0x17ea00,1548256,as stored
+AppData WebView,msvcrt.dll,_filelengthi64,0x17ea08,1548264,as stored
+AppData WebView,msvcrt.dll,_fileno,0x17ea10,1548272,as stored
+AppData WebView,msvcrt.dll,_fmode,0x17ea18,1548280,as stored
+AppData WebView,msvcrt.dll,_fstat64,0x17ea20,1548288,as stored
+AppData WebView,msvcrt.dll,_initterm,0x17ea28,1548296,as stored
+AppData WebView,msvcrt.dll,_lock,0x17ea30,1548304,as stored
+AppData WebView,msvcrt.dll,_lseeki64,0x17ea38,1548312,as stored
+AppData WebView,msvcrt.dll,_onexit,0x17ea40,1548320,as stored
+AppData WebView,msvcrt.dll,_time64,0x17ea48,1548328,as stored
+AppData WebView,msvcrt.dll,_unlock,0x17ea50,1548336,as stored
+AppData WebView,msvcrt.dll,_wassert,0x17ea58,1548344,as stored
+AppData WebView,msvcrt.dll,_wcsicmp,0x17ea60,1548352,as stored
+AppData WebView,msvcrt.dll,_wfopen,0x17ea68,1548360,as stored
+AppData WebView,msvcrt.dll,abort,0x17ea70,1548368,as stored
+AppData WebView,msvcrt.dll,calloc,0x17ea78,1548376,as stored
+AppData WebView,msvcrt.dll,exit,0x17ea80,1548384,as stored
+AppData WebView,msvcrt.dll,fclose,0x17ea88,1548392,as stored
+AppData WebView,msvcrt.dll,fflush,0x17ea90,1548400,as stored
+AppData WebView,msvcrt.dll,fgetpos,0x17ea98,1548408,as stored
+AppData WebView,msvcrt.dll,fopen,0x17eaa0,1548416,as stored
+AppData WebView,msvcrt.dll,fprintf,0x17eaa8,1548424,as stored
+AppData WebView,msvcrt.dll,fputc,0x17eab0,1548432,as stored
+AppData WebView,msvcrt.dll,fputs,0x17eab8,1548440,as stored
+AppData WebView,msvcrt.dll,fread,0x17eac0,1548448,as stored
+AppData WebView,msvcrt.dll,free,0x17eac8,1548456,as stored
+AppData WebView,msvcrt.dll,fsetpos,0x17ead0,1548464,as stored
+AppData WebView,msvcrt.dll,fwrite,0x17ead8,1548472,as stored
+AppData WebView,msvcrt.dll,getc,0x17eae0,1548480,as stored
+AppData WebView,msvcrt.dll,getenv,0x17eae8,1548488,as stored
+AppData WebView,msvcrt.dll,getwc,0x17eaf0,1548496,as stored
+AppData WebView,msvcrt.dll,iswctype,0x17eaf8,1548504,as stored
+AppData WebView,msvcrt.dll,localeconv,0x17eb00,1548512,as stored
+AppData WebView,msvcrt.dll,malloc,0x17eb08,1548520,as stored
+AppData WebView,msvcrt.dll,memchr,0x17eb10,1548528,as stored
+AppData WebView,msvcrt.dll,memcmp,0x17eb18,1548536,as stored
+AppData WebView,msvcrt.dll,memcpy,0x17eb20,1548544,as stored
+AppData WebView,msvcrt.dll,memmove,0x17eb28,1548552,as stored
+AppData WebView,msvcrt.dll,memset,0x17eb30,1548560,as stored
+AppData WebView,msvcrt.dll,putc,0x17eb38,1548568,as stored
+AppData WebView,msvcrt.dll,putwc,0x17eb40,1548576,as stored
+AppData WebView,msvcrt.dll,realloc,0x17eb48,1548584,as stored
+AppData WebView,msvcrt.dll,setlocale,0x17eb50,1548592,as stored
+AppData WebView,msvcrt.dll,setvbuf,0x17eb58,1548600,as stored
+AppData WebView,msvcrt.dll,signal,0x17eb60,1548608,as stored
+AppData WebView,msvcrt.dll,strchr,0x17eb68,1548616,as stored
+AppData WebView,msvcrt.dll,strcmp,0x17eb70,1548624,as stored
+AppData WebView,msvcrt.dll,strcoll,0x17eb78,1548632,as stored
+AppData WebView,msvcrt.dll,strerror,0x17eb80,1548640,as stored
+AppData WebView,msvcrt.dll,strftime,0x17eb88,1548648,as stored
+AppData WebView,msvcrt.dll,strlen,0x17eb90,1548656,as stored
+AppData WebView,msvcrt.dll,strncmp,0x17eb98,1548664,as stored
+AppData WebView,msvcrt.dll,strtoul,0x17eba0,1548672,as stored
+AppData WebView,msvcrt.dll,strxfrm,0x17eba8,1548680,as stored
+AppData WebView,msvcrt.dll,tolower,0x17ebb0,1548688,as stored
+AppData WebView,msvcrt.dll,towlower,0x17ebb8,1548696,as stored
+AppData WebView,msvcrt.dll,towupper,0x17ebc0,1548704,as stored
+AppData WebView,msvcrt.dll,ungetc,0x17ebc8,1548712,as stored
+AppData WebView,msvcrt.dll,ungetwc,0x17ebd0,1548720,as stored
+AppData WebView,msvcrt.dll,vfprintf,0x17ebd8,1548728,as stored
+AppData WebView,msvcrt.dll,vswprintf_s,0x17ebe0,1548736,as stored
+AppData WebView,msvcrt.dll,wcschr,0x17ebe8,1548744,as stored
+AppData WebView,msvcrt.dll,wcscoll,0x17ebf0,1548752,as stored
+AppData WebView,msvcrt.dll,wcscpy_s,0x17ebf8,1548760,as stored
+AppData WebView,msvcrt.dll,wcsftime,0x17ec00,1548768,as stored
+AppData WebView,msvcrt.dll,wcslen,0x17ec08,1548776,as stored
+AppData WebView,msvcrt.dll,wcsncpy_s,0x17ec10,1548784,as stored
+AppData WebView,msvcrt.dll,wcsstr,0x17ec18,1548792,as stored
+AppData WebView,msvcrt.dll,wcsxfrm,0x17ec20,1548800,as stored
+AppData WebView,msvcrt.dll,_strtoui64,0x17ec28,1548808,as stored
+AppData WebView,msvcrt.dll,_strtoi64,0x17ec30,1548816,as stored
+AppData WebView,msvcrt.dll,_write,0x17ec38,1548824,as stored
+AppData WebView,msvcrt.dll,_read,0x17ec40,1548832,as stored
+AppData WebView,msvcrt.dll,_fileno,0x17ec48,1548840,as stored
+AppData WebView,msvcrt.dll,_fdopen,0x17ec50,1548848,as stored
+AppData WebView,ole32.dll,CoCreateInstance,0x17ec60,1548864,as stored
+AppData WebView,ole32.dll,CoInitializeEx,0x17ec68,1548872,as stored
+AppData WebView,ole32.dll,CoInitializeSecurity,0x17ec70,1548880,as stored
+AppData WebView,ole32.dll,CoSetProxyBlanket,0x17ec78,1548888,as stored
+AppData WebView,ole32.dll,CoUninitialize,0x17ec80,1548896,as stored
+AppData WebView,OLEAUT32.dll,SysAllocString,0x17ec90,1548912,as stored
+AppData WebView,OLEAUT32.dll,SysFreeString,0x17ec98,1548920,as stored
+AppData WebView,OLEAUT32.dll,VariantClear,0x17eca0,1548928,as stored
+AppData WebView,OLEAUT32.dll,VariantInit,0x17eca8,1548936,as stored
+AppData WebView,SHELL32.dll,CommandLineToArgvW,0x17ecb8,1548952,as stored
+AppData WebView,SHELL32.dll,SHGetFolderPathA,0x17ecc0,1548960,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#112,0x446920,6212912,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#19,0x446928,6212920,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#16,0x446930,6212928,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#15,0x446938,6212936,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#9,0x446940,6212944,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#8,0x446948,6212952,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#11,0x446950,6212960,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#12,0x446958,6212968,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#51,0x446960,6212976,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#111,0x446968,6212984,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSAIoctl,0x446970,6212992,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#52,0x446978,6213000,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSARecvFrom,0x446980,6213008,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSASocketW,0x446988,6213016,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSASend,0x446990,6213024,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSARecv,0x446998,6213032,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#57,0x4469a0,6213040,as stored
+AppData WebView / resource 1555592,WS2_32.dll,WSADuplicateSocketW,0x4469a8,6213048,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#5,0x4469b0,6213056,as stored
+AppData WebView / resource 1555592,WS2_32.dll,FreeAddrInfoW,0x4469b8,6213064,as stored
+AppData WebView / resource 1555592,WS2_32.dll,GetAddrInfoW,0x4469c0,6213072,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#22,0x4469c8,6213080,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#23,0x4469d0,6213088,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#21,0x4469d8,6213096,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#13,0x4469e0,6213104,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#4,0x4469e8,6213112,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#3,0x4469f0,6213120,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#2,0x4469f8,6213128,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#116,0x446a00,6213136,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#115,0x446a08,6213144,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#18,0x446a10,6213152,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#7,0x446a18,6213160,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#6,0x446a20,6213168,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#10,0x446a28,6213176,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#55,0x446a30,6213184,as stored
+AppData WebView / resource 1555592,WS2_32.dll,#56,0x446a38,6213192,as stored
+AppData WebView / resource 1555592,IPHLPAPI.DLL,GetAdaptersAddresses,0x446158,6210920,as stored
+AppData WebView / resource 1555592,USERENV.dll,GetUserProfileDirectoryW,0x446910,6212896,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertDuplicateCertificateContext,0x446118,6210856,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertGetCertificateContextProperty,0x446120,6210864,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertFindCertificateInStore,0x446128,6210872,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertEnumCertificatesInStore,0x446130,6210880,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertCloseStore,0x446138,6210888,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertFreeCertificateContext,0x446140,6210896,as stored
+AppData WebView / resource 1555592,CRYPT32.dll,CertOpenStore,0x446148,6210904,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlLookupFunctionEntry,0x446168,6210936,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlUnwindEx,0x446170,6210944,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WriteConsoleW,0x446178,6210952,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleTitleA,0x446180,6210960,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetStdHandle,0x446188,6210968,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleMode,0x446190,6210976,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetConsoleMode,0x446198,6210984,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,QueryPerformanceFrequency,0x4461a0,6210992,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,QueryPerformanceCounter,0x4461a8,6211000,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SizeofResource,0x4461b0,6211008,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LockResource,0x4461b8,6211016,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LoadResource,0x4461c0,6211024,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FindResourceW,0x4461c8,6211032,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ExpandEnvironmentStringsA,0x4461d0,6211040,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,UnmapViewOfFile,0x4461d8,6211048,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateFileMappingA,0x4461e0,6211056,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,MapViewOfFile,0x4461e8,6211064,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetConsoleWindow,0x4461f0,6211072,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemFirmwareTable,0x4461f8,6211080,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,HeapFree,0x446200,6211088,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,HeapAlloc,0x446208,6211096,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetProcessHeap,0x446210,6211104,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,MultiByteToWideChar,0x446218,6211112,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetPriorityClass,0x446220,6211120,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCurrentProcess,0x446228,6211128,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetThreadPriority,0x446230,6211136,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemPowerStatus,0x446238,6211144,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCurrentThread,0x446240,6211152,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetProcAddress,0x446248,6211160,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetModuleHandleW,0x446250,6211168,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetTickCount,0x446258,6211176,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CloseHandle,0x446260,6211184,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FreeConsole,0x446268,6211192,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,VirtualProtect,0x446270,6211200,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,VirtualFree,0x446278,6211208,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,VirtualAlloc,0x446280,6211216,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetLargePageMinimum,0x446288,6211224,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LocalAlloc,0x446290,6211232,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetLastError,0x446298,6211240,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LocalFree,0x4462a0,6211248,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlushInstructionCache,0x4462a8,6211256,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCurrentThreadId,0x4462b0,6211264,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,AddVectoredExceptionHandler,0x4462b8,6211272,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DeviceIoControl,0x4462c0,6211280,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetModuleFileNameW,0x4462c8,6211288,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateFileW,0x4462d0,6211296,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetLastError,0x4462d8,6211304,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemTime,0x4462e0,6211312,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SystemTimeToFileTime,0x4462e8,6211320,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetModuleHandleExW,0x4462f0,6211328,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,Sleep,0x4462f8,6211336,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitializeSRWLock,0x446300,6211344,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReleaseSRWLockExclusive,0x446308,6211352,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReleaseSRWLockShared,0x446310,6211360,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,AcquireSRWLockExclusive,0x446318,6211368,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,AcquireSRWLockShared,0x446320,6211376,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,TlsAlloc,0x446328,6211384,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,TlsGetValue,0x446330,6211392,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,TlsSetValue,0x446338,6211400,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,TlsFree,0x446340,6211408,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemInfo,0x446348,6211416,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SwitchToFiber,0x446350,6211424,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DeleteFiber,0x446358,6211432,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateFiberEx,0x446360,6211440,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FindClose,0x446368,6211448,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FindFirstFileW,0x446370,6211456,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FindNextFileW,0x446378,6211464,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WideCharToMultiByte,0x446380,6211472,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemDirectoryA,0x446388,6211480,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FreeLibrary,0x446390,6211488,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LoadLibraryA,0x446398,6211496,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FormatMessageA,0x4463a0,6211504,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileType,0x4463a8,6211512,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WriteFile,0x4463b0,6211520,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetEnvironmentVariableW,0x4463b8,6211528,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetACP,0x4463c0,6211536,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ConvertFiberToThread,0x4463c8,6211544,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ConvertThreadToFiberEx,0x4463d0,6211552,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCurrentProcessId,0x4463d8,6211560,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemTimeAsFileTime,0x4463e0,6211568,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LoadLibraryW,0x4463e8,6211576,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReadConsoleA,0x4463f0,6211584,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReadConsoleW,0x4463f8,6211592,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,PostQueuedCompletionStatus,0x446400,6211600,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateFileA,0x446408,6211608,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DuplicateHandle,0x446410,6211616,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetEvent,0x446418,6211624,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ResetEvent,0x446420,6211632,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WaitForSingleObject,0x446428,6211640,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateEventA,0x446430,6211648,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,QueueUserWorkItem,0x446438,6211656,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RegisterWaitForSingleObject,0x446440,6211664,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,UnregisterWait,0x446448,6211672,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetNumberOfConsoleInputEvents,0x446450,6211680,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReadConsoleInputW,0x446458,6211688,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FillConsoleOutputCharacterW,0x446460,6211696,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FillConsoleOutputAttribute,0x446468,6211704,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetConsoleCursorInfo,0x446470,6211712,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleCursorInfo,0x446478,6211720,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetConsoleScreenBufferInfo,0x446480,6211728,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleCursorPosition,0x446488,6211736,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleTextAttribute,0x446490,6211744,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlushFileBuffers,0x446498,6211752,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetDiskFreeSpaceW,0x4464a0,6211760,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileAttributesW,0x4464a8,6211768,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileInformationByHandle,0x4464b0,6211776,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileSizeEx,0x4464b8,6211784,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFinalPathNameByHandleW,0x4464c0,6211792,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFullPathNameW,0x4464c8,6211800,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReadFile,0x4464d0,6211808,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RemoveDirectoryW,0x4464d8,6211816,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetFilePointerEx,0x4464e0,6211824,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetFileTime,0x4464e8,6211832,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlushViewOfFile,0x4464f0,6211840,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReOpenFile,0x4464f8,6211848,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CopyFileW,0x446500,6211856,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,MoveFileExW,0x446508,6211864,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateHardLinkW,0x446510,6211872,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileInformationByHandleEx,0x446518,6211880,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateSymbolicLinkW,0x446520,6211888,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitializeCriticalSection,0x446528,6211896,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,EnterCriticalSection,0x446530,6211904,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LeaveCriticalSection,0x446538,6211912,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DeleteCriticalSection,0x446540,6211920,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitOnceExecuteOnce,0x446548,6211928,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitializeConditionVariable,0x446550,6211936,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WakeConditionVariable,0x446558,6211944,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WakeAllConditionVariable,0x446560,6211952,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SleepConditionVariableCS,0x446568,6211960,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReleaseSemaphore,0x446570,6211968,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetExitCodeThread,0x446578,6211976,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlUnwind,0x446580,6211984,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetNativeSystemInfo,0x446588,6211992,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetModuleHandleA,0x446590,6212000,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetProcessAffinityMask,0x446598,6212008,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetThreadAffinityMask,0x4465a0,6212016,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateSemaphoreA,0x4465a8,6212024,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetConsoleCtrlHandler,0x4465b0,6212032,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCurrentDirectoryW,0x4465b8,6212040,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetLongPathNameW,0x4465c0,6212048,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetShortPathNameW,0x4465c8,6212056,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateIoCompletionPort,0x4465d0,6212064,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ReadDirectoryChangesW,0x4465d8,6212072,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetEnvironmentStringsW,0x4465e0,6212080,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FreeEnvironmentStringsW,0x4465e8,6212088,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetEnvironmentVariableW,0x4465f0,6212096,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetCurrentDirectoryW,0x4465f8,6212104,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetTempPathW,0x446600,6212112,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GlobalMemoryStatusEx,0x446608,6212120,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetSystemTimePreciseAsFileTime,0x446610,6212128,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FileTimeToSystemTime,0x446618,6212136,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,K32GetProcessMemoryInfo,0x446620,6212144,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetHandleInformation,0x446628,6212152,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CancelIoEx,0x446630,6212160,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CancelIo,0x446638,6212168,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SwitchToThread,0x446640,6212176,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetFileCompletionNotificationModes,0x446648,6212184,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LoadLibraryExW,0x446650,6212192,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetErrorMode,0x446658,6212200,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetQueuedCompletionStatusEx,0x446660,6212208,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ConnectNamedPipe,0x446668,6212216,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetNamedPipeHandleState,0x446670,6212224,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,PeekNamedPipe,0x446678,6212232,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateNamedPipeW,0x446680,6212240,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetOverlappedResult,0x446688,6212248,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CancelSynchronousIo,0x446690,6212256,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetNamedPipeHandleStateA,0x446698,6212264,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetNamedPipeClientProcessId,0x4466a0,6212272,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetNamedPipeServerProcessId,0x4466a8,6212280,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,TerminateProcess,0x4466b0,6212288,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetExitCodeProcess,0x4466b8,6212296,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,UnregisterWaitEx,0x4466c0,6212304,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DebugBreak,0x4466c8,6212312,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LoadLibraryExA,0x4466d0,6212320,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetStartupInfoW,0x4466d8,6212328,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetModuleFileNameA,0x4466e0,6212336,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetVersionExA,0x4466e8,6212344,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetProcessAffinityMask,0x4466f0,6212352,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetComputerNameA,0x4466f8,6212360,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitializeSListHead,0x446700,6212368,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetUnhandledExceptionFilter,0x446708,6212376,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetStringTypeW,0x446710,6212384,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCPInfo,0x446718,6212392,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CompareStringEx,0x446720,6212400,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LCMapStringEx,0x446728,6212408,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,DecodePointer,0x446730,6212416,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,EncodePointer,0x446738,6212424,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,InitializeCriticalSectionEx,0x446740,6212432,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SleepConditionVariableSRW,0x446748,6212440,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetLogicalProcessorInformationEx,0x446750,6212448,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WaitForSingleObjectEx,0x446758,6212456,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlPcToFileHeader,0x446760,6212464,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RaiseException,0x446768,6212472,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateDirectoryW,0x446770,6212480,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlsAlloc,0x446778,6212488,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlsGetValue,0x446780,6212496,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlsSetValue,0x446788,6212504,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FlsFree,0x446790,6212512,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetStdHandle,0x446798,6212520,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCommandLineA,0x4467a0,6212528,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetCommandLineW,0x4467a8,6212536,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CreateThread,0x4467b0,6212544,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ExitThread,0x4467b8,6212552,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FreeLibraryAndExitThread,0x4467c0,6212560,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,IsProcessorFeaturePresent,0x4467c8,6212568,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetDriveTypeW,0x4467d0,6212576,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SystemTimeToTzSpecificLocalTime,0x4467d8,6212584,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ExitProcess,0x4467e0,6212592,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetFileAttributesExW,0x4467e8,6212600,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetFileAttributesW,0x4467f0,6212608,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetConsoleOutputCP,0x4467f8,6212616,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlCaptureContext,0x446800,6212624,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,RtlVirtualUnwind,0x446808,6212632,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,IsDebuggerPresent,0x446810,6212640,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,UnhandledExceptionFilter,0x446818,6212648,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,CompareStringW,0x446820,6212656,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,LCMapStringW,0x446828,6212664,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetLocaleInfoW,0x446830,6212672,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,IsValidLocale,0x446838,6212680,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetUserDefaultLCID,0x446840,6212688,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,EnumSystemLocalesW,0x446848,6212696,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,HeapReAlloc,0x446850,6212704,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetTimeZoneInformation,0x446858,6212712,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,HeapSize,0x446860,6212720,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,HeapQueryInformation,0x446868,6212728,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,SetEndOfFile,0x446870,6212736,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,IsValidCodePage,0x446878,6212744,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,GetOEMCP,0x446880,6212752,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,FindFirstFileExW,0x446888,6212760,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,WriteConsoleInputW,0x446890,6212768,as stored
+AppData WebView / resource 1555592,KERNEL32.dll,ResumeThread,0x446898,6212776,as stored
+AppData WebView / resource 1555592,USER32.dll,ShowWindow,0x4468b8,6212808,as stored
+AppData WebView / resource 1555592,USER32.dll,GetLastInputInfo,0x4468c0,6212816,as stored
+AppData WebView / resource 1555592,USER32.dll,GetUserObjectInformationW,0x4468c8,6212824,as stored
+AppData WebView / resource 1555592,USER32.dll,MessageBoxW,0x4468d0,6212832,as stored
+AppData WebView / resource 1555592,USER32.dll,TranslateMessage,0x4468d8,6212840,as stored
+AppData WebView / resource 1555592,USER32.dll,GetProcessWindowStation,0x4468e0,6212848,as stored
+AppData WebView / resource 1555592,USER32.dll,DispatchMessageA,0x4468e8,6212856,as stored
+AppData WebView / resource 1555592,USER32.dll,GetSystemMetrics,0x4468f0,6212864,as stored
+AppData WebView / resource 1555592,USER32.dll,MapVirtualKeyW,0x4468f8,6212872,as stored
+AppData WebView / resource 1555592,USER32.dll,GetMessageA,0x446900,6212880,as stored
+AppData WebView / resource 1555592,SHELL32.dll,SHGetSpecialFolderPathA,0x4468a8,6212792,as stored
+AppData WebView / resource 1555592,ole32.dll,CoUninitialize,0x446a58,6213224,as stored
+AppData WebView / resource 1555592,ole32.dll,CoCreateInstance,0x446a60,6213232,as stored
+AppData WebView / resource 1555592,ole32.dll,CoInitializeEx,0x446a68,6213240,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,GetUserNameW,0x446000,6210576,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,ReportEventW,0x446008,6210584,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,RegisterEventSourceW,0x446010,6210592,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,DeregisterEventSource,0x446018,6210600,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptEnumProvidersW,0x446020,6210608,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptSignHashW,0x446028,6210616,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptDestroyHash,0x446030,6210624,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptCreateHash,0x446038,6210632,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptDecrypt,0x446040,6210640,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptExportKey,0x446048,6210648,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptGetUserKey,0x446050,6210656,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptGetProvParam,0x446058,6210664,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptSetHashParam,0x446060,6210672,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptDestroyKey,0x446068,6210680,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptReleaseContext,0x446070,6210688,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CryptAcquireContextW,0x446078,6210696,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CreateServiceW,0x446080,6210704,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,QueryServiceStatus,0x446088,6210712,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,CloseServiceHandle,0x446090,6210720,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,OpenSCManagerW,0x446098,6210728,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,QueryServiceConfigA,0x4460a0,6210736,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,DeleteService,0x4460a8,6210744,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,ControlService,0x4460b0,6210752,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,StartServiceW,0x4460b8,6210760,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,OpenServiceW,0x4460c0,6210768,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,LookupPrivilegeValueW,0x4460c8,6210776,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,AdjustTokenPrivileges,0x4460d0,6210784,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,OpenProcessToken,0x4460d8,6210792,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,LsaOpenPolicy,0x4460e0,6210800,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,LsaAddAccountRights,0x4460e8,6210808,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,LsaClose,0x4460f0,6210816,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,GetTokenInformation,0x4460f8,6210824,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,GetUserNameA,0x446100,6210832,as stored
+AppData WebView / resource 1555592,ADVAPI32.dll,SystemFunction036,0x446108,6210840,as stored
+AppData WebView / resource 1555592,bcrypt.dll,BCryptGenRandom,0x446a48,6213208,as stored
+AppData WebView / resource 8119432,CRYPT32.dll,CertFreeCertificateChain,0xe81000,22427800,as stored
+AppData WebView / resource 8119432,CRYPT32.dll,CertFreeCertificateContext,0xe81008,22427808,as stored
+AppData WebView / resource 8119432,CRYPT32.dll,CertGetCertificateChain,0xe81010,22427816,as stored
+AppData WebView / resource 8119432,CRYPT32.dll,CertGetNameStringA,0xe81018,22427824,as stored
+AppData WebView / resource 8119432,CRYPT32.dll,CertVerifyCertificateChainPolicy,0xe81020,22427832,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,CloseHandle,0xe81030,22427848,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,CreateDirectoryA,0xe81038,22427856,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,CreateEventA,0xe81040,22427864,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,CreateSemaphoreA,0xe81048,22427872,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,DeleteCriticalSection,0xe81050,22427880,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,DuplicateHandle,0xe81058,22427888,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,EnterCriticalSection,0xe81060,22427896,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FileTimeToSystemTime,0xe81068,22427904,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FindClose,0xe81070,22427912,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FindFirstFileA,0xe81078,22427920,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FindNextFileA,0xe81080,22427928,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FormatMessageA,0xe81088,22427936,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,FreeLibrary,0xe81090,22427944,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetConsoleMode,0xe81098,22427952,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetCurrentProcess,0xe810a0,22427960,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetCurrentProcessId,0xe810a8,22427968,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetCurrentThread,0xe810b0,22427976,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetCurrentThreadId,0xe810b8,22427984,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetHandleInformation,0xe810c0,22427992,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetLastError,0xe810c8,22428000,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetLocalTime,0xe810d0,22428008,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetModuleFileNameA,0xe810d8,22428016,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetModuleHandleA,0xe810e0,22428024,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetProcAddress,0xe810e8,22428032,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetProcessAffinityMask,0xe810f0,22428040,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetProcessTimes,0xe810f8,22428048,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetStdHandle,0xe81100,22428056,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetSystemTimeAdjustment,0xe81108,22428064,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetSystemTimeAsFileTime,0xe81110,22428072,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetThreadContext,0xe81118,22428080,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetThreadPriority,0xe81120,22428088,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetThreadTimes,0xe81128,22428096,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,GetTickCount,0xe81130,22428104,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,InitializeCriticalSection,0xe81138,22428112,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,IsDBCSLeadByteEx,0xe81140,22428120,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,IsDebuggerPresent,0xe81148,22428128,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,LeaveCriticalSection,0xe81150,22428136,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,LoadLibraryA,0xe81158,22428144,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,LoadLibraryExA,0xe81160,22428152,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,LoadLibraryW,0xe81168,22428160,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,LocalFree,0xe81170,22428168,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,MoveFileExA,0xe81178,22428176,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,MultiByteToWideChar,0xe81180,22428184,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,OpenProcess,0xe81188,22428192,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,OutputDebugStringA,0xe81190,22428200,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,QueryPerformanceCounter,0xe81198,22428208,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,QueryPerformanceFrequency,0xe811a0,22428216,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,RaiseException,0xe811a8,22428224,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,ReleaseSemaphore,0xe811b0,22428232,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,ResetEvent,0xe811b8,22428240,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,ResumeThread,0xe811c0,22428248,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,RtlCaptureContext,0xe811c8,22428256,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,RtlLookupFunctionEntry,0xe811d0,22428264,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,RtlUnwindEx,0xe811d8,22428272,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,RtlVirtualUnwind,0xe811e0,22428280,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetConsoleCtrlHandler,0xe811e8,22428288,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetConsoleMode,0xe811f0,22428296,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetConsoleOutputCP,0xe811f8,22428304,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetConsoleTitleA,0xe81200,22428312,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetDllDirectoryA,0xe81208,22428320,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetEvent,0xe81210,22428328,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetLastError,0xe81218,22428336,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetProcessAffinityMask,0xe81220,22428344,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetSystemTime,0xe81228,22428352,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetThreadContext,0xe81230,22428360,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetThreadPriority,0xe81238,22428368,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SetUnhandledExceptionFilter,0xe81240,22428376,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,Sleep,0xe81248,22428384,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,SuspendThread,0xe81250,22428392,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,TlsAlloc,0xe81258,22428400,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,TlsFree,0xe81260,22428408,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,TlsGetValue,0xe81268,22428416,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,TlsSetValue,0xe81270,22428424,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,TryEnterCriticalSection,0xe81278,22428432,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,VirtualProtect,0xe81280,22428440,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,VirtualQuery,0xe81288,22428448,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,WaitForMultipleObjects,0xe81290,22428456,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,WaitForSingleObject,0xe81298,22428464,as stored
+AppData WebView / resource 8119432,KERNEL32.dll,WideCharToMultiByte,0xe812a0,22428472,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__C_specific_handler,0xe812b0,22428488,as stored
+AppData WebView / resource 8119432,msvcrt.dll,___lc_codepage_func,0xe812b8,22428496,as stored
+AppData WebView / resource 8119432,msvcrt.dll,___mb_cur_max_func,0xe812c0,22428504,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__getmainargs,0xe812c8,22428512,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__initenv,0xe812d0,22428520,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__iob_func,0xe812d8,22428528,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__set_app_type,0xe812e0,22428536,as stored
+AppData WebView / resource 8119432,msvcrt.dll,__setusermatherr,0xe812e8,22428544,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_amsg_exit,0xe812f0,22428552,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_assert,0xe812f8,22428560,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_beginthreadex,0xe81300,22428568,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_cexit,0xe81308,22428576,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_commode,0xe81310,22428584,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_endthreadex,0xe81318,22428592,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_errno,0xe81320,22428600,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_exit,0xe81328,22428608,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_filelengthi64,0xe81330,22428616,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_fileno,0xe81338,22428624,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_fmode,0xe81340,22428632,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_initterm,0xe81348,22428640,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_localtime64,0xe81350,22428648,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_lock,0xe81358,22428656,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_mktime64,0xe81360,22428664,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_read,0xe81368,22428672,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_setjmp,0xe81370,22428680,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_strdup,0xe81378,22428688,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_strtoui64,0xe81380,22428696,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_strtoi64,0xe81388,22428704,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_time64,0xe81390,22428712,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_unlock,0xe81398,22428720,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_utime64,0xe813a0,22428728,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_vscprintf,0xe813a8,22428736,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_vsnprintf,0xe813b0,22428744,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_wfopen_s,0xe813b8,22428752,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_wfreopen_s,0xe813c0,22428760,as stored
+AppData WebView / resource 8119432,msvcrt.dll,_wstat,0xe813c8,22428768,as stored
+AppData WebView / resource 8119432,msvcrt.dll,abort,0xe813d0,22428776,as stored
+AppData WebView / resource 8119432,msvcrt.dll,atexit,0xe813d8,22428784,as stored
+AppData WebView / resource 8119432,msvcrt.dll,atoi,0xe813e0,22428792,as stored
+AppData WebView / resource 8119432,msvcrt.dll,calloc,0xe813e8,22428800,as stored
+AppData WebView / resource 8119432,msvcrt.dll,exit,0xe813f0,22428808,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fclose,0xe813f8,22428816,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fflush,0xe81400,22428824,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fgetpos,0xe81408,22428832,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fopen,0xe81410,22428840,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fprintf,0xe81418,22428848,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fputc,0xe81420,22428856,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fputs,0xe81428,22428864,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fread,0xe81430,22428872,as stored
+AppData WebView / resource 8119432,msvcrt.dll,free,0xe81438,22428880,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fsetpos,0xe81440,22428888,as stored
+AppData WebView / resource 8119432,msvcrt.dll,fwrite,0xe81448,22428896,as stored
+AppData WebView / resource 8119432,msvcrt.dll,getc,0xe81450,22428904,as stored
+AppData WebView / resource 8119432,msvcrt.dll,getenv,0xe81458,22428912,as stored
+AppData WebView / resource 8119432,msvcrt.dll,isdigit,0xe81460,22428920,as stored
+AppData WebView / resource 8119432,msvcrt.dll,islower,0xe81468,22428928,as stored
+AppData WebView / resource 8119432,msvcrt.dll,isspace,0xe81470,22428936,as stored
+AppData WebView / resource 8119432,msvcrt.dll,isupper,0xe81478,22428944,as stored
+AppData WebView / resource 8119432,msvcrt.dll,isxdigit,0xe81480,22428952,as stored
+AppData WebView / resource 8119432,msvcrt.dll,localeconv,0xe81488,22428960,as stored
+AppData WebView / resource 8119432,msvcrt.dll,longjmp,0xe81490,22428968,as stored
+AppData WebView / resource 8119432,msvcrt.dll,malloc,0xe81498,22428976,as stored
+AppData WebView / resource 8119432,msvcrt.dll,memchr,0xe814a0,22428984,as stored
+AppData WebView / resource 8119432,msvcrt.dll,memcmp,0xe814a8,22428992,as stored
+AppData WebView / resource 8119432,msvcrt.dll,memcpy,0xe814b0,22429000,as stored
+AppData WebView / resource 8119432,msvcrt.dll,memmove,0xe814b8,22429008,as stored
+AppData WebView / resource 8119432,msvcrt.dll,memset,0xe814c0,22429016,as stored
+AppData WebView / resource 8119432,msvcrt.dll,remove,0xe814c8,22429024,as stored
+AppData WebView / resource 8119432,msvcrt.dll,realloc,0xe814d0,22429032,as stored
+AppData WebView / resource 8119432,msvcrt.dll,setvbuf,0xe814d8,22429040,as stored
+AppData WebView / resource 8119432,msvcrt.dll,signal,0xe814e0,22429048,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strchr,0xe814e8,22429056,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strcmp,0xe814f0,22429064,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strerror,0xe814f8,22429072,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strlen,0xe81500,22429080,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strncmp,0xe81508,22429088,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strtol,0xe81510,22429096,as stored
+AppData WebView / resource 8119432,msvcrt.dll,strtoul,0xe81518,22429104,as stored
+AppData WebView / resource 8119432,msvcrt.dll,tolower,0xe81520,22429112,as stored
+AppData WebView / resource 8119432,msvcrt.dll,ungetc,0xe81528,22429120,as stored
+AppData WebView / resource 8119432,msvcrt.dll,vfprintf,0xe81530,22429128,as stored
+AppData WebView / resource 8119432,msvcrt.dll,wcslen,0xe81538,22429136,as stored
+AppData WebView / resource 8119432,Secur32.dll,AcquireCredentialsHandleA,0xe81548,22429152,as stored
+AppData WebView / resource 8119432,Secur32.dll,DecryptMessage,0xe81550,22429160,as stored
+AppData WebView / resource 8119432,Secur32.dll,DeleteSecurityContext,0xe81558,22429168,as stored
+AppData WebView / resource 8119432,Secur32.dll,EncryptMessage,0xe81560,22429176,as stored
+AppData WebView / resource 8119432,Secur32.dll,FreeContextBuffer,0xe81568,22429184,as stored
+AppData WebView / resource 8119432,Secur32.dll,FreeCredentialsHandle,0xe81570,22429192,as stored
+AppData WebView / resource 8119432,Secur32.dll,InitializeSecurityContextA,0xe81578,22429200,as stored
+AppData WebView / resource 8119432,Secur32.dll,QueryContextAttributesA,0xe81580,22429208,as stored
+AppData WebView / resource 8119432,WS2_32.dll,WSAGetLastError,0xe81590,22429224,as stored
+AppData WebView / resource 8119432,WS2_32.dll,WSAStartup,0xe81598,22429232,as stored
+AppData WebView / resource 8119432,WS2_32.dll,__WSAFDIsSet,0xe815a0,22429240,as stored
+AppData WebView / resource 8119432,WS2_32.dll,closesocket,0xe815a8,22429248,as stored
+AppData WebView / resource 8119432,WS2_32.dll,connect,0xe815b0,22429256,as stored
+AppData WebView / resource 8119432,WS2_32.dll,freeaddrinfo,0xe815b8,22429264,as stored
+AppData WebView / resource 8119432,WS2_32.dll,getaddrinfo,0xe815c0,22429272,as stored
+AppData WebView / resource 8119432,WS2_32.dll,ioctlsocket,0xe815c8,22429280,as stored
+AppData WebView / resource 8119432,WS2_32.dll,recv,0xe815d0,22429288,as stored
+AppData WebView / resource 8119432,WS2_32.dll,select,0xe815d8,22429296,as stored
+AppData WebView / resource 8119432,WS2_32.dll,send,0xe815e0,22429304,as stored
+AppData WebView / resource 8119432,WS2_32.dll,setsockopt,0xe815e8,22429312,as stored
+AppData WebView / resource 8119432,WS2_32.dll,shutdown,0xe815f0,22429320,as stored
+AppData WebView / resource 8119432,WS2_32.dll,socket,0xe815f8,22429328,as stored

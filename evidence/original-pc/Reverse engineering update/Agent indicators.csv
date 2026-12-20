@@ -1,0 +1,40 @@
+﻿Literal routine file offset,Recovered label or sanitized observation,Caller count,Direct caller file offsets
+1128624,2.58.56.185:3000,1,1100464
+1704544,file_grabs,4,1924992 2227360 2254528 6001120
+1705856,passwords,3,2008496 2259312 2289664
+1711984,credit_cards,2,2008496 2289664
+1712800,app_grabs,5,1924992 2227360 2254528 2263232 6001120
+1712960,Login Data,1,1662000
+1713536,AppMain: C2 init ok,1,1693104
+1716304,wallet_extensions,3,1924992 2227360 2254528
+1717376,MicrosoftEdgeWebView,1,2297184
+1717744,MicrosoftEdgeWebViewUpdate,1,2297680
+1719088,msedgewebview2.exe.part,1,2293600
+1726976,logins.json,2,2231392 2251280
+1728176,Local State,1,1662000
+1728784,credit_cards,1,1662000
+1733216,Web Data,1,1662000
+1738368,AppMain: wsClient.start ok,1,1693104
+1742240,2.58.56.185:3000 [path withheld],1,1095168
+1755744,cardholder,1,1662000
+1756320,encryptedPassword,1,2251280
+1764880,cookies.sqlite,1,2231392
+1772080,setupPersistence: installer exit after decoy,1,1689264
+1772704,AppMain: post-setupPersistence mutex,1,1693104
+1777936,msedgewebview2.exe,1,2296512
+1781328,.bootstrap.log,1,1968080
+1781904,passwords,1,1662000
+1786448,.cards_clk,1,2289056
+1789408,setupPersistence: installer path=,1,1689264
+1790816,wallet.dat,1,2237312
+2339520,CookiesData,1,2323744
+2340672,Roblox session identifier [pattern withheld],1,2323744
+2342112,Failed to extract cookie value,1,2323744
+2342496,Roblox,1,2323744
+2343040,EdgeWebView,1,1098144
+2346400,GameDVR.exe,1,1095456
+2346992,msedgewebview2.exe,1,1098144
+2347200,cookie harvest failed,1,6026240
+2347456,133.0.3065.92,1,1098144
+2347536,RobloxCookies.dat,1,2323744
+2349024,.loader_install,1,1096640

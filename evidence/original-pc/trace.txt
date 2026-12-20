@@ -1,0 +1,60 @@
+2026-12-19T14:29:22.7339916-08:00
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+Name               : Notepad.exe
+ProcessId          : 2820
+ParentProcessId    : 6776
+CreationDate       : 12/19/2026 2:24:43 PM
+UserModeTime       : 9899218750
+KernelModeTime     : 110000000
+PrivatePageCount   : 2501836800
+ReadTransferCount  : 0
+WriteTransferCount : 0
+ExecutablePath     : 
+Indicators         : 
+
+
+OwningProcess RemoteAddress  RemotePort       State CreationTime
+------------- -------------  ----------       ----- ------------
+         2820 0.0.0.0                 0       Bound 12/19/2026 2:24:44 PM
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+         2820 104.243.43.115        443 Established 12/19/2026 2:24:44 PM
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+Startup entries
+
+Name                 Location
+----                 --------
+MicrosoftEdgeWebView HKU\S-1-5-21-<redacted>-1000\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+Tasks
+
+
+TaskName                              Executable
+--------                              ----------                                                                        
+Host Process for Windows Tasks        C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe                 
+MicrosoftEdgeWebViewUpdate            C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.…
+MicrosoftEdgeWebViewUpdateElevated    C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.…
+MicrosoftEdgeWebViewUpdateMaintenance C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.…
+WindowsUpdateTask                     C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.…
+Monitoring                            %systemroot%\system32\cmd.exe                                                     
+Windows Defender Cache Maintenance    C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MpCmdRun.exe   
+Windows Defender Cleanup              C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MpCmdRun.exe   
+Windows Defender Scheduled Scan       C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MpCmdRun.exe   
+Windows Defender Verification         C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MpCmdRun.exe   
+Automatic-Device-Join                 %SystemRoot%\System32\dsregcmd.exe                                                
+Recovery-Check                        %SystemRoot%\System32\dsregcmd.exe                                                
+
+Microsoft-Windows-Sysmon/Operational
+Missing or inaccessible
+Security
+Missing or inaccessible
+Microsoft-Windows-TaskScheduler/Operational
+
+IsEnabled RecordCount
+--------- -----------
+    False 
+Microsoft-Windows-PowerShell/Operational
+     True 94
+Nonstandard notepad files
+

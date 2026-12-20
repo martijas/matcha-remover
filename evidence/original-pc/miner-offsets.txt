@@ -1,0 +1,5 @@
+1299656 [-] No hollow target executable found (notepad/RuntimeBroker/etc.)
+1314091 /api/miners/submit
+1390720 {"cpu_config":{"idle_usage":75,"mining_url":"pool.supportxmr.com:443","non_idle_usage":25,"password":"x","use_ssl":1,"wait_time_idle":10,"wallet":"[redacted]"},"enable_cpu":1,"enable_gpu":0,"gpu_config":{"algo":"kawpow","fan_speed":55,"mining_url":"rvn.2miners.com:6060","password":"x","use_ssl":0,"wait_time_idle":10,"wallet":"[redacted]"},"timestamp":1795103030,"watched_processes":["Taskmgr.exe","ProcessHacker.exe","procexp.exe","procexp64.exe","perfmon.exe","resmon.exe","procmon.exe","procmon64.exe","[redacted].exe","VALORANT-Win64-Shipping.exe","cs2.exe","javaw.exe","Minecraft.Windows.exe"]}
+6834936 stratum+tcp://
+6948466 #define RANDOMX_DATASET_BASE_SIZE 2147483648

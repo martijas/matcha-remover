@@ -1,0 +1,6 @@
+﻿Image,Origin,Bytes,SHA256,Entry RVA,Entry section,Header timestamp untrusted UTC,Embedded certificate bytes,Import descriptors,Import slots,Pdata ranges,Matched IAT sites,Interpretation
+Desktop loader,user profile,7496704,208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596,0x509a30,.text,2026-11-19T14:05:47+00:00,0,11,310,20425,1209,ordinary PE metadata
+GameDVR,user profile,8057344,a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9,0x575b40,.text,2026-12-17T06:14:17+00:00,0,11,325,24022,1210,ordinary PE metadata
+AppData WebView / resource 1555592,embedded at 1555592,6563840,517b5dbf5a6e6eead7c678ba7811a8f1f9398ced5ad4ded8199765e0eb40c40e,0x4098f0,.text,2026-08-09T15:18:33+00:00,0,10,325,15525,1421,ordinary PE metadata
+AppData WebView / resource 8119432,embedded at 8119432,25014272,4212bf41badbf5309b62398bb03887c336c5142a016cc3fd068c2a1407d5e766,0x157f5ef,.O_o,2026-11-17T20:58:26+00:00,0,5,188,2887,0,ordinary PE metadata
+AppData WebView,user profile,33140224,e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef,0x13e0,.text,2026-11-19T22:30:22+00:00,0,6,190,4507,460,ordinary PE metadata

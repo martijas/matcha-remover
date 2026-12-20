@@ -1,0 +1,58 @@
+﻿File,Tested indicator or label,ASCII offset (-1 absent),UTF16LE offset (-1 absent),Constant pairs matching first 8 bytes only,Candidate constants in first section
+Matcha loader,GameDVR.exe,-1,-1,2,3829
+Matcha loader,msedgewebview2.exe,-1,-1,2,3829
+Matcha loader,133.0.3065.92,-1,-1,1,3829
+Matcha loader,2.58.56.185:3000,-1,-1,1,3829
+Matcha loader,HTTP 2.58.56.185:3000/,-1,-1,1,3829
+Matcha loader,WS 2.58.56.185:3000,-1,-1,1,3829
+Matcha loader,RobloxCookies.dat,-1,-1,1,3829
+Matcha loader,file_grabs,-1,-1,0,3829
+Matcha loader,credit_cards,-1,-1,2,3829
+Matcha loader,passwords,-1,-1,1,3829
+Matcha loader,wallet_extensions,-1,-1,0,3829
+Matcha loader,MicrosoftEdgeWebViewUpdate,-1,-1,3,3829
+Matcha loader,cookie harvest failed,-1,-1,0,3829
+Matcha loader,Login Data,-1,-1,1,3829
+Matcha loader,Web Data,-1,-1,1,3829
+Matcha loader,logins.json,-1,-1,0,3829
+Matcha loader,pool.supportxmr.com,-1,-1,0,3829
+Matcha loader,104.243.43.115,-1,-1,0,3829
+Matcha loader,HTTP 127.0.0.1:56535 [local endpoint],-1,-1,0,3829
+GameDVR,GameDVR.exe,-1,-1,2,4146
+GameDVR,msedgewebview2.exe,-1,-1,2,4146
+GameDVR,133.0.3065.92,-1,-1,1,4146
+GameDVR,2.58.56.185:3000,-1,-1,1,4146
+GameDVR,HTTP 2.58.56.185:3000/,-1,-1,1,4146
+GameDVR,WS 2.58.56.185:3000,-1,-1,1,4146
+GameDVR,RobloxCookies.dat,-1,-1,1,4146
+GameDVR,file_grabs,-1,-1,1,4146
+GameDVR,credit_cards,-1,-1,2,4146
+GameDVR,passwords,-1,-1,1,4146
+GameDVR,wallet_extensions,-1,-1,1,4146
+GameDVR,MicrosoftEdgeWebViewUpdate,-1,-1,3,4146
+GameDVR,cookie harvest failed,-1,-1,1,4146
+GameDVR,Login Data,-1,-1,1,4146
+GameDVR,Web Data,-1,-1,1,4146
+GameDVR,logins.json,-1,-1,1,4146
+GameDVR,pool.supportxmr.com,-1,-1,0,4146
+GameDVR,104.243.43.115,-1,-1,0,4146
+GameDVR,HTTP 127.0.0.1:56535 [local endpoint],-1,-1,0,4146
+Fake WebView,GameDVR.exe,-1,-1,0,457
+Fake WebView,msedgewebview2.exe,-1,-1,0,457
+Fake WebView,133.0.3065.92,-1,-1,0,457
+Fake WebView,2.58.56.185:3000,-1,-1,0,457
+Fake WebView,HTTP 2.58.56.185:3000/,-1,-1,0,457
+Fake WebView,WS 2.58.56.185:3000,-1,-1,0,457
+Fake WebView,RobloxCookies.dat,-1,-1,0,457
+Fake WebView,file_grabs,-1,-1,0,457
+Fake WebView,credit_cards,-1,-1,0,457
+Fake WebView,passwords,-1,-1,0,457
+Fake WebView,wallet_extensions,-1,-1,0,457
+Fake WebView,MicrosoftEdgeWebViewUpdate,-1,-1,0,457
+Fake WebView,cookie harvest failed,-1,-1,0,457
+Fake WebView,Login Data,-1,-1,0,457
+Fake WebView,Web Data,-1,-1,0,457
+Fake WebView,logins.json,-1,-1,0,457
+Fake WebView,pool.supportxmr.com,1390765,-1,0,457
+Fake WebView,104.243.43.115,-1,-1,0,457
+Fake WebView,HTTP 127.0.0.1:56535 [local endpoint],-1,-1,0,457

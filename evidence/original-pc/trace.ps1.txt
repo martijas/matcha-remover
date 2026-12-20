@@ -1,0 +1,20 @@
+Get-Date -Format o
+$pat='notepad|104\.243\.43\.115|supportxmr|xmrig|netsvc\.exe'
+Get-CimInstance Win32_Process | Where-Object {$_.ProcessId -in 2820 -or $_.CreationDate -ge [datetime]'2026-12-19 14:24:35' -and $_.CreationDate -le [datetime]'2026-12-19 14:24:50'} | Select-Object Name,ProcessId,ParentProcessId,CreationDate,UserModeTime,KernelModeTime,PrivatePageCount,ReadTransferCount,WriteTransferCount,ExecutablePath,@{n='Indicators';e={($_.CommandLine | Select-String -Pattern $pat -AllMatches).Matches.Value -join ','}} | Format-List
+Get-NetTCPConnection | Where-Object {$_.OwningProcess -in 2820 -or $_.RemoteAddress -eq '104.243.43.115'} | Format-Table OwningProcess,RemoteAddress,RemotePort,State,CreationTime
+Get-DnsClientCache | Where-Object {($_.Data+' '+$_.Entry) -match $pat} | Select-Object Entry,Data
+'Startup entries'
+Get-CimInstance Win32_StartupCommand | Where-Object {$_.Command -match 'appdata|temp\\|powershell|cmd\.exe|downloads' -or $_.Command -match $pat} | Select-Object Name,Location
+'Tasks'
+Get-ScheduledTask | Where-Object {($_.Actions.Execute+' '+$_.Actions.Arguments) -match 'appdata|temp\\|powershell|cmd\.exe|downloads|notepad|programdata|wscript|mshta'} | Select-Object TaskName,@{n='Executable';e={$_.Actions.Execute}},@{n='Last';e={($_ | Get-ScheduledTaskInfo).LastRunTime}} | Format-Table -AutoSize
+foreach($log in 'Microsoft-Windows-Sysmon/Operational','Security','Microsoft-Windows-TaskScheduler/Operational','Microsoft-Windows-PowerShell/Operational'){
+$log
+$l=Get-WinEvent -ListLog $log -ErrorAction SilentlyContinue
+if(!$l){'Missing or inaccessible';continue}
+$l | Select-Object IsEnabled,RecordCount
+$filter=@{LogName=$log;StartTime=[datetime]'2026-12-19 14:23:30';EndTime=[datetime]'2026-12-19 14:25:30'}
+if($log -eq 'Security'){$filter.Id=4688}
+Get-WinEvent -FilterHashtable $filter -ErrorAction SilentlyContinue | Where-Object {$_.Message -match $pat -or $log -match 'TaskScheduler'} | Select-Object TimeCreated,Id,@{n='Matches';e={([regex]::Matches($_.Message,$pat,'IgnoreCase').Value | Select-Object -Unique) -join ','}}
+}
+'Nonstandard notepad files'
+Get-ChildItem C:\ProgramData -Recurse -Force -File -Filter notepad.exe -ErrorAction SilentlyContinue | Select-Object FullName,Length

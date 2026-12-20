@@ -1,0 +1,6 @@
+Task,File,State,Hidden,RunLevel,Triggers,Enabled,Repetition,LastRun,Result,NextRun,ArgumentLength
+Host Process for Windows Tasks,C:\Users\<user>\AppData\Local\Microsoft\GameDVR\GameDVR.exe,Ready,False,Highest,MSFT_TaskLogonTrigger,True,,2026-12-19T09:07:36.0000000-08:00,0,,0
+MicrosoftEdgeWebViewUpdate,C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe,Ready,False,Limited,MSFT_TaskLogonTrigger,True,,2026-12-19T09:07:36.0000000-08:00,0,,0
+MicrosoftEdgeWebViewUpdateElevated,C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe,Ready,False,Highest,MSFT_TaskLogonTrigger,True,,2026-12-19T09:07:36.0000000-08:00,0,,0
+MicrosoftEdgeWebViewUpdateMaintenance,C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe,Ready,False,Limited,MSFT_TaskTimeTrigger,True,PT2H,2026-12-19T09:13:35.0000000-08:00,2147946720,2026-12-19T16:28:00.0000000-08:00,0
+WindowsUpdateTask,C:\Users\<user>\AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe,Ready,False,Highest,MSFT_TaskLogonTrigger,True,,1999-11-30T00:00:00.0000000-08:00,267011,,0

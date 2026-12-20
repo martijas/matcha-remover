@@ -1,0 +1,19 @@
+const fs=require('fs'),path=require('path'),base=process.argv[2]
+for(let f of fs.readdirSync(base,{recursive:true}).filter(x=>/\.(dll|exe)$/i.test(x))){
+let b=fs.readFileSync(path.join(base,f)),u=i=>b.readUInt32LE(i),w=i=>b.readUInt16LE(i),str=i=>b.toString('latin1',i,Math.min(i+128,b.indexOf(0,i))),p=u(60),d=p+24+(w(p+24)==523?112:96),ss=[],imports=[]
+console.log(f,'cert bytes',u(d+36),'CLR',u(d+112))
+for(let j=0;j<w(p+6);j++){
+let i=p+24+w(p+20)+40*j,a=u(i+20),n=u(i+16),v=u(i+12),c=new Uint32Array(256)
+for(let x of b.subarray(a,a+n))c[x]++
+let h=Array.from(c).reduce((s,x)=>x?s-x/n*Math.log2(x/n):s,0)
+console.log(b.toString('latin1',i,i+8).replace(/\0/g,''),a,n,v,u(i+8),h.toFixed(3),u(i+36).toString(16));ss.push({a,n,v})}
+function off(r){let s=ss.find(x=>r>=x.v&&r<x.v+x.n);return s?s.a+r-s.v:0}
+for(let i=off(u(d+8));i&&i+20<b.length&&u(i+12);i+=20){
+let lib=str(off(u(i+12)));for(let t=off(u(i)||u(i+16));t&&t+8<b.length&&(u(t)||u(t+4));t+=8)imports.push(lib+' '+(u(t+4)?'#'+w(t):str(off(u(t))+2)))}
+console.log(imports.length,imports.slice(0,4))
+let tag=f.replaceAll('\\','-')
+fs.writeFileSync('work/Evidence/'+tag+'-imports.txt',imports.join('\n'))
+let out=fs.openSync('work/'+tag+'.txt','w')
+for(let enc of ['latin1','utf16le'])for(let m of b.toString(enc).matchAll(/[ -~]{5,}/g))fs.writeSync(out,(m.index*(enc=='latin1'?1:2))+' '+m[0]+'\n')
+fs.closeSync(out)
+}

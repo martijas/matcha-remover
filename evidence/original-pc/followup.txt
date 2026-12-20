@@ -1,0 +1,445 @@
+
+Name            : explorer.exe
+ProcessId       : 6776
+ParentProcessId : 6716
+CreationDate    : 12/19/2026 9:07:36 AM
+ExecutablePath  : C:\WINDOWS\Explorer.EXE
+ThreadCount     : 196
+WorkingSetSize  : 331096064
+KernelModeTime  : 1737343750
+UserModeTime    : 1764062500
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+Name            : RobloxPlayerBeta.exe
+ProcessId       : 19252
+ParentProcessId : 6776
+CreationDate    : 12/19/2026 9:33:38 AM
+ExecutablePath  : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+ThreadCount     : 110
+WorkingSetSize  : 3963527168
+KernelModeTime  : 29197500000
+UserModeTime    : 159276406250
+
+Name            : RobloxCrashHandler.exe
+ProcessId       : 18408
+ParentProcessId : 19252
+CreationDate    : 12/19/2026 9:33:41 AM
+ExecutablePath  : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxCrashHandler.exe
+ThreadCount     : 23
+WorkingSetSize  : 16334848
+KernelModeTime  : 1008125000
+UserModeTime    : 903750000
+
+Name            : OpenWith.exe
+ProcessId       : 15520
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 9:48:53 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 92704768
+KernelModeTime  : 66875000
+UserModeTime    : 50312500
+
+Name            : Notepad.exe
+ProcessId       : 18284
+ParentProcessId : 15520
+CreationDate    : 12/19/2026 9:48:55 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 19439616
+KernelModeTime  : 23125000
+UserModeTime    : 3281250
+
+Name            : Notepad.exe
+ProcessId       : 17428
+ParentProcessId : 18284
+CreationDate    : 12/19/2026 9:48:55 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 56
+WorkingSetSize  : 123269120
+KernelModeTime  : 110312500
+UserModeTime    : 48281250
+
+Name            : OpenWith.exe
+ProcessId       : 16748
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 9:52:07 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 96874496
+KernelModeTime  : 65625000
+UserModeTime    : 50312500
+
+Name            : Notepad.exe
+ProcessId       : 18312
+ParentProcessId : 16748
+CreationDate    : 12/19/2026 9:52:09 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 17211392
+KernelModeTime  : 20156250
+UserModeTime    : 4843750
+
+Name            : OpenWith.exe
+ProcessId       : 21196
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 9:57:30 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 96997376
+KernelModeTime  : 64062500
+UserModeTime    : 58437500
+
+Name            : Notepad.exe
+ProcessId       : 20008
+ParentProcessId : 21196
+CreationDate    : 12/19/2026 9:57:33 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 17305600
+KernelModeTime  : 19062500
+UserModeTime    : 4375000
+
+Name            : OpenWith.exe
+ProcessId       : 11000
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 10:19:05 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 96792576
+KernelModeTime  : 65781250
+UserModeTime    : 49218750
+
+Name            : Notepad.exe
+ProcessId       : 18724
+ParentProcessId : 11000
+CreationDate    : 12/19/2026 10:19:06 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 17309696
+KernelModeTime  : 19062500
+UserModeTime    : 2968750
+
+Name            : OpenWith.exe
+ProcessId       : 4744
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 11:01:56 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 98033664
+KernelModeTime  : 54218750
+UserModeTime    : 38593750
+
+Name            : Notepad.exe
+ProcessId       : 21084
+ParentProcessId : 4744
+CreationDate    : 12/19/2026 11:01:59 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 18108416
+KernelModeTime  : 16562500
+UserModeTime    : 2343750
+
+Name            : OpenWith.exe
+ProcessId       : 19700
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 11:06:18 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 117682176
+KernelModeTime  : 55625000
+UserModeTime    : 34687500
+
+Name            : Notepad.exe
+ProcessId       : 20444
+ParentProcessId : 19700
+CreationDate    : 12/19/2026 11:06:21 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 18735104
+KernelModeTime  : 11875000
+UserModeTime    : 3125000
+
+Name            : OpenWith.exe
+ProcessId       : 25000
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 11:10:57 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 117522432
+KernelModeTime  : 53593750
+UserModeTime    : 36562500
+
+Name            : Notepad.exe
+ProcessId       : 14876
+ParentProcessId : 25000
+CreationDate    : 12/19/2026 11:10:58 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 18731008
+KernelModeTime  : 14687500
+UserModeTime    : 3281250
+
+Name            : OpenWith.exe
+ProcessId       : 9060
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 11:19:14 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 116674560
+KernelModeTime  : 48281250
+UserModeTime    : 39218750
+
+Name            : Notepad.exe
+ProcessId       : 23220
+ParentProcessId : 9060
+CreationDate    : 12/19/2026 11:19:16 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 18694144
+KernelModeTime  : 14062500
+UserModeTime    : 2500000
+
+Name            : OpenWith.exe
+ProcessId       : 13240
+ParentProcessId : 1452
+CreationDate    : 12/19/2026 11:22:03 AM
+ExecutablePath  : C:\WINDOWS\system32\OpenWith.exe
+ThreadCount     : 18
+WorkingSetSize  : 117215232
+KernelModeTime  : 45937500
+UserModeTime    : 39062500
+
+Name            : Notepad.exe
+ProcessId       : 23300
+ParentProcessId : 13240
+CreationDate    : 12/19/2026 11:22:05 AM
+ExecutablePath  : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+ThreadCount     : 2
+WorkingSetSize  : 18739200
+KernelModeTime  : 12500000
+UserModeTime    : 2343750
+
+Name            : Notepad.exe
+ProcessId       : 2820
+ParentProcessId : 6776
+CreationDate    : 12/19/2026 2:24:43 PM
+ExecutablePath  : 
+ThreadCount     : 15
+WorkingSetSize  : 20193280
+KernelModeTime  : 85781250
+UserModeTime    : 8178281250
+
+
+LocalAddress                           LocalPort RemoteAddress                  RemotePort       State OwningProcess
+------------                           --------- -------------                  ----------       ----- -------------
+::                                         52809 ::                                      0       Bound         19252
+::                                         50093 ::                                      0       Bound         19252
+[local IPv6]     52809 2606:4700:20::ac43:4a09               443 Established         19252
+[local IPv6]     50093 2600:1403:9c00:1b03::17d5:286a        443 Established         19252
+0.0.0.0                                    60615 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    59826 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    59823 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    59815 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    57904 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    56985 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    54916 0.0.0.0                                 0       Bound          2820
+0.0.0.0                                    54150 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    53977 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    53960 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    52808 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    52690 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    52687 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    51213 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50086 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50085 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50084 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50081 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50074 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50073 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50072 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50071 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50070 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50058 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50057 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50056 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50055 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50054 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50053 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50052 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50046 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50045 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50042 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50036 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50033 0.0.0.0                                 0       Bound         19252
+0.0.0.0                                    50030 0.0.0.0                                 0       Bound         19252
+[local IPv4]                             60615 128.116.102.3                         443 Established         19252
+[local IPv4]                             59826 128.116.32.3                          443 Established         19252
+[local IPv4]                             59823 128.116.102.3                         443 Established         19252
+[local IPv4]                             59815 128.116.2.3                           443 Established         19252
+[local IPv4]                             57904 128.116.2.3                           443 Established         19252
+[local IPv4]                             56985 23.79.29.144                          443 Established         19252
+[local IPv4]                             54916 104.243.43.115                        443 Established          2820
+[local IPv4]                             54150 128.116.102.3                         443 Established         19252
+[local IPv4]                             53977 128.116.102.3                         443 Established         19252
+[local IPv4]                             53960 128.116.102.3                         443 Established         19252
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+[local IPv4]                             52690 128.116.32.3                          443 Established         19252
+127.0.0.1                                  52687 127.0.0.1                           52686 Established         19252
+127.0.0.1                                  52686 127.0.0.1                           52687 Established         19252
+[local IPv4]                             51213 128.116.102.3                         443 Established         19252
+[local IPv4]                             50086 128.116.32.3                          443 Established         19252
+[local IPv4]                             50085 128.116.32.3                          443 Established         19252
+[local IPv4]                             50084 128.116.32.3                          443 Established         19252
+[local IPv4]                             50081 128.116.32.3                          443 Established         19252
+[local IPv4]                             50074 128.116.95.3                          443 Established         19252
+[local IPv4]                             50073 128.116.95.3                          443 Established         19252
+[local IPv4]                             50072 128.116.32.3                          443 Established         19252
+[local IPv4]                             50071 128.116.95.3                          443 Established         19252
+[local IPv4]                             50070 128.116.32.3                          443 Established         19252
+[local IPv4]                             50058 128.116.32.3                          443 Established         19252
+[local IPv4]                             50057 128.116.32.3                          443 Established         19252
+[local IPv4]                             50056 128.116.32.3                          443 Established         19252
+[local IPv4]                             50055 128.116.32.3                          443 Established         19252
+[local IPv4]                             50054 128.116.32.3                          443 Established         19252
+[local IPv4]                             50053 128.116.95.3                          443 Established         19252
+[local IPv4]                             50052 128.116.95.3                          443 Established         19252
+[local IPv4]                             50046 128.116.95.3                          443 Established         19252
+[local IPv4]                             50045 128.116.95.3                          443 Established         19252
+[local IPv4]                             50042 128.116.95.3                          443 Established         19252
+[local IPv4]                             50036 128.116.32.3                          443 Established         19252
+[local IPv4]                             50033 128.116.32.3                          443 Established         19252
+[local IPv4]                             50030 128.116.30.3                          443 Established         19252
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+
+[removed: entries about another program on this PC that are not part of the Matcha evidence]
+
+
+Name      : RobloxPlayerBeta
+Id        : 19252
+CPU       : 18848.578125
+Path      : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+StartTime : 12/19/2026 9:33:38 AM
+
+
+FileName : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.exe
+
+FileName : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\RobloxPlayerBeta.dll
+
+FileName : C:\Users\<user>\AppData\Local\Fishstrap\Versions\version-c1f9d027352b4852\WebView2Loader.dll
+
+
+Name      : Notepad
+Id        : 18284
+CPU       : 2.640625
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 9:48:55 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 17428
+CPU       : 15.859375
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 9:48:55 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\NotepadXamlUI.dll
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\msptls.dll
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\riched20.dll
+
+
+Name      : Notepad
+Id        : 18312
+CPU       : 2.5
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 9:52:09 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 20008
+CPU       : 2.34375
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 9:57:33 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 18724
+CPU       : 2.203125
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 10:19:06 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 21084
+CPU       : 1.890625
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 11:01:59 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 20444
+CPU       : 1.5
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 11:06:21 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 14876
+CPU       : 1.796875
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 11:10:58 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 23220
+CPU       : 1.65625
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 11:19:16 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 23300
+CPU       : 1.484375
+Path      : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+StartTime : 12/19/2026 11:22:05 AM
+
+
+FileName : C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe
+
+
+Name      : Notepad
+Id        : 2820
+CPU       : 831.703125
+Path      : 
+StartTime : 12/19/2026 2:24:43 PM
+
