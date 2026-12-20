@@ -1,0 +1,14 @@
+type,value,role,first_seen_utc
+sha256,ec53baa8000c1867c5f567c286a550a2833f6aeccd41f9cb98650d72eba049d7,Matcha External.zip (download),2026-12-19T16:47:36Z
+sha256,208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596,loader.exe (dropper + stealer agent),2026-12-19T16:47:36Z
+sha256,a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9,GameDVR.exe (stealer / backdoor),2026-12-19T17:27:52Z
+sha256,e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef,msedgewebview2.exe (XMRig wrapper),2026-12-19T16:47:52Z
+ip:port,2.58.56.185:3000,C2 (WebSocket ws://2.58.56.185:3000/ws and HTTP),2026-12-19T20:33:51Z
+ip:port,2.58.56.185:8090,same C2 host,2026-12-19T22:36:49Z
+url,ws://2.58.56.185:3000/ws,C2 WebSocket,
+url,http://2.58.56.185:3000/,C2 HTTP / payload download,
+ip:port,104.243.43.115:443,pool.supportxmr.com (Monero pool used by hijacked notepad.exe),2026-12-19T22:24:44Z
+domain,pool.supportxmr.com,Monero pool in miner config,
+domain,rvn.2miners.com,Ravencoin pool in miner config (GPU off),
+contract,0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b,Base chain smart contract: backup C2 lookup,
+domain,gofile.io,distribution (store10.gofile.io),2026-12-19T16:47:36Z

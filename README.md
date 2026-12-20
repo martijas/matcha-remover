@@ -15,8 +15,10 @@ Free and open source. No command line: download, run, **Scan my PC**, **Remove e
 
 ## What is Matcha?
 
-“Matcha External” pretends to be a free Roblox cheat (an “external”). It is
-actually **malware**. When you run its `loader.exe`, it secretly installs **two** things:
+“Matcha External” is a paid Roblox cheat. It is an “external”: instead of
+injecting into Roblox, it runs as a separate program and draws an overlay over
+the game window. A download of it that circulates on file-sharing sites is also
+**malware**. When you run its `loader.exe`, it secretly installs **two** things:
 
 <p align="center">
   <img src="docs/images/infection-chain.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
@@ -321,9 +323,11 @@ and being unsigned. The agent holds the mutex `Local\TaskHostWindow`.
 
 ### The investigation
 
-For how every indicator was found, the timeline and the evidence, see the
-investigation report (`REPORT.md`, one folder above this repository in the
-original evidence bundle).
+For how every indicator was found, the timeline and the proof, see the
+[`evidence/`](evidence/) folder: the full [investigation report](evidence/REPORT.md),
+an [evidence pack](evidence/evidence-pack.pdf) for abuse teams, the
+[indicators](evidence/iocs.csv) as CSV, the decompiled strings of the loader, and a
+static analysis of the second build. No malware samples are stored in this repository.
 
 ### Disclaimer
 

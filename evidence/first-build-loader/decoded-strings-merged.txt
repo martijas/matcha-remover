@@ -1,0 +1,395 @@
+0x10cffa ws://2.5 :3000/ws
+0x10d1ab discord anary discordc
+0x10ec75 Profiles Firefox
+0x10eec1 Waterfox
+0x10efdb zen
+0x10f1a5 GameDVR. exe GameDVR upd.exe
+0x10f245 GameDVR
+0x10f2c7 Microsof
+0x10f415 GameDVR. upd.exe GameDVR install
+0x10f4b5 GameDVR
+0x10f537 Microsof
+0x10f685 .loader_ install GameDVR exe
+0x10f725 GameDVR
+0x10f7a7 Microsof
+0x10f8f5 wuauclt. exe WindowsA pps
+0x10f995 WindowsA pps
+0x10fa21 Microsof 0ATA
+0x10fb65 DATA APPDATA LOCALAPP
+0x10fc75 LOCALAPP DATA msedgewe bview2.e
+0x10fdac msedgewe bview2.e
+0x10fe04 Applicat ion
+0x10fe9c pCCBYMRD _Z@92
+0x10ff29 Applicat ion
+0x10ffb6 EdgeWebV iew
+0x110043 Microsof Zjson
+0x110209 manifest .json TokenBro ker.exe
+0x11032f TokenBro ker.exe Microsof ker
+0x1181f7 UUUUUUUu
+0x118359 TUUUUUUu
+0x11839f UUUUUUUu UUUUUUUu
+0x123092 TUUUUUUU
+0x1233e8 TUUUUUUU
+0x123c2d UUUUUUUU
+0x123c70 TUUUUUUU
+0x123cb9 TUUUUUUU
+0x1279d5 TUUUUUUU
+0x12d365 Gttp:// http://
+0x12d58d /ws
+0x12d5d5 ws://
+0x12d844 .c2_regi stry GameDVR
+0x12deff Mk7#xbyt C2v1k
+0x12e3eb X]_nrpc jsonrpc
+0x12f1e9 applicat ion/json
+0x12f24d error
+0x12f568 error result
+0x12f6e1 result
+0x13012c http://
+0x1305a7 http://2
+0x131049 http:// https://
+0x131877 0xCF85Ae E0A9D2b9 8DBAC529 A2b25b1d
+0x131c8a https:// http://
+0x132731 0xCF85Ae E0A9D2b9 8DBAC529 A2b25b1d
+0x1327b5 https:// mainnet. base.org ode.com
+0x132be8 tapi.io
+0x14a3df TUUUUUUU
+0x15f938 UUUUUUU5
+0x16b0d2  path= tstrap c abortBoo
+0x16b169 ode=
+0x16b8a4 error rative error
+0x16b980 error administ
+0x16bb40 administ rative
+0x16c841 ping
+0x16cc6e data nse replyId
+0x16cd7e replyId
+0x16ced8 ip_respo nse
+0x16d043 data nse replyId
+0x16d8ee TUUUUUUU TUUUUUUU
+0x16db0c TUUUUUUU
+0x16ddaa killBrow sers
+0x16e319 ponse
+0x16e883 images ot_respo replyId
+0x16eaa0 screensh ot_respo nse
+0x16ede6 result replyId
+0x16f7e9 tokens token_re replyId
+0x16fa0e discord_ token_re sponse
+0x16fd01 j:w0 j:m0
+0x16fe09 j:m0 j:m0 j:m0
+0x170144 pong
+0x1705d0 GameDVR. upd.part
+0x170628 open
+0x170853 open
+0x1709e6 drainId
+0x170e3d request request  GET
+0x170ec4 *  hod
+0x170f2c method
+0x170fb0 url
+0x17105c Missing  request  URL
+0x17113f error response
+0x1711e0 requestI request_
+0x171294 request_
+0x171304 request_
+0x1715f9 headers body
+0x17169b body
+0x1718f0 ion/json
+0x1719ad GET POST
+0x171b78 1?#8icat
+0x171c41 1%$licat ion/json
+0x171cb4 ion/json
+0x171ed8 1%$licat
+0x171fa1 %5<)=&at ion/json
+0x1721f7 %5<)=&at
+0x172367 or:  led, err 11$/!cat
+0x172449 applicat ion/json led, err or:  uest fai
+0x17260d HTTP req uest fai
+0x172671 error
+0x172736 error requestI
+0x17289f requestI request_ response
+0x17295d request_ response
+0x172a02 request_
+0x172a52 status
+0x172dc4 status body
+0x172f1f body headers
+0x17305b headers headers
+0x1731e1 headers response requestI
+0x173443 requestI request_ response
+0x173548 request_
+0x173943 Unsuppor ted HTTP  method:
+0x173a3f error response requestI
+0x173afa requestI request_ response
+0x173bb8 request_ response
+0x173c35 request_
+0x174388 atcher --from-w
+0x1743de --from-w atcher
+0x174499 --bypass -vm-hard PDATA em pty --post-u -elevati -elevati ?*ATA em
+0x1745e0 --post-u pdate BYPASS_V M_HARD
+0x1746d5 M_HARD
+0x1747d5  LOCALAP PDATA em pty
+0x174fe0 AppMain:  relaunc hed elev ated (dr opper ex it) AppMain:  post-se tupPersi stence m utex
+0x175273 AppMain:  post-se tupPersi stence m utex Local\Ta skHostWi ndow led
+0x17546c Local\Ta skHostWi ndow
+0x1754e4 utex fai
+0x175561  CreateM utex fai led skHostWi ndow
+0x1756e5 Local\Ta skHostWi ndow
+0x175f31  duplica te agent  (mutex  held)
+0x175fc7  mutex b usy (fai l-closed
+0x17613c  mutex b usy (fai l-closed
+0x1761d2  C2 init  ok
+0x1762e1  C2 init  ok
+0x176345  wsClien t.start 
+0x17653d  wsClien t.start 
+0x177cf6 GameDVR ap.log Microsof
+0x17877d TUUUUUUU
+0x178899 TUUUUUUU
+0x178c3a Default ate Profile 
+0x1799ad [A-Za-z0 -9_-]{18 ,28}\.[\ w-]{6}\. [\w-]{27 dQw4w9Wg XcQ:[^\"
+0x179b87 dQw4w9Wg XcQ:[^\"
+0x17b037 zPihzsVm BbhRdVK6 Gi0GHAOi npAnT7L8 9Zukt1w5 I5A= 6Y831/Th +kM9GTBN wiWAQgkO LR1+6nZw 1B9zjQhy lmA=
+0x17b34e 6Y831/Th +kM9GTBN wiWAQgkO LR1+6nZw 1B9zjQhy lmA= sxxuJBrI RnKNqcH6 xJNmUc/7 lE0UOrgW J2vMbaAo R4c=
+0x17b5b9 sxxuJBrI RnKNqcH6 xJNmUc/7 lE0UOrgW J2vMbaAo R4c=
+0x17c5d3 original -latest
+0x17d179 .log orage Local St Local St leveldb
+0x17d8ab .ldb
+0x17d98e .ldb orage .log
+0x17dc22 .log
+0x17dce0 orage data.sql
+0x17ddf5 ite https+++ discord.
+0x17deba https+++
+0x17df39 https+++ com default
+0x17e049 default storage
+0x17e0f1 storage
+0x17f138 https:// ipwho.is
+0x17f6d3 os_crypt d_key os_crypt
+0x1800ff os_crypt d_encryp os_crypt
+0x18025b ted_key
+0x1802ab ted_key
+0x1803dc ted_key
+0x181343 os_crypt d_encryp os_crypt
+0x18149f ted_key
+0x1814ef ted_key
+0x181620 ted_key
+0x1825d2 Control  Wallpape Panel\De "anel\De sktop
+0x1826bd Wallpape
+0x18286c Unknown Unknown
+0x182930 Unknown Unknown
+0x182aa8 Unknown Unknown
+0x182b7e Unknown http://
+0x182c62 http:// https://
+0x182cd6 Gttps://
+0x183358 .exe
+0x1849f6 >nul 2>& .exe
+0x185507 loader.e MSVCRunt ime
+0x1867ca TaskHost w.exe Windows
+0x186a99 taskhost XMExe
+0x186b7b XMUpd.ex
+0x186d49 cmd.exe 
+0x187431 open
+0x18a978 Software \Microso ft\Windo ws\Curre ntVersio n\Run Host Pro cess for  Windows  Tasks ss for W indows T
+0x18ac54 ss for W
+0x18ad27 asks" /t
+0x18bd29 Can't de crypt V2 0 browse r data w ithout a dministr ative pr ivileges
+0x18be23 error Chrome\U ser Data
+0x18bf7c error
+0x18c020 Chrome Chrome\U \Google\
+0x18c0d7 ser Data  Data eta\User
+0x18ca4a r Data
+0x18d291 Web Data
+0x18d2f7 Login Da
+0x18d464 Profile
+0x18d4dc Default
+0x18d5ea Opera
+0x18d80f }!.ECT o
+0x18da46 l, usern e, passw ord_valu e, times _used, d ate_crea ted, dat e_last_u sed, dat e_passwo rd_modif ied FROM  logins
+0x18e17c ed>
+0x18e50a date_cre ated
+0x18e5d7 date_las t_used
+0x18e6a4 date_pas sword_mo dified
+0x18e7f0 Web Data Web Data
+0x18e8d8 .db
+0x18e94c WebData_
+0x18ead8 uid, nam SELECT g d, expir uid, nam SELECT g d, expir
+0x18eba6 e_on_car ation_mo nth, exp iration_ year, ca rd_numbe r_encryp ^!RvFn1F ed FROM  credit_c ards
+0x18ed22 ed>
+0x18f08d ed>
+0x18f0d3 ue_encry
+0x18f1da ue_encry  IS NOT 
+0x18f268 M local_ stored_c vc WHERE  value_e ncrypted NULL
+0x18f80d _rofile
+0x18f98c Lardhold
+0x18fa5d Jxpiry
+0x1901c9 date_mod ified
+0x190372 Cookies
+0x1904c2 Network
+0x1905a6 .db
+0x19061a Cookies_
+0x1907d3 ost_key, SELECT h ath, enc 17#201Rh  name, p rypted_v alue, ex pires_ut c FROM c ookies
+0x190b73 Mrowser
+0x190c2b _rofile
+0x190cde Gost
+0x190d77 Aame
+0x190e06 _ath
+0x190f8c <decrypt ion fail ed>
+0x1910b9 value
+0x191162 expires
+0x191258 ate Local St
+0x191741 Profile
+0x1917e1 Default
+0x191859 Login Da
+0x191a67 Login Da
+0x19326d exodus_p atch
+0x1967b3 path token
+0x19684f token path
+0x1968e4 path token
+0x19695a token
+0x1969c6 path
+0x196a39 token
+0x196b64 path entries
+0x196c39 entries
+0x196d07 error
+0x196df3 stream
+0x196ebe token extra
+0x196f8c extra extra
+0x19700f extra name
+0x1972e3 name ory isDirect
+0x197431 isDirect ory size fied
+0x19755b size fied lastModi
+0x197692 lastModi fied Permissi on denie
+0x197983 ectory u Permissi on denie d or dir ectory u nreadabl error sponse
+0x197b10 error lorer_re
+0x197c90 entries lorer_re file_exp
+0x197d34 file_exp lorer_re sponse Could no ile
+0x197fa3 Could no t open f ile error lorer_re sponse
+0x19809b error lorer_re file_exp
+0x19813c file_exp lorer_re
+0x198196 path
+0x198400 path fied size
+0x1984ab size fied lastModi
+0x1985a9 lastModi fied token
+0x19866e token oad_star extra
+0x19871c extra oad_star extra
+0x1987b5 extra oad_star file_upl
+0x198968 file_upl oad_star
+0x1989cc path
+0x198d1f path oad_end token
+0x198dd0 token extra
+0x198e77 extra extra
+0x198f06 extra file_upl
+0x198fa1 file_upl oad_end Path doe
+0x1990c3 Path doe s not ex ist or i naccessi ble error sponse
+0x199291 error lorer_re file_exp
+0x199389 file_exp lorer_re
+0x1993e3 type
+0x19961b type data
+0x19a065 WAGM]-no
+0x19ad9e  progres
+0x19c999 wallpape
+0x19cdfa llpaper
+0x19d1ed r image 
+0x19d866 allpaper
+0x19da02 allpaper
+0x1a28a3 NE_ __CMD_DO
+0x1a3541 __CMD_DO  & echo 
+0x1a35c2 NE_
+0x1a6129 computer username
+0x1a6a3b data
+0x1a6d0e setupPer sistence : agent  already  at persi st path setupPer sistence : instal ler path
+0x1a6eea setupPer sistence : instal ler path
+0x1a7948 ap exit cted lat
+0x1a79b6  (unexpe
+0x1a7aef  (unexpe cted lat e branch
+0x1a7b8f d becaus IME140.d ll was n
+0x1a7d91 d becaus
+0x1a7e4d  executi on canno t procee d becaus IME140.d ll was n ot found . Reinst alling t am may f ix this  problem.
+0x1a8000  after d ecoy
+0x1a81ab  after d ecoy setupPer sistence : instal ler exit
+0x1a9b9d USERPROF ILE
+0x1a9cac m32\cmd. exe
+0x1ac1af chrome.e msedge.e
+0x1ac220 msedge.e
+0x1ac273 brave.ex
+0x1ac2d0 opera.ex
+0x1ac347 .cards_c GameDVR
+0x1ac3e7 GameDVR
+0x1ac469 Microsof
+0x1ac602 password cookies ards
+0x1acbe6 ponse
+0x1acc36 ntime
+0x1acf60 edge-web view2-ru ntime miner-la test
+0x1ad643 msedgewe bview2.e xe.part open
+0x1ad930 open
+0x1aded6 {"name": "Microso ft Edge  WebView2  Runtime on":"133 92","ins talled": true} WebViewC ache
+0x1ae25a WebViewC ache Microsof bview2.e
+0x1ae4a0 msedgewe bview2.e ws\Curre ft\Windo
+0x1ae69d Software \Microso ft\Windo ws\Curre ntVersio n\Run Microsof tEdgeWeb View
+0x1aec62 Microsof tEdgeWeb ViewUpda TJf >nul  /sc onl ogon /rl  limited  /f >nul
+0x1af317  /sc hou rly /mo  2 /rl li mited /f  >nul 2> " /tr  nce  /tn "
+0x1af9e3  /sc onl ogon /rl  highest  /f >nul
+0x1afa79 " /tr   /create  /tn "
+0x1b0340 TokenBro ker.exe. part
+0x1b07cb open latest watcher-
+0x1b097e watcher- latest
+0x1b2fed dvr-conf ig.js __PARAM_
+0x1b306e p_PARAM_
+0x1b3ea6 Failed t o open A SAR file _R size. Failed t o read A SAR head er size.
+0x1b4111 Failed t o read A SAR head er size.
+0x1b41a7 Invalid  ASAR hea der size  field.
+0x1b42fe Invalid  ASAR hea der size  field. Failed t o read f ull ASAR  JSON he
+0x1b454c Failed t o read f ull ASAR  JSON he ader. ASAR JSO N does n ot conta in a val id 'file
+0x1b4958 ASAR JSO N does n ot conta in a val id 'file s' objec
+0x1b4e5a ASAR JSO N header  size ou t of bou nds.
+0x1b6a23 unknown atched version
+0x1b6cb7 tup mute x); retr y in ~1  min
+0x1b6dee error
+0x1b6e8e force
+0x1b6f09 p: mutex  timeout
+0x1b7033 exodus_p atch
+0x1b7157 p: start A: start
+0x1b71cb @: start
+0x1b79f2 ound
+0x1b8145 found
+0x1b96c6 atch fil
+0x1b97ab 9ZZAX?)\
+0x1b983e 9PGJ_Lv,
+0x1b994e /M\~KLZ,
+0x1b9be3 e is emp
+0x1b9e66 TUUUUUUU
+0x1ba260 fig unav ailable
+0x1ba2c8  found
+0x1ba591  found
+0x1ba5f9 utput fi
+0x1ba89d utput fi
+0x1bb25e RobloxCo okies.da
+0x1bb2c2 LocalSto rage
+0x1bbacc ile
+0x1bc0ab CookiesD ata
+0x1bc2f9 ECURITY\
+0x1bc33a \.ROBLOS *,>;,TY\ s+([^;]+ Failed t t cookie  value
+0x1bc4df Failed t t cookie  value
+0x1bc5cc error roblox_c
+0x1bc642 roblox_c ookie force
+0x1bc701 force status
+0x1bc879 status ookie cookie
+0x1bc91a cookie ookie roblox_c
+0x1bc9ca ookie roblox_c
+0x1bca34 roblox_c ookie force store no
+0x1bcafd force store no drainId
+0x1bcb9e drainId store no Session 
+0x1bceb8 error
+0x1bcf7b roblox_c ookie
+0x1bd0af force
+0x1bd204 Riot Cli ent Riot Gam sPrivate
+0x1bd3e0 Settings .yaml
+0x1bdfaa ookies f
+0x1bdffa sid in c
+0x1be32c sid in c ile
+0x1be97e  format
+0x1be9c4 ockfile
+0x1beaff ockfile
+0x1beb45  not fou
+0x1becb6  not fou
+0x1bee93  not fou
+0x1bef8b _]]^@7.0
+0x1bf038 HF@EmTA_ EYK1:
+0x1bf23f HF@E27.0 CU@EI/v1 riot ments/v1
+0x1bf5a0 /token
+0x1bfa0d titlemen

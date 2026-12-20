@@ -1,0 +1,88 @@
+0x10cffa ws://2.58.56.185:3000/ws
+0x10f1a5 GameDVR.exe
+0x10f415 GameDVR.upd.exe
+0x10f685 .loader_install
+0x10f8f5 wuauclt.exe
+0x10fb6f APPDATA
+0x10fc75 LOCALAPPDATA
+0x110209 manifest.json
+0x11032f TokenBroker.exe
+0x12d391 http://
+0x12d844 .c2_registry
+0x12deff Mk7#xbytC2v1k
+0x12f6e1 result
+0x131877 0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b
+0x132731 0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b
+0x16bb40 administrative
+0x16d8ee TUUUUUUU
+0x16db0c TUUUUUUU
+0x16ddaa killBrowsers
+0x16fe21 j:m0
+0x1715f9 headers
+0x1719ad GET
+0x172736 error
+0x17289f requestId
+0x173443 requestId
+0x173afa requestId
+0x1744f3 -elevati
+0x1745e0 --post-update
+0x1747d5  LOCALAPPDATA empty
+0x174fe0 AppMain: relaunched elevated (dropper exit)
+0x175561  CreateMutex failed
+0x17653d  wsClient.start ok
+0x1799ad [A-Za-z0-9_-]{18,28}\.[\w-]{6}\.[\w-]{27,110}
+0x17b037 zPihzsVmBbhRdVK6Gi0GHAOinpAnT7L89Zukt1w5I5A=
+0x17b34e 6Y831/Th+kM9GTBNwiWAQgkOLR1+6nZw1B9zjQhylmA=
+0x17b5b9 sxxuJBrIRnKNqcH6xJNmUc/7lE0UOrgWJ2vMbaAoR4c=
+0x17c5d3 original-latest
+0x17d192 Local St
+0x17e049 default
+0x17e0f1 storage
+0x1825d2 Control 
+0x1825ea Panel\De
+0x184a00 .exe
+0x185507 loader.exe
+0x186d49 cmd.exe /c 
+0x18a978 Software\Microsoft\Windows\CurrentVersion\Run
+0x191a67 Login Da
+0x19326d exodus_patch
+0x19684f token
+0x1968e4 path
+0x196b64 path
+0x196ebe token
+0x196f8c extra
+0x19700f extra
+0x197431 isDirectory
+0x197692 lastModified
+0x1985a9 lastModified
+0x198dd0 token
+0x198e77 extra
+0x198f06 extra
+0x1a6129 computerId
+0x1a6d0e setupPersistence: agent already at persist path
+0x1ac1af chrome.exe
+0x1ac347 .cards_clk
+0x1ac602 passwords
+0x1ae25a WebViewCache
+0x1ae69d Software\Microsoft\Windows\CurrentVersion\Run
+0x1aec62 MicrosoftEdgeWebViewUpdate
+0x1af317  /sc hourly /mo 2 /rl limited /f >nul 2>&1
+0x1b097e watcher-latest
+0x1b2fed dvr-config.js
+0x1b3ea6 Failed to open ASAR file: 
+0x1b42fe Invalid ASAR header size field.
+0x1b9e66 TUUUUUUU
+0x1bc5cc error
+0x1bc701 force
+0x1bca34 roblox_cookie
+0x1bd204 Riot Client
+0x1bf23f ://127.0.0.1:
+0x228dee rCcowery	&
+0x228e4d pGckdt_l
+0x37bc50 wwwwwwww
+0x540748 requestId
+0x544b63 unknown error
+0x547767 ASAR unpack unknown error.
+0x548c1e Failed to parse cookies file: 
+0x548dd2 roblox_cookie
+0x54957e Exception during local fetch: 

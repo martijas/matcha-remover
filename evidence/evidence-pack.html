@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abuse evidence pack: "Matcha External" malware (stealer, backdoor, Monero miner)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1f2328; line-height: 1.45; }
+  h1 { font-size: 18pt; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; border-bottom: 1px solid #d0d7de; padding-bottom: 3pt; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+  .meta { color: #57606a; font-size: 9.5pt; margin-bottom: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.2pt; }
+  th, td { border: 1px solid #d0d7de; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 6pt; white-space: pre-wrap; word-break: break-all; }
+  .box { border: 1px solid #d0d7de; background: #f6f8fa; padding: 6pt 9pt; margin: 8pt 0; }
+  .key { font-weight: 600; }
+  td code { word-break: break-all; }
+</style>
+</head>
+<body>
+
+<h1>Abuse evidence pack: "Matcha External" malware</h1>
+<div class="meta">
+Prepared 2026-12-19 for hosting / platform abuse teams. Times are local (UTC&minus;08:00) unless stated.
+The victim's Windows username is replaced with <code>&lt;user&gt;</code>. No personal data of the victim is included.
+The malware sample is not attached; it is available to abuse and security teams on request, as a password-protected archive.
+</div>
+
+<div class="box">
+<span class="key">Summary.</span> A download of <b>"Matcha External"</b>, a paid "external" cheat for the game Roblox (a separate program that draws an
+overlay over the game window rather than injecting into the client), was downloaded from <code>gofile.io</code> as <code>Matcha External.zip</code>.
+Its only file, <code>loader.exe</code>, is malware. On a real victim PC it:
+(1) installed a <b>credential stealer and remote-control backdoor</b> (<code>GameDVR.exe</code>) that connects to a
+command-and-control (C2) server at <b><code>2.58.56.185:3000</code></b>; and
+(2) installed a <b>hidden Monero (XMR) miner</b> (XMRig, disguised as Microsoft Edge WebView) that is injected into
+<code>notepad.exe</code> and mines on <code>pool.supportxmr.com</code>.
+It also stores a backup C2 lookup in a smart contract on the Base blockchain
+(<code>0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b</code>).
+Both components were observed running and connected on the victim PC (section 4).
+</div>
+
+<h2>1. Files (SHA-256)</h2>
+<table>
+<tr><th>SHA-256</th><th>Size (bytes)</th><th>File</th></tr>
+<tr><td><code>ec53baa8000c1867c5f567c286a550a2833f6aeccd41f9cb98650d72eba049d7</code></td><td></td><td><code>Matcha External.zip</code>, the download (from gofile.io / store10.gofile.io)</td></tr>
+<tr><td><code>208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596</code></td><td>7,496,704</td><td><code>loader.exe</code>, the dropper and stealer agent (only file in the zip)</td></tr>
+<tr><td><code>a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9</code></td><td></td><td><code>%LOCALAPPDATA%\Microsoft\GameDVR\GameDVR.exe</code>, the installed stealer / backdoor agent</td></tr>
+<tr><td><code>e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef</code></td><td></td><td><code>%LOCALAPPDATA%\Microsoft\EdgeWebView\Application\133.0.3065.92\msedgewebview2.exe</code>, the fake WebView wrapping XMRig 6.26.0</td></tr>
+</table>
+
+<h2>2. Network indicators</h2>
+<table>
+<tr><th>Indicator</th><th>Role</th><th>Network owner (RDAP)</th></tr>
+<tr><td><code>ws://2.58.56.185:3000/ws</code><br><code>http://2.58.56.185:3000/</code><br><code>2.58.56.185:8090</code></td>
+    <td>C2 server: WebSocket command channel; HTTP used to download the miner (<code>miner-latest</code>); port 8090 seen from the same host</td>
+    <td>1337 Services GmbH, Hamburg, DE (inetnum 2.58.56.0&ndash;2.58.56.255, netname DE-1337SERVICES-20190321, country NL, abuse <code>abuse@as210558.net</code>)</td></tr>
+<tr><td><code>pool.supportxmr.com:443</code> (resolved to <code>104.243.43.115</code>)</td>
+    <td>Monero pool the hijacked notepad.exe mined on (TLS)</td>
+    <td>SupportXMR (public pool); IP in ReliableSite.Net LLC range</td></tr>
+<tr><td><code>rvn.2miners.com:6060</code></td><td>Ravencoin GPU pool in the miner config (GPU mining disabled)</td><td>2Miners (public pool)</td></tr>
+<tr><td><code>0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b</code> (Base)</td>
+    <td>Smart contract read through <code>https://mainnet.base.org</code> as a backup C2 address lookup ("EtherHiding")</td><td>Base blockchain</td></tr>
+<tr><td><code>gofile.io</code>, <code>store10.gofile.io</code></td><td>Distribution of <code>Matcha External.zip</code></td><td>Gofile</td></tr>
+<tr><td><code>https://ipwho.is</code></td><td>Victim IP / location lookup (legitimate service, abused)</td><td></td></tr>
+</table>
+
+<h2>3. Strings recovered from <code>loader.exe</code> (static analysis)</h2>
+<p>Offsets are in the decoded image of <code>loader.exe</code> (SHA-256 <code>208ac4fa&hellip;5596</code>).</p>
+<table>
+<tr><th>Offset</th><th>String</th><th>Meaning</th></tr>
+<tr><td><code>0x10cffa</code></td><td><code>ws://2.58.56.185:3000/ws</code></td><td>Main C2 (WebSocket)</td></tr>
+<tr><td><code>0x1305a7</code></td><td><code>http://2.58.56.185:3000/</code></td><td>C2 HTTP (downloads)</td></tr>
+<tr><td><code>0x12d844</code></td><td><code>.c2_registry</code></td><td>Cached C2 address file</td></tr>
+<tr><td><code>0x131877</code></td><td><code>0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b</code></td><td>Base smart contract (backup C2)</td></tr>
+<tr><td><code>0x1327b5</code></td><td><code>https://mainnet.base.org</code> (+ a second RPC host ending in <code>&hellip;tapi.io</code>)</td><td>Blockchain RPC used for the lookup</td></tr>
+<tr><td><code>0x17f138</code></td><td><code>https://ipwho.is</code></td><td>Victim geolocation</td></tr>
+<tr><td><code>0x1a6129</code></td><td><code>computerId</code>, <code>username</code></td><td>Victim identification sent to C2</td></tr>
+<tr><td>1314091</td><td><code>/api/miners/submit</code></td><td>Miner reporting endpoint on the C2</td></tr>
+<tr><td>1390720</td><td><code>{"cpu_config":{"mining_url":"pool.supportxmr.com:443","use_ssl":1,"wallet":"&hellip;"},"gpu_config":{"algo":"kawpow","mining_url":"rvn.2miners.com:6060",&hellip;},"watched_processes":["Taskmgr.exe","ProcessHacker.exe","procexp.exe",&hellip;]}</code></td><td>Miner config; pauses when monitoring tools are open</td></tr>
+</table>
+<p><b>Stealer targets found in the code:</b> Roblox session cookie (<code>.ROBLOSECURITY</code>); Discord tokens (LevelDB scan, regex
+<code>[A-Za-z0-9_-]{18,28}\.[\w-]{6}\.[\w-]{27,110}</code>, encrypted prefix <code>dQw4w9WgXcQ:</code>); browser passwords,
+cookies and saved cards (Chromium browsers and Firefox); Riot Games sessions; crypto wallets including patching the Exodus
+desktop app (<code>exodus_patch</code>, ASAR rewriting, <code>dvr-config.js</code>); screenshots (<code>BitBlt</code>,
+<code>GdipSaveImageToStream</code>); clipboard; remote file browsing / upload; remote command execution.</p>
+<p><b>Persistence:</b> scheduled tasks <code>MicrosoftEdgeWebViewUpdate</code>, <code>&hellip;Elevated</code>,
+<code>&hellip;Maintenance</code>, <code>WindowsUpdateTask</code>, <code>Host Process for Windows Tasks</code> (highest privileges,
+at logon); HKCU Run values; Windows Defender exclusions for its folders. Fake version info
+(<code>OriginalFilename: taskhostw.exe</code>, <code>FileDescription: Host Process for Windows Tasks</code>), unsigned.</p>
+
+<h2>4. Live observation on the victim PC</h2>
+<h3>4.1 Timeline (2026-12-19)</h3>
+<table>
+<tr><th>Time</th><th>Event</th></tr>
+<tr><td>08:47:36</td><td><code>Matcha External.zip</code> downloaded from <code>gofile.io</code> / <code>store10.gofile.io</code>; contains only <code>loader.exe</code></td></tr>
+<tr><td>08:47:48</td><td>Malware install log <code>%LOCALAPPDATA%\Microsoft\GameDVR\.bootstrap.log</code> created</td></tr>
+<tr><td>08:47:52</td><td>Fake <code>msedgewebview2.exe</code> (miner) written to AppData</td></tr>
+<tr><td>09:27:52</td><td>Current <code>GameDVR.exe</code> agent written and started (PID 14444)</td></tr>
+<tr><td>14:24:43</td><td><code>notepad.exe</code> (PID 2820) starts without user action and 1 s later connects to <code>104.243.43.115:443</code> (pool.supportxmr.com)</td></tr>
+<tr><td>14:28&ndash;14:37</td><td>"Notepad" uses about 3.5 CPU cores and 2.4 GB RAM in every sample; <code>GameDVR.exe</code> holds an open connection to <code>2.58.56.185:3000</code></td></tr>
+</table>
+
+<h3>4.2 The malware's own install log (excerpt, unmodified except the username)</h3>
+<pre>AppMain: relaunched elevated (dropper exit)
+setupPersistence: installer path=C:\Users\&lt;user&gt;\Downloads\Matcha External\loader.exe
+LaunchDetached ok -&gt; C:\Users\&lt;user&gt;\AppData\Local\Microsoft\GameDVR\GameDVR.exe
+setupPersistence: agent already at persist path
+AppMain: post-setupPersistence mutex
+AppMain: C2 init ok
+AppMain: wsClient.start ok
+setupPersistence: installer exit after decoy</pre>
+
+<h3>4.3 TCP connections on the victim PC (Get-NetTCPConnection, excerpt)</h3>
+<table>
+<tr><th>Sample time</th><th>Owning PID</th><th>State</th><th>Remote</th><th>Connection created</th></tr>
+<tr><td>2026-12-19T14:36:49</td><td>14444 (<code>GameDVR.exe</code>)</td><td>Established</td><td><code>2.58.56.185:3000</code></td><td>2026-12-19 12:33:51</td></tr>
+<tr><td>2026-12-19T14:36:49</td><td>0</td><td>TimeWait</td><td><code>2.58.56.185:8090</code></td><td></td></tr>
+<tr><td>2026-12-19T14:36:49</td><td>2820 (<code>notepad.exe</code>, hollowed)</td><td>Established</td><td><code>104.243.43.115:443</code></td><td>2026-12-19 14:24:44</td></tr>
+<tr><td>2026-12-19T14:36:55</td><td>14444 (<code>GameDVR.exe</code>)</td><td>Established</td><td><code>2.58.56.185:3000</code></td><td>2026-12-19 12:33:51</td></tr>
+</table>
+
+<h2>5. Why this is attributed to the "Matcha External" download</h2>
+<ol>
+<li>The SHA-256 of <code>loader.exe</code> inside <code>Matcha External.zip</code> equals the file the victim ran.</li>
+<li>The malware's own log names its installer as <code>Downloads\Matcha External\loader.exe</code>.</li>
+<li>Install artefacts appeared within seconds of that download (08:47:36 &rarr; 08:47:48 &rarr; 08:47:52).</li>
+<li>The C2 address decoded from the binary (<code>2.58.56.185:3000</code>) is the one the installed agent was connected to.</li>
+</ol>
+<p><b>Not claimed:</b> who operates this infrastructure. "Matcha External" is the name the download used; this pack
+does not identify a person or company behind it.</p>
+
+<h2>6. Cheat-software context</h2>
+<p>"Matcha External" is a paid Roblox cheat. As an "external" it does not inject into the Roblox client: it runs as a
+separate program and draws an overlay over the game window, giving aimbot-style advantages, which violates Roblox's
+Terms of Use. Victims are typically young players who want the cheat and also receive the malware described above.
+This pack does not establish whether the malware was added by the cheat's sellers or by whoever re-distributed this copy. The cheat framing explains why victims run an unsigned
+program, ignore antivirus warnings and grant administrator rights.</p>
+
+<h2>7. Remediation tool</h2>
+<p>A free, open-source removal tool with all indicators above is published at
+<code>https://github.com/martijas/matcha-remover</code> (see <code>matcha_remover/indicators.py</code>).</p>
+
+</body>
+</html>
