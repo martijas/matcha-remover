@@ -1,89 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="How Matcha infects a PC: the fake cheat download runs loader.exe, which installs a password stealer and a hidden crypto miner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control and a hidden crypto miner.">
   <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8c959f"/>
     </marker>
-    <filter id="sd" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.18"/>
-    </filter>
   </defs>
-  <rect width="1200" height="560" rx="20" fill="#f6f8fa"/>
-  <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif">
-    <text x="40" y="58" font-size="30" font-weight="800" fill="#1f2328">How Matcha gets onto your PC</text>
-    <text x="40" y="92" font-size="18" fill="#57606a">One fake download installs two hidden programs at once.</text>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif" fill="#1f2328">
+    <rect x="20" y="130" width="200" height="90" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="40" y="168" font-size="17" font-weight="600">Matcha External.zip</text>
+    <text x="40" y="194" font-size="14" fill="#57606a">the fake cheat download</text>
 
-    <!-- step 1: download -->
-    <g filter="url(#sd)">
-      <rect x="40" y="150" width="240" height="150" rx="16" fill="#fff"/>
-    </g>
-    <rect x="40" y="150" width="240" height="8" rx="4" fill="#d29922"/>
-    <g transform="translate(64 182)">
-      <rect width="44" height="54" rx="6" fill="#d29922"/>
-      <path d="M30 0 L44 14 L30 14 Z" fill="#9a6700"/>
-      <rect x="14" y="20" width="16" height="4" fill="#fff" opacity=".9"/>
-      <rect x="14" y="28" width="16" height="4" fill="#fff" opacity=".9"/>
-      <rect x="14" y="36" width="16" height="10" rx="2" fill="#fff" opacity=".9"/>
-    </g>
-    <text x="124" y="200" font-size="19" font-weight="700" fill="#1f2328">Matcha External.zip</text>
-    <text x="124" y="226" font-size="15" fill="#57606a">“free Roblox cheat”</text>
-    <text x="64" y="272" font-size="15" fill="#57606a">From a Discord / YouTube / gofile link</text>
+    <path d="M222 175 L268 175" stroke="#8c959f" stroke-width="2" marker-end="url(#ar)"/>
 
-    <path d="M290 225 L340 225" stroke="#8b949e" stroke-width="3" marker-end="url(#ar)"/>
+    <rect x="272" y="130" width="170" height="90" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="292" y="168" font-size="17" font-weight="600" font-family="Cascadia Mono, Consolas, monospace">loader.exe</text>
+    <text x="292" y="194" font-size="14" fill="#57606a">the user runs it</text>
 
-    <!-- step 2: loader -->
-    <g filter="url(#sd)">
-      <rect x="350" y="150" width="220" height="150" rx="16" fill="#fff"/>
-    </g>
-    <rect x="350" y="150" width="220" height="8" rx="4" fill="#cf222e"/>
-    <g transform="translate(374 182)">
-      <rect width="50" height="44" rx="6" fill="#cf222e"/>
-      <rect x="6" y="8" width="38" height="28" rx="2" fill="#fff"/>
-      <path d="M14 16 L20 22 L14 28" stroke="#cf222e" stroke-width="3" fill="none"/>
-      <rect x="24" y="26" width="12" height="3" fill="#cf222e"/>
-    </g>
-    <text x="438" y="200" font-size="19" font-weight="700" fill="#1f2328">loader.exe</text>
-    <text x="438" y="226" font-size="15" fill="#57606a">you run it</text>
-    <text x="374" y="272" font-size="15" fill="#57606a">Nothing seems to happen…</text>
+    <path d="M444 160 C490 160 490 95 528 95" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <path d="M444 190 C490 190 490 285 528 285" stroke="#8c959f" stroke-width="2" fill="none" marker-end="url(#ar)"/>
 
-    <!-- branches -->
-    <path d="M580 200 C640 200 640 150 690 150" stroke="#8b949e" stroke-width="3" fill="none" marker-end="url(#ar)"/>
-    <path d="M580 250 C640 250 640 370 690 370" stroke="#8b949e" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+    <rect x="532" y="20" width="448" height="160" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="552" y="54" font-size="17" font-weight="600">1. Password stealer with remote control</text>
+    <text x="552" y="80" font-size="13" fill="#57606a" font-family="Cascadia Mono, Consolas, monospace">%LOCALAPPDATA%\Microsoft\GameDVR\GameDVR.exe</text>
+    <text x="552" y="110" font-size="14">Takes Roblox and Discord logins, saved browser</text>
+    <text x="552" y="132" font-size="14">passwords and cards, and crypto wallets. Can see</text>
+    <text x="552" y="154" font-size="14">the screen and run commands.</text>
 
-    <!-- stealer -->
-    <g filter="url(#sd)">
-      <rect x="700" y="80" width="460" height="170" rx="16" fill="#fff"/>
-    </g>
-    <rect x="700" y="80" width="8" height="170" rx="4" fill="#cf222e"/>
-    <text x="730" y="118" font-size="21" font-weight="800" fill="#cf222e">① Password stealer + remote control</text>
-    <text x="730" y="146" font-size="15" fill="#57606a" font-family="Cascadia Mono, Consolas, monospace">AppData\Local\Microsoft\GameDVR\GameDVR.exe</text>
-    <g font-size="15" fill="#1f2328">
-      <text x="730" y="180">🔑 Roblox &amp; Discord logins</text>
-      <text x="950" y="180">💳 Saved passwords &amp; cards</text>
-      <text x="730" y="208">🪙 Crypto wallets</text>
-      <text x="950" y="208">🖥️ Sees your screen</text>
-      <text x="730" y="236">⌨️ Runs any command</text>
-      <text x="950" y="236">📤 Sends it all away</text>
-    </g>
-
-    <!-- miner -->
-    <g filter="url(#sd)">
-      <rect x="700" y="290" width="460" height="170" rx="16" fill="#fff"/>
-    </g>
-    <rect x="700" y="290" width="8" height="170" rx="4" fill="#bc4c00"/>
-    <text x="730" y="328" font-size="21" font-weight="800" fill="#bc4c00">② Hidden crypto miner</text>
-    <text x="730" y="356" font-size="15" fill="#57606a" font-family="Cascadia Mono, Consolas, monospace">…\EdgeWebView\Application\133.0.3065.92\</text>
-    <g font-size="15" fill="#1f2328">
-      <text x="730" y="390">🥷 Disguised as Microsoft Edge WebView</text>
-      <text x="730" y="418">📝 Hides inside <tspan font-weight="700">Notepad</tspan> in Task Manager</text>
-      <text x="730" y="446">🔥 Makes your PC slow, hot and loud</text>
-    </g>
-
-    <!-- footer: remover -->
-    <rect x="40" y="490" width="1120" height="50" rx="12" fill="#dafbe1"/>
-    <g transform="translate(58 497) scale(0.14)">
-      <path d="M128 14 L222 48 V120 C222 180 182 222 128 242 C74 222 34 180 34 120 V48 Z" fill="#116329"/>
-      <path d="M80 132 L114 166 L178 100" stroke="#fff" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text x="104" y="522" font-size="18" fill="#116329"><tspan font-weight="800">Matcha Remover</tspan> finds and removes both parts, plus everything that restarts them.</text>
+    <rect x="532" y="210" width="448" height="160" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="552" y="244" font-size="17" font-weight="600">2. Hidden crypto miner</text>
+    <text x="552" y="270" font-size="13" fill="#57606a" font-family="Cascadia Mono, Consolas, monospace">%LOCALAPPDATA%\Microsoft\EdgeWebView\…\133.0.3065.92\</text>
+    <text x="552" y="300" font-size="14">Disguised as Microsoft Edge WebView. Runs inside</text>
+    <text x="552" y="322" font-size="14">Notepad, so Task Manager shows "Notepad" using</text>
+    <text x="552" y="344" font-size="14">most of the CPU.</text>
   </g>
 </svg>

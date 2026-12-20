@@ -1,29 +1,19 @@
-<p align="center">
-  <img src="docs/images/banner.svg" alt="Matcha Remover: finds and removes the fake Matcha External Roblox cheat" width="100%">
-</p>
+<img src="docs/images/logo.svg" alt="" width="64" align="left">
 
-<p align="center">
-  <a href="https://github.com/martijas/matcha-remover/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/martijas/matcha-remover?style=for-the-badge&color=1a7f37&label=download"></a>
-  <a href="https://github.com/martijas/matcha-remover/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/martijas/matcha-remover/build.yml?style=for-the-badge&label=build"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0b5cad?style=for-the-badge"></a>
-  <img alt="Windows" src="https://img.shields.io/badge/for-Windows-0078d4?style=for-the-badge">
-</p>
+# Matcha Remover
 
-<h3 align="center">Ran “Matcha External”? Your PC is probably infected.<br>This free tool removes it in three clicks. No command line.</h3>
+Removes the “Matcha External” malware (a fake Roblox cheat) from Windows PCs.
+Free and open source. No command line: download, run, **Scan my PC**, **Remove everything**.
 
-<p align="center">
-  <a href="https://github.com/martijas/matcha-remover/releases/latest/download/MatchaRemover.exe">
-    <img alt="Download MatchaRemover.exe" src="https://img.shields.io/badge/%E2%AC%87%20%20Download-MatchaRemover.exe-1a7f37?style=for-the-badge&labelColor=116329" height="44">
-  </a>
-</p>
+[Download the latest release](https://github.com/martijas/matcha-remover/releases/latest) ·
+[What it changes](#what-the-tool-changes) ·
+[Protect your accounts](#after-removing-protect-your-accounts)
 
-<p align="center">
-  <img src="docs/images/three-steps.png" alt="Step 1: Scan my PC. Step 2: Remove everything. Step 3: Protect your accounts." width="100%">
-</p>
+[![Build](https://img.shields.io/github/actions/workflow/status/martijas/matcha-remover/build.yml?label=build)](https://github.com/martijas/matcha-remover/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/martijas/matcha-remover)](https://github.com/martijas/matcha-remover/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
----
-
-## 🍵 What is Matcha?
+## What is Matcha?
 
 “Matcha External” pretends to be a free Roblox cheat (an “external”). It is
 actually **malware**. When you run its `loader.exe`, it secretly installs **two** things:
@@ -39,18 +29,18 @@ actually **malware**. When you run its `loader.exe`, it secretly installs **two*
    which makes your PC slow, hot and loud. It hides inside Notepad so Task
    Manager just says “Notepad”.
 
-## 🔍 Am I infected?
+## Am I infected?
 
 You might be if **you ran “Matcha External”** or a `loader.exe` from it, and:
 
-**🔥 Notepad is using a lot of CPU in Task Manager** (often 30% or more), even
+**Notepad is using a lot of CPU in Task Manager** (often 30% or more), even
 though you didn’t open Notepad. Real Notepad uses almost nothing.
 
 <p align="center">
   <img src="docs/images/task-manager-sign.svg" alt="Task Manager showing Notepad using 88.9% CPU and very high power usage, even though it was never opened" width="85%">
 </p>
 
-**🕵️ There is a fake `msedgewebview2.exe` in AppData.** The real Microsoft Edge
+**There is a fake `msedgewebview2.exe` in AppData.** The real Microsoft Edge
 WebView lives in `C:\Program Files (x86)`, never in your user folder:
 
 <p align="center">
@@ -59,16 +49,16 @@ WebView lives in `C:\Program Files (x86)`, never in your user folder:
 
 Other signs:
 
-- 🐢 Your PC got **slow, hot or loud** for no reason, even when you’re not playing.
-- 📁 There is a file called **`GameDVR.exe`** inside `AppData\Local\Microsoft\GameDVR\`.
-- 🚨 Your Roblox or Discord account suddenly logged out, traded items, or sent
+- Your PC got **slow, hot or loud** for no reason, even when you’re not playing.
+- There is a file called **`GameDVR.exe`** inside `AppData\Local\Microsoft\GameDVR\`.
+- Your Roblox or Discord account suddenly logged out, traded items, or sent
   messages you didn’t send.
 
 > [!TIP]
 > **Not sure? Just run Matcha Remover.** The scan only **looks**; it doesn’t
 > delete anything until you click Remove.
 
-## 🛡️ How to use it
+## How to use it
 
 <table>
 <tr>
@@ -102,7 +92,7 @@ Other signs:
 
 6. **Restart your PC** if the tool asks you to.
 7. Click **Next: protect your accounts** and follow the steps
-   (very important, see [below](#-after-removing-protect-your-accounts)).
+   (very important, see [below](#after-removing-protect-your-accounts)).
 
 </td>
 <td width="50%" valign="top">
@@ -113,7 +103,7 @@ Other signs:
 
 <sub>Screenshots show the real app with example scan results.</sub>
 
-### 🟦 “Windows protected your PC”?
+### “Windows protected your PC”?
 
 Windows might show a blue box that says **"Windows protected your PC"**
 (this is called SmartScreen). Click **More info**, then **Run anyway**.
@@ -140,7 +130,7 @@ The long code it shows must match the one in `SHA256SUMS.txt` (upper/lower
 case doesn't matter). If it doesn't match, **don't run it**; download it again
 from the Releases page.
 
-## 🔐 After removing: protect your accounts
+## After removing: protect your accounts
 
 <p align="center">
   <img src="docs/images/screen-protect.png" alt="The protect your accounts screen: lists what Matcha could have taken and what to do on a different device" width="70%">
@@ -169,7 +159,7 @@ from the Releases page.
 
 ---
 
-## 🧰 For parents, techs and the curious
+## For parents, techs and the curious
 
 ### What the tool changes
 
@@ -305,8 +295,6 @@ Matcha Remover is provided as-is, without warranty. It removes the Matcha
 variants we know about. It is not a full antivirus; keep Windows Security
 turned on. If in doubt, reinstall Windows.
 
-## 📄 License
+## License
 
 [MIT](LICENSE) © 2026 Matcha Remover contributors
-
-<p align="center"><br><img src="docs/images/logo.svg" alt="" width="72"><br><sub>Made by volunteers to help Roblox players. Stay safe out there. 🍵</sub></p>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Warning sign: in Task Manager, Notepad uses a lot of CPU even though you did not open it">
   <defs>
     <filter id="sd" x="-5%" y="-10%" width="110%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.12"/>
     </filter>
   </defs>
   <g font-family="Segoe UI, Inter, -apple-system, Helvetica, Arial, sans-serif">
@@ -10,7 +10,7 @@
     <rect x="20" y="16" width="860" height="44" rx="12" fill="#f3f3f3"/>
     <rect x="20" y="40" width="860" height="20" fill="#f3f3f3"/>
     <text x="44" y="44" font-size="15" fill="#1f2328">Task Manager</text>
-    <text x="760" y="44" font-size="15" fill="#57606a">—    ☐    ✕</text>
+    
     <!-- header -->
     <g font-size="13" fill="#57606a">
       <text x="44" y="88">Name</text>
