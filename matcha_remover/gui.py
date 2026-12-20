@@ -65,7 +65,7 @@ PLAIN_KIND_TEXT = {
     Kind.RUN_VALUE: "Makes Matcha start every time you log in to Windows.",
     Kind.FILE: "A file that belongs to Matcha.",
     Kind.FOLDER: "A hidden folder Matcha made to keep its files in.",
-    Kind.DOWNLOAD: "The fake cheat download that started all this.",
+    Kind.DOWNLOAD: "The infected cheat download that started all this.",
     Kind.EXODUS: "Your Exodus wallet app was changed so it can steal your crypto.",
     Kind.DEFENDER_EXCLUSION: "Matcha told Windows Security to stop checking it.",
     Kind.FIREWALL: "A safety rule that blocks Matcha's servers.",
@@ -340,7 +340,7 @@ class App:
                                       "able to remove everything. Close it and open it again, then click "
                                       "\u201cYes\u201d when Windows asks.")
 
-        WrapLabel(body, text="\u201cMatcha External\u201d pretends to be a free Roblox cheat. If you ran it, it "
+        WrapLabel(body, text="\u201cMatcha External\u201d is a Roblox cheat, and a download of it carries malware. If you ran it, it "
                              "secretly installed a program that steals your logins (Roblox, Discord, saved "
                              "browser passwords) and a hidden crypto miner that makes your PC slow and hot.",
                   ).pack(fill="x", pady=(0, 12))
@@ -445,7 +445,7 @@ class App:
 
         WrapLabel(body, text="Good news! Your PC looks clean.", style="Head.TLabel").pack(fill="x", pady=(0, 8))
         self._info_findings(body, report)
-        WrapLabel(body, text="But if you ever ran \u201cMatcha External\u201d (or another free cheat), your "
+        WrapLabel(body, text="But if you ever ran \u201cMatcha External\u201d (or another cheat), your "
                              "logins could already have been stolen before it was removed. Please read the "
                              "tips on how to protect your accounts.").pack(fill="x")
 
@@ -688,7 +688,7 @@ class App:
                              "to help.").pack(fill="x")
 
         WrapLabel(body, text="Next time", style="Head.TLabel").pack(fill="x", pady=(16, 2))
-        WrapLabel(body, text="Free cheats and \u201cexternals\u201d from Discord, YouTube or file-sharing links "
+        WrapLabel(body, text="Cheats and \u201cexternals\u201d from Discord, YouTube or file-sharing links "
                              "are one of the most common ways kids get hacked. If a download asks you to turn "
                              "off your antivirus, it's a trap.").pack(fill="x", pady=(0, 8))
 

@@ -2,7 +2,7 @@
 
 # Matcha Remover
 
-Removes the “Matcha External” malware (a fake Roblox cheat) from Windows PCs.
+Removes the malware found in “Matcha External” Roblox cheat downloads from Windows PCs.
 Free and open source. No command line: download, run, **Scan my PC**, **Remove everything**.
 
 [Download the latest release](https://github.com/martijas/matcha-remover/releases/latest) ·
@@ -21,7 +21,7 @@ the game window. A download of it that circulates on file-sharing sites is also
 **malware**. When you run its `loader.exe`, it secretly installs **two** things:
 
 <p align="center">
-  <img src="docs/images/infection-chain.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
+  <img src="docs/images/infection-chain-v2.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
 </p>
 
 1. **A password stealer with remote control.** It steals your Roblox login,

@@ -583,7 +583,7 @@ def _file_title(path: str, hash_desc: Optional[str] = None) -> str:
     if "miner" in hd or name in MINER_NAMES:
         return "Hidden crypto miner"
     if "loader" in hd or ".zip" in hd or name == "loader.exe" or name.endswith(".zip"):
-        return "Fake Roblox cheat download (Matcha External)"
+        return "Infected Matcha External download"
     if "stealer" in hd or name in AGENT_NAMES:
         return "Password-stealing program"
     return "Leftover file from the malware"
@@ -900,7 +900,7 @@ def _sweep(ctx: _Ctx, root: str, depth: int, seen: set[str], user: str = "",
         out.append(Finding(
             kind=Kind.DOWNLOAD if is_dl else Kind.FILE,
             severity=Severity.CRITICAL if v.severity == Severity.CRITICAL else Severity.HIGH,
-            title=_file_title(f, v.hash_desc) if v.hash_desc else "Fake Roblox cheat download (Matcha External)",
+            title=_file_title(f, v.hash_desc) if v.hash_desc else "Infected Matcha External download",
             detail=_file_detail(f, v), target=f,
             extra={"user": user, "sha256": v.sha256, "bundle": True, "proof": True}))
     return out
