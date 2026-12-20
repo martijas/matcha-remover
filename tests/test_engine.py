@@ -151,6 +151,11 @@ def fake(tmp_path, monkeypatch):
     m(engine, "_check_signature", f.check_signature)
     m(engine, "_get_original_filename", f.original_filename)
     m(engine, "_agent_mutex_exists", lambda: False)
+    # Machine-wide parts of the scan: never sweep the real drive, registry or services.
+    m(engine, "_machine_roots", lambda: [])
+    m(engine, "_shell_folder_roots", lambda: [])
+    m(engine, "_enum_hku_values", lambda subkey: [])
+    m(engine, "_query_services", lambda: [])
 
     # Action helpers: record the call, never touch the real machine.
     def kill(pid, ct):
@@ -174,6 +179,7 @@ def fake(tmp_path, monkeypatch):
     m(engine, "_kill_process_tree", kill)
     m(engine, "_delete_task", recorder("task"))
     m(engine, "_delete_run_value", recorder("run"))
+    m(engine, "_delete_service", recorder("service"))
     m(engine, "_remove_defender_exclusion", recorder("defender"))
     m(engine, "_delete_path", delete_path)
     m(engine, "_apply_firewall_block", recorder("firewall"))

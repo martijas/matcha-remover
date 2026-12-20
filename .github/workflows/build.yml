@@ -34,6 +34,7 @@ jobs:
 
       - name: Run tests
         shell: pwsh
+        timeout-minutes: 5
         run: python -m pytest -v
 
       - name: Build MatchaRemover.exe
