@@ -1,9 +1,9 @@
 """
 Matcha Remover - the scan and removal engine.
 
-This module finds and removes the "Matcha External" malware family (a fake
-Roblox cheat loader that installs a password stealer / remote-control agent
-and an XMRig crypto miner) and undoes the system changes it makes.
+This module finds and removes the malware shipped in "Matcha External" (a paid
+Roblox cheat whose official loader installs a password stealer / remote-control
+agent and an XMRig crypto miner) and undoes the system changes it makes.
 
 Public API (the contract with the GUI lives at the bottom of models.py):
 

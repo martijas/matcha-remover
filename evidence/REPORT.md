@@ -329,7 +329,7 @@ Mutex: Local\TaskHostWindow
    - **Roblox:** Settings → Security → **"Log out of all other sessions"**, then change your password.
    - **Discord:** change your password (this resets your token) and log out all devices.
    - **Browsers:** change every password that was saved in Chrome, Edge, Brave, Opera or Firefox.
-   - **Credit cards:** if a card was saved in the browser, **tell a parent now** so they can freeze or replace it (the CVC may have been stolen too).
+   - **Credit cards:** if a card was saved in the browser, **tell your bank now** so it can be frozen or replaced (the CVC may have been stolen too).
    - **Crypto:** create a **new** wallet on a clean device and move your funds. If you use Exodus, reinstall it from exodus.com.
    - **Riot/Valorant:** change your password.
 3. For 100% safety, **reinstall Windows**. The backdoor could run any command, so the attacker may have installed more things.

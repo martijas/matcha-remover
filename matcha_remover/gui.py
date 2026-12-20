@@ -327,7 +327,7 @@ class App:
     # a. Welcome ------------------------------------------------------------
     def show_welcome(self) -> None:
         self._clear()
-        self._banner(APP_NAME, "Finds and removes the fake \u201cMatcha External\u201d Roblox cheat.", GREEN)
+        self._banner(APP_NAME, "Finds and removes the malware in the \u201cMatcha External\u201d Roblox cheat.", GREEN)
         bar = self._button_bar()
         body = self._body()
 
@@ -340,7 +340,7 @@ class App:
                                       "able to remove everything. Close it and open it again, then click "
                                       "\u201cYes\u201d when Windows asks.")
 
-        WrapLabel(body, text="\u201cMatcha External\u201d is a Roblox cheat, and a download of it carries malware. If you ran it, it "
+        WrapLabel(body, text="\u201cMatcha External\u201d is a paid Roblox cheat, and its official download carries malware. If you ran it, it "
                              "secretly installed a program that steals your logins (Roblox, Discord, saved "
                              "browser passwords) and a hidden crypto miner that makes your PC slow and hot.",
                   ).pack(fill="x", pady=(0, 12))
@@ -603,8 +603,8 @@ class App:
                       ).pack(fill="x", pady=(0, 10))
         if crashed:
             WrapLabel(body, text="The removal stopped because of an error. Restart your PC and run Matcha "
-                                 "Remover again. If it keeps happening, save the report and ask an adult "
-                                 "for help.").pack(fill="x", pady=(0, 10))
+                                 "Remover again. If it keeps happening, save the report and open an issue on "
+                                 "GitHub.").pack(fill="x", pady=(0, 10))
 
         if ok:
             WrapLabel(body, text=f"Removed ({len(ok)})", style="Head.TLabel").pack(fill="x", pady=(0, 4))
@@ -616,7 +616,7 @@ class App:
             for r in failed:
                 self._result_row(body, r, "\u2716", RED)
             WrapLabel(body, text="What to do: restart your PC and run Matcha Remover again. If something "
-                                 "still can't be removed, ask an adult to help you reinstall Windows.",
+                                 "still can't be removed, back up your files and reinstall Windows.",
                       ).pack(fill="x", pady=(10, 0))
         if not results and not crashed:
             WrapLabel(body, text="Nothing needed to be changed.").pack(fill="x")
@@ -670,8 +670,8 @@ class App:
             "User Settings \u2192 Devices and log out of all other devices.",
             "Browser passwords: change every password you had saved in Chrome, Edge, Brave, Opera or "
             "Firefox. Start with the important ones.",
-            "Credit cards: if a card was saved in your browser, tell a parent right away so they can "
-            "block it or watch for strange payments. You won't be in trouble for telling.",
+            "Credit cards: if a card was saved in your browser, tell your bank right away so they can "
+            "freeze or replace it and watch for strange payments.",
             "Crypto: if you had a crypto wallet on this PC, make a NEW wallet on a clean device and move "
             "everything to it. The old one is not safe anymore.",
             "Riot Games (Valorant / League): change your password.",
@@ -684,8 +684,7 @@ class App:
         WrapLabel(body, text="Matcha included a remote-control program: the attacker could run any command "
                              "on this PC. Matcha Remover removes everything we know about, but nobody can "
                              "promise nothing else was added. The only way to be 100% sure is to back up your "
-                             "files (photos, schoolwork, not programs) and reinstall Windows. Ask an adult "
-                             "to help.").pack(fill="x")
+                             "files (photos, schoolwork, not programs) and reinstall Windows.").pack(fill="x")
 
         WrapLabel(body, text="Next time", style="Head.TLabel").pack(fill="x", pady=(16, 2))
         WrapLabel(body, text="Cheats and \u201cexternals\u201d from Discord, YouTube or file-sharing links "

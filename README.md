@@ -17,8 +17,10 @@ Free and open source. No command line: download, run, **Scan my PC**, **Remove e
 
 “Matcha External” is a paid Roblox cheat. It is an “external”: instead of
 injecting into Roblox, it runs as a separate program and draws an overlay over
-the game window. A download of it that circulates on file-sharing sites is also
-**malware**. When you run its `loader.exe`, it secretly installs **two** things:
+the game window. Its **official, paid download** (the latest version as of
+19 December 2026, delivered to a paying customer as `Matcha External.zip`
+through a gofile.io link) is also **malware**. When you run its `loader.exe`,
+it secretly installs **two** things:
 
 <p align="center">
   <img src="docs/images/infection-chain-v2.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
@@ -148,8 +150,8 @@ from the Releases page.
 3. **Discord:** change your password (this kills the stolen login token), then
    User Settings → Devices → log out of all other devices.
 4. **Browser passwords:** change every password you had saved in your browser.
-5. **Credit cards:** if a card was saved in your browser, **tell a parent**
-   so they can block it. You won't be in trouble for telling.
+5. **Credit cards:** if a card was saved in your browser, **tell your bank**
+   so they can freeze or replace it.
 6. **Crypto:** make a **new** wallet on a clean device and move everything to it.
 7. **Riot Games (Valorant / League):** change your password.
 
@@ -157,11 +159,11 @@ from the Releases page.
 > **For 100% safety, reinstall Windows.** Matcha's remote-control part could run
 > *any* command the attacker wanted. Matcha Remover removes everything we know
 > about, but nobody can promise nothing else was added. Back up your files
-> (photos, schoolwork, not programs) and reinstall Windows; ask an adult to help.
+> (photos, schoolwork, not programs) and reinstall Windows.
 
 ---
 
-## For parents, techs and the curious
+## For power users
 
 ### What the tool changes
 
