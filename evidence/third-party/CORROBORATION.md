@@ -74,6 +74,6 @@ Checked but not usable:
   - The second build's `loader.exe` is launched from `%TEMP%\MSVCRuntime\`.
 - **Caveats for wording:**
   - The identical malicious loader also circulated under the name **`Xeno.exe`** (#4), so the binary is not seen only under the Matcha name.
-  - Fake "Matcha External" copies from other malware groups exist (#13, #15). The report's claim rests on the purchaser's official download, not on these sources.
+  - Fake "Matcha External" copies from other malware groups exist (#13, #15). The report's claim rests on Matcha's official channel: on 2026-12-20 its Discord app's `/download` command still served this exact file (see [`../provenance/PROVENANCE.md`](../provenance/PROVENANCE.md)).
   - The pool IP is a shared public pool (#11, #12). Huntress shows the pool, not a link to Matcha.
   - No public abuse listing exists yet for 2.58.56.185.

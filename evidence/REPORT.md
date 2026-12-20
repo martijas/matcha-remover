@@ -8,7 +8,7 @@
 2. Two earlier static reviews of the dropped files.
 3. **A reverse-engineering pass on the `loader.exe` sample itself.** It decrypts the malware's hidden strings (see `first-build-loader/`).
 
-**Provenance:** the analysed file is the **official, paid Matcha External download, the latest version** available on 19 December 2026. A paying customer received it from Matcha as `Matcha External.zip` through a gofile.io link. It is not a cracked or re-uploaded copy. *(Source: the purchaser's own account of the purchase and download.)* Everything this report finds in `loader.exe` therefore shipped in Matcha's own release.
+**Provenance:** the analysed file is the **official, paid Matcha External download, the latest version** available on 19 December 2026. A paying customer received it from Matcha as `Matcha External.zip` through a gofile.io link. It is not a cracked or re-uploaded copy. *(Source: the purchaser's own account. Independently re-checked on 2026-12-20: a fresh download through the `/download` command of Matcha's official Discord app is byte-for-byte identical, zip and `loader.exe`. See [provenance/PROVENANCE.md](provenance/PROVENANCE.md).)* Everything this report finds in `loader.exe` therefore shipped in Matcha's own release.
 
 **Privacy:** the victim's Windows username is replaced with `<user>`. Attacker IPs, domains, hashes and the blockchain address are kept on purpose: they are indicators of compromise (IOCs) that people need in order to check their own PCs.
 
@@ -264,7 +264,7 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 | 5 | The loader's code contains `ws://2.58.56.185:3000/ws`, and `GameDVR.exe` was live-connected to `2.58.56.185:3000`. | Code + live network |
 | 6 | The `.loader_install` marker and the miner's folder were created **in the same 100-ns tick**, and the miner 3.7 s later. | Forensic timing |
 | 7 | The loader's code contains the **exact fake VCRUNTIME140 error** and the `installer exit after decoy` log line. | Code-level |
-| 8 | The download was Matcha's **official, paid, latest-version** release, not a third-party copy (see *Provenance* at the top). | Purchaser's account |
+| 8 | The download was Matcha's **official, paid, latest-version** release, not a third-party copy. A fresh download on 2026-12-20 through the **official Discord app's `/download` command** has the same SHA-256 for both the zip and `loader.exe`. The same message says "Close anti-virus" and "Open with Administrator" ([provenance/PROVENANCE.md](provenance/PROVENANCE.md)). | Purchaser's account + fresh download from the official channel |
 | 9 | Public sandboxes (Recorded Future Triage, Hybrid Analysis) ran the **identical** `loader.exe` between 2026-11-20 and 2026-12-17 and recorded the same chain: the GameDVR backdoor, its self-update from `2.58.56.185:3000/latest-version`, the same miner hash, the Notepad injection and miner check-ins to `2.58.56.185:8090/api/miners/submit` ([third-party/CORROBORATION.md](third-party/CORROBORATION.md)). | Independent third parties |
 | 10 | The Base contract named in the loader exists. It was created on 2026-11-07, updated once, and still stores `2.58.56.185:3000` (XOR-obfuscated with the loader's own string `Mk7#xbytC2v1k`) ([blockchain/BASE-CONTRACT.md](blockchain/BASE-CONTRACT.md)). | Public blockchain record |
 
@@ -284,7 +284,7 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 **Independent corroboration (added 2026-12-20).** Full table with links: [third-party/CORROBORATION.md](third-party/CORROBORATION.md).
 - Public sandboxes reproduced the behaviour of this exact `loader.exe` weeks before this infection (see row 9 above). They also show it drops `TokenBroker.exe` (Run value "Windows Token Broker Service") and that port 8090 on the C2 host is the miner's reporting endpoint.
 - After installing the malware, the loader writes and starts `%TEMP%\MSVCRuntime\loader.exe`, which is the second build's `loader.exe` (`3ad44d0b…`). The second-build files (a VMProtect-packed loader, an overlay program and `map.exe`, which loads a kernel driver) were publicly seen from April–May 2026. On their own, sandboxes saw them do no stealing, mining or C2 contact. The most likely reading is that they are the cheat itself, started by the malicious loader. That is an inference.
-- In fairness: one public sandbox copy (2026-12-10) has the identical malicious loader inside an archive under the name `Xeno.exe`, another Roblox executor. Fake "Matcha External" copies spreading other malware also exist. The finding in this report rests on the purchaser's official download, not on those copies.
+- In fairness: one public sandbox copy (2026-12-10) has the identical malicious loader inside an archive under the name `Xeno.exe`, another Roblox executor. Fake "Matcha External" copies spreading other malware also exist. The finding in this report rests on Matcha's own official channel, which on 2026-12-20 still served this exact file (see [provenance/PROVENANCE.md](provenance/PROVENANCE.md)), not on those copies.
 - `104.243.43.115` is a long-running public SupportXMR pool node used by many miners, not attacker-owned infrastructure. `2.58.56.185` has no public abuse listing yet.
 
 ---
