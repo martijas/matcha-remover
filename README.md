@@ -19,7 +19,7 @@ Free and open source. No command line: download, run, **Scan my PC**, **Remove e
 actually **malware**. When you run its `loader.exe`, it secretly installs **two** things:
 
 <p align="center">
-  <img src="docs/images/how-matcha-works.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
+  <img src="docs/images/infection-chain.svg" alt="Diagram: Matcha External.zip contains loader.exe. Running it installs a password stealer with remote control (GameDVR.exe) and a hidden crypto miner disguised as Microsoft Edge WebView that hides inside Notepad." width="100%">
 </p>
 
 1. **A password stealer with remote control.** It steals your Roblox login,
