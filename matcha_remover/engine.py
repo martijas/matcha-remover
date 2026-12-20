@@ -70,9 +70,11 @@ import time
 import traceback
 import zipfile
 from dataclasses import dataclass
+from collections import deque
 from typing import Callable, Iterator, Optional
 
 from . import indicators as ind
+from . import pe as _pe
 from .models import ActionResult, Finding, Kind, ProgressCallback, ScanReport, Severity
 
 IS_WINDOWS = sys.platform == "win32"
@@ -102,6 +104,11 @@ MAX_WALK_DEPTH = 8                       # how deep we walk %LOCALAPPDATA%\Micro
 MAX_WALK_FILES = 50_000                  # safety stop for huge folders
 DOWNLOAD_DEPTH = 4                       # Downloads\loader\loader\usermode\app.exe
 MAX_ZIP_SCAN_BYTES = 512 * 1024 * 1024   # look inside zips in Downloads / Desktop up to this size
+MAX_NESTED_ZIP_BYTES = 64 * 1024 * 1024  # a zip inside a zip is read into memory up to this size
+SWEEP_DEPTH = 8                          # how deep the hash-only sweeps go
+SWEEP_FILE_LIMIT = 50_000                # candidate files per sweep root
+SWEEP_VISIT_LIMIT = 500_000              # directory entries per sweep root (then: "incomplete")
+MAX_PE_SCAN_BYTES = 256 * 1024 * 1024    # read PE headers of files up to this size
 
 CREATE_NO_WINDOW = 0x08000000            # no console window flashes in the GUI exe
 FILE_ATTRIBUTE_NORMAL = 0x80
@@ -117,6 +124,8 @@ SKIP_PROFILES = {"default", "default user", "public", "all users",
 PE_EXTS = {".exe", ".dll", ".scr", ".com", ".sys"}
 # Which files in Downloads / Desktop are worth hashing.
 DOWNLOAD_HASH_EXTS = {".exe", ".zip", ".scr", ".com", ".rar", ".7z"}
+# Which files the wide sweeps look at (others are never opened).
+SWEEP_EXTS = DOWNLOAD_HASH_EXTS | {".dll", ".sys", ".part"}
 # Files in suspect folders that we also hash (besides the known names).
 SUSPECT_HASH_EXTS = {".exe", ".part", ".scr", ".com"}
 
@@ -193,6 +202,7 @@ class Verdict:
     severity: Severity
     sha256: Optional[str] = None
     hash_desc: Optional[str] = None
+    proof: bool = False         # proven by content (hash / fingerprint), not just by location
 
 
 class _Ctx:
@@ -200,8 +210,32 @@ class _Ctx:
 
     def __init__(self) -> None:
         self.errors: list[str] = []
+        self.incomplete: list[str] = []          # why the scan is not a full "clean" answer
+        self.proven: dict[str, str] = {}         # casefolded path -> why it is Matcha
         self._hash_cache: dict[tuple, Optional[str]] = {}
         self._sig_cache: dict[str, Optional[bool]] = {}
+        self._pe_cache: dict[tuple, Optional[dict]] = {}
+
+    def mark_incomplete(self, why: str) -> None:
+        if why not in self.incomplete:
+            self.incomplete.append(why)
+
+    def pe(self, path: str) -> Optional[dict]:
+        """PE header facts (see pe.py), cached; None if not a readable PE file."""
+        try:
+            st = os.stat(path)
+        except OSError:
+            return None
+        key = (_cf(path), st.st_size, getattr(st, "st_mtime_ns", 0))
+        if key not in self._pe_cache:
+            info = None
+            if st.st_size <= MAX_PE_SCAN_BYTES:
+                try:
+                    info = _pe.pe_info(path)
+                except (OSError, ValueError, struct.error):
+                    info = None
+            self._pe_cache[key] = info
+        return self._pe_cache[key]
 
     def note(self, msg: str) -> None:
         if msg not in self.errors:
@@ -392,26 +426,47 @@ def _path_is_link(path: str) -> bool:
         return False
 
 
-def _iter_files(root: str, max_depth: int, limit: int = MAX_WALK_FILES) -> Iterator[str]:
-    """Yield files under `root` (depth 0 = direct children), never following links."""
-    count = 0
-    stack = [(root, 0)]
-    while stack:
-        folder, depth = stack.pop()
+def _iter_files(root: str, max_depth: int, limit: int = MAX_WALK_FILES,
+                want: Optional[Callable[[str], bool]] = None,
+                on_truncate: Optional[Callable[[str], None]] = None,
+                visit_limit: Optional[int] = None,
+                skip_dirs: Optional[set[str]] = None) -> Iterator[str]:
+    """Yield files under `root` (depth 0 = direct children), never following links.
+
+    Breadth-first, so shallow folders (Downloads\\loader\\loader) are reached
+    before deep asset trees. Only files accepted by `want` count towards
+    `limit`; `visit_limit` bounds the total number of entries looked at.
+    When either limit is hit, `on_truncate(root)` is called (if given), so the
+    caller can report that the folder was only partly checked.
+    """
+    count = visits = 0
+    queue = deque([(root, 0)])
+    skip = skip_dirs or set()
+    while queue:
+        folder, depth = queue.popleft()
         try:
             entries = list(os.scandir(folder))
         except OSError:
             continue
         for e in entries:
+            visits += 1
+            if visit_limit is not None and visits > visit_limit:
+                if on_truncate:
+                    on_truncate(root)
+                return
             if _is_link(e):
                 continue
             try:
                 if e.is_dir(follow_symlinks=False):
-                    if depth < max_depth:
-                        stack.append((e.path, depth + 1))
+                    if depth < max_depth and _cf(e.path) not in skip:
+                        queue.append((e.path, depth + 1))
                 elif e.is_file(follow_symlinks=False):
+                    if want is not None and not want(e.name):
+                        continue
                     count += 1
                     if count > limit:
+                        if on_truncate:
+                            on_truncate(root)
                         return
                     yield e.path
             except OSError:
@@ -482,7 +537,15 @@ def _path_verdict(ctx: _Ctx, path: str) -> Optional[Verdict]:
         sha = ctx.sha256(path)
         desc = _known_hash(sha)
         if desc:
-            return Verdict(f"SHA-256 matches a known Matcha file: {desc}", Severity.CRITICAL, sha, desc)
+            return Verdict(f"SHA-256 matches a known Matcha file: {desc}", Severity.CRITICAL, sha, desc,
+                           proof=True)
+    proven = ctx.proven.get(_cf(path))
+    if proven:
+        return Verdict(proven, Severity.HIGH, sha, proof=True)
+    if is_file:
+        sv = _structural_verdict(ctx, path, sha)
+        if sv:
+            return sv
     loc = _location_reason(path)
     if loc:
         if is_file and os.path.splitext(path)[1].casefold() in PE_EXTS and ctx.signature(path) is True:
@@ -491,9 +554,32 @@ def _path_verdict(ctx: _Ctx, path: str) -> Optional[Verdict]:
     return None
 
 
+def _structural_verdict(ctx: _Ctx, path: str, sha: Optional[str] = None) -> Optional[Verdict]:
+    """A re-packed copy of the second build: same protector layout AND same
+    import fingerprint as a known Matcha file, and not validly signed."""
+    if os.path.splitext(path)[1].casefold() not in PE_EXTS or _is_protected(path):
+        return None
+    info = ctx.pe(path)
+    if not info or not info.get("protector_like") or info.get("signed_blob"):
+        return None
+    desc = ind.KNOWN_IMPORT_FINGERPRINTS.get(info.get("imphash") or "")
+    if not desc or ctx.signature(path) is True:
+        return None
+    return Verdict(f"packed exactly like {desc} (same protector layout and import fingerprint "
+                   f"{info['imphash']}), and not signed", Severity.HIGH, sha, desc, proof=True)
+
+
 def _file_title(path: str, hash_desc: Optional[str] = None) -> str:
     name = os.path.basename(_expand(path)).casefold()
     hd = (hash_desc or "").casefold()
+    if "second build" in hd:
+        if name.endswith(".zip") or ".zip" in hd:
+            return "Matcha download (loader.zip)"
+        if "map.exe" in hd:
+            return "Matcha driver loader (map.exe)"
+        if "app.exe" in hd:
+            return "Matcha cheat program (app.exe)"
+        return "Matcha loader (loader.exe)"
     if "miner" in hd or name in MINER_NAMES:
         return "Hidden crypto miner"
     if "loader" in hd or ".zip" in hd or name == "loader.exe" or name.endswith(".zip"):
@@ -533,8 +619,9 @@ def scan(progress: Optional[ProgressCallback] = None) -> ScanReport:
         if not admin:
             ctx.note("Not running as administrator: some hidden programs and settings "
                      "may not be visible. Run Matcha Remover as administrator for a full scan.")
+            ctx.mark_incomplete("Matcha Remover was not run as administrator")
         prog("Looking at user folders...", 0.02)
-        profiles = _list_profiles(ctx)
+        profiles = _guard(ctx, "listing user folders", lambda: _list_profiles(ctx), [])
 
         file_findings: list[Finding] = []
         seen: set[str] = set()
@@ -544,17 +631,32 @@ def scan(progress: Optional[ProgressCallback] = None) -> ScanReport:
             file_findings += _guard(ctx, f"checking files of {prof.name}",
                                     lambda p=prof: _scan_profile_files(ctx, p, seen), [])
 
-        exodus_dirs = [f.extra["app_dir"] for f in file_findings if f.kind == Kind.EXODUS]
+        prog("Checking other folders and drives...", 0.55)
+        file_findings += _guard(ctx, "checking other folders and drives",
+                                lambda: _scan_machine_wide(ctx, seen, profiles), [])
+        prog("Checking startup folders...", 0.6)
+        file_findings += _guard(ctx, "checking startup folders",
+                                lambda: _scan_startup_folders(ctx, profiles, seen), [])
+
+        exodus_dirs = [f.extra.get("app_dir") for f in file_findings
+                       if f.kind == Kind.EXODUS and f.extra.get("app_dir")]
         prog("Checking running programs...", 0.62)
         findings += _guard(ctx, "checking running programs",
                            lambda: _scan_processes(ctx, exodus_dirs), [])
-        prog("Checking scheduled tasks...", 0.72)
+        prog("Checking scheduled tasks...", 0.70)
         findings += _guard(ctx, "checking scheduled tasks", lambda: _scan_tasks(ctx), [])
-        prog("Checking startup entries in the registry...", 0.82)
+        prog("Checking startup entries in the registry...", 0.78)
         findings += _guard(ctx, "checking startup entries", lambda: _scan_run_values(ctx), [])
-        prog("Checking Windows Security settings...", 0.90)
+        prog("Checking services and drivers...", 0.84)
+        findings += _guard(ctx, "checking services and drivers", lambda: _scan_services(ctx), [])
+        # Programs proven to be Matcha by content that run / start from somewhere
+        # the file sweeps did not reach: delete the file too, and look next to it.
+        prog("Checking the folders those programs came from...", 0.88)
+        file_findings += _guard(ctx, "checking the folders of running malware",
+                                lambda: _promote_targets(ctx, findings + file_findings, seen), [])
+        prog("Checking Windows Security settings...", 0.92)
         findings += _guard(ctx, "checking Windows Security exclusions",
-                           lambda: _scan_defender(ctx), [])
+                           lambda: _scan_defender(ctx, file_findings), [])
         findings += file_findings
 
         if _guard(ctx, "checking the malware marker", _agent_mutex_exists, False) and \
@@ -563,8 +665,10 @@ def scan(progress: Optional[ProgressCallback] = None) -> ScanReport:
                      "could not be found. Run as administrator, or restart and scan again.")
     except Exception as e:  # last line of defence: never raise to the GUI
         ctx.note(f"Unexpected error while scanning: {e!r}\n{traceback.format_exc()}")
+        ctx.mark_incomplete("the scan stopped because of an unexpected error")
     prog("Scan finished.", 1.0)
-    return ScanReport(findings=_dedupe(findings), is_admin=admin, errors=ctx.errors)
+    return ScanReport(findings=_dedupe(findings), is_admin=admin, errors=ctx.errors,
+                      incomplete=list(ctx.incomplete))
 
 
 def _guard(ctx: _Ctx, what: str, fn: Callable, default):
@@ -573,6 +677,7 @@ def _guard(ctx: _Ctx, what: str, fn: Callable, default):
         return fn()
     except Exception as e:
         ctx.note(f"Problem while {what}: {e!r}")
+        ctx.mark_incomplete(f"a check failed ({what})")
         return default
 
 
@@ -677,8 +782,10 @@ def _scan_profile_files(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Findin
         # 4) Infected Exodus wallet.
         out += _scan_exodus(ctx, prof, seen)
 
-    # 5) The original download in Downloads / Desktop.
+    # 5) The original download in Downloads / Desktop (and OneDrive copies).
     out += _scan_downloads(ctx, prof, seen)
+    # 6) The rest of the profile: Documents, Temp extraction folders, Roaming...
+    out += _scan_profile_wide(ctx, prof, seen)
     return out
 
 
@@ -724,37 +831,204 @@ def _confirm_malware_dir(ctx: _Ctx, folder: str, rel: str) -> Optional[str]:
     return None
 
 
-def _scan_downloads(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Finding]:
+def _sweep(ctx: _Ctx, root: str, depth: int, seen: set[str], user: str = "",
+           full_hash="", skip_dirs: Optional[set[str]] = None,
+           root_is_bundle: bool = False) -> list[Finding]:
+    """Hash-only search of one folder tree for Matcha's files. Never removes by name.
+
+    A file is flagged only if (a) its SHA-256 is known, (b) it is a zip that
+    contains a known file, or (c) it is a re-packed copy of the second build
+    (see _structural_verdict). `full_hash`: True hashes every candidate
+    (Downloads / Desktop, where the download normally is); "exe" hashes
+    programs and archives but not .dll/.sys (rest of the profile); "" hashes
+    only files whose size matches a known file, so whole drives stay fast.
+    """
     out: list[Finding] = []
-    folders = [os.path.join(prof.home, "Downloads"), os.path.join(prof.home, "Desktop"),
-               os.path.join(prof.home, "OneDrive", "Desktop"),
-               os.path.join(prof.home, "OneDrive", "Downloads")]
-    download_names = {n.casefold() for n in ind.DOWNLOAD_NAMES}
-    for folder in folders:
-        if not os.path.isdir(folder) or _path_is_link(folder):
+    if not root or not os.path.isdir(root) or _path_is_link(root) or _is_protected(root):
+        return out
+    want = lambda name: os.path.splitext(name)[1].casefold() in SWEEP_EXTS  # noqa: E731
+    truncated = lambda r: ctx.mark_incomplete(  # noqa: E731
+        f"{r} has too many files; only part of it was checked")
+    found: list[tuple[str, Verdict]] = []
+    anchors: list[str] = []          # already-reported proven files, still usable as bundle anchors
+    for f in _iter_files(root, depth, SWEEP_FILE_LIMIT, want=want, on_truncate=truncated,
+                         visit_limit=SWEEP_VISIT_LIMIT, skip_dirs=skip_dirs):
+        if _cf(f) in seen:
+            if _cf(f) in ctx.proven:
+                anchors.append(f)
             continue
-        for f in _iter_files(folder, DOWNLOAD_DEPTH, 20000):
-            name = os.path.basename(f).casefold()
-            ext = os.path.splitext(name)[1]
-            if not (name in download_names or ext in DOWNLOAD_HASH_EXTS):
+        if _is_protected(f):
+            continue
+        v = _sweep_verdict(ctx, f, full_hash)
+        if v:
+            found.append((f, v))
+
+    # Second build: files laid out like the known bundle next to a proven file
+    # (Downloads\\loader\\loader\\{loader,app,map}.exe + usermode\\app.exe) are
+    # Matcha too, as long as they are packed the same way and not signed.
+    proven_dirs = []
+    for f in [f for f, _v in found] + anchors:
+        name = os.path.basename(f).casefold()
+        parent = os.path.dirname(f)
+        if os.path.basename(parent).casefold() == "usermode":
+            parent = os.path.dirname(parent)
+        if name in {os.path.basename(x).casefold() for x in ind.BUNDLE_LAYOUT} and \
+                (root_is_bundle or _cf(parent) != _cf(root)):
+            proven_dirs.append((parent, f))
+    have = {_cf(f) for f, _v in found}
+    for folder, anchor in proven_dirs:
+        for rel in ind.BUNDLE_LAYOUT:
+            cand = os.path.join(folder, *rel.split("\\"))
+            if _cf(cand) in have or _cf(cand) in seen or not os.path.isfile(cand) or _is_protected(cand):
                 continue
-            if _cf(f) in seen or _is_protected(f):
-                continue
-            sha = ctx.sha256(f)
-            desc = _known_hash(sha)
-            why = None
-            if desc:
-                why = f"SHA-256 matches a known Matcha file: {desc}"
-            elif ext == ".zip" and _size(f) <= MAX_ZIP_SCAN_BYTES:
-                # Any zip, not just "Matcha*.zip": builds ship as e.g. "loader.zip".
-                why = _zip_contains_known(f)
-            if why:
-                seen.add(_cf(f))
-                out.append(Finding(
-                    kind=Kind.DOWNLOAD, severity=Severity.CRITICAL,
-                    title="Fake Roblox cheat download (Matcha External)",
-                    detail=f"{f}\nWhy: {why}" + (f"\nSHA-256: {sha}" if sha else ""),
-                    target=f, extra={"user": prof.name, "sha256": sha}))
+            info = ctx.pe(cand)
+            if info and info.get("protector_like") and not info.get("signed_blob") and \
+                    ctx.signature(cand) is not True:
+                have.add(_cf(cand))
+                found.append((cand, Verdict(f"part of the same Matcha folder as {anchor} (same file "
+                                            "layout, packed the same way, not signed)",
+                                            Severity.HIGH, ctx.sha256(cand), "second build", proof=True)))
+
+    for f, v in found:
+        key = _cf(f)
+        if key in seen:
+            continue
+        seen.add(key)
+        ctx.proven[key] = v.reason
+        is_dl = f.casefold().endswith(".zip") or os.path.basename(f).casefold() in \
+            {n.casefold() for n in ind.DOWNLOAD_NAMES}
+        out.append(Finding(
+            kind=Kind.DOWNLOAD if is_dl else Kind.FILE,
+            severity=Severity.CRITICAL if v.severity == Severity.CRITICAL else Severity.HIGH,
+            title=_file_title(f, v.hash_desc) if v.hash_desc else "Fake Roblox cheat download (Matcha External)",
+            detail=_file_detail(f, v), target=f,
+            extra={"user": user, "sha256": v.sha256, "bundle": True, "proof": True}))
+    return out
+
+
+def _sweep_verdict(ctx: _Ctx, f: str, full_hash) -> Optional[Verdict]:
+    ext = os.path.splitext(f)[1].casefold()
+    size = _size(f)
+    if ext == ".zip" and size <= MAX_ZIP_SCAN_BYTES:
+        sha = ctx.sha256(f) if (full_hash or size in ind.KNOWN_SIZES) else None
+        desc = _known_hash(sha)
+        if desc:
+            return Verdict(f"SHA-256 matches a known Matcha file: {desc}", Severity.CRITICAL, sha, desc, proof=True)
+        why = _zip_contains_known(f)
+        return Verdict(why, Severity.CRITICAL, sha, "zip", proof=True) if why else None
+    sha = None
+    if size in ind.KNOWN_SIZES:
+        sha = ctx.sha256(f) if size <= MAX_HASH_BYTES else _sha256_file(f, size)
+    elif size <= MAX_HASH_BYTES and (full_hash is True or (full_hash == "exe" and ext in DOWNLOAD_HASH_EXTS)):
+        sha = ctx.sha256(f)
+    desc = _known_hash(sha)
+    if desc:
+        return Verdict(f"SHA-256 matches a known Matcha file: {desc}", Severity.CRITICAL, sha, desc, proof=True)
+    if ext in PE_EXTS:
+        return _structural_verdict(ctx, f, sha)
+    return None
+
+
+def _download_roots(prof: Profile) -> list[str]:
+    """Downloads / Desktop of a profile, including every OneDrive folder's copies."""
+    roots = [os.path.join(prof.home, "Downloads"), os.path.join(prof.home, "Desktop")]
+    try:
+        for e in os.scandir(prof.home):
+            if e.name.casefold().startswith("onedrive") and e.is_dir(follow_symlinks=False):
+                roots.append(e.path)   # OneDrive, "OneDrive - Contoso", localized Desktop inside
+    except OSError:
+        pass
+    return roots
+
+
+def _scan_downloads(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Finding]:
+    """Where the download normally is: hash every candidate, deep."""
+    out: list[Finding] = []
+    for folder in _download_roots(prof):
+        out += _sweep(ctx, folder, SWEEP_DEPTH, seen, prof.name, full_hash=True)
+    return out
+
+
+def _scan_profile_wide(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Finding]:
+    """Everything else in the profile (Documents, Videos, the profile root, Temp
+    extraction folders like Temp1_loader.zip / Rar$EX / 7zO, Roaming). Only
+    same-size files are hashed; packed PE headers are fingerprinted."""
+    skip = {_cf(r) for r in _download_roots(prof)} | {_cf(os.path.join(prof.home, "AppData"))}
+    out = _sweep(ctx, prof.home, SWEEP_DEPTH, seen, prof.name, full_hash="exe", skip_dirs=skip)
+    appdata = os.path.join(prof.home, "AppData")
+    out += _sweep(ctx, os.path.join(prof.localappdata, "Temp"), 6, seen, prof.name, full_hash="exe")
+    out += _sweep(ctx, os.path.join(appdata, "Roaming"), 6, seen, prof.name, full_hash="exe")
+    return out
+
+
+def _scan_machine_wide(ctx: _Ctx, seen: set[str], profiles: list[Profile]) -> list[Finding]:
+    """Places outside the user profiles: C:\\ProgramData, C:\\Windows\\Temp, folders
+    in the drive root (C:\\Games...), other fixed drives, and Downloads/Desktop
+    folders that were moved elsewhere (User Shell Folders)."""
+    out: list[Finding] = []
+    homes = {_cf(p.home) for p in profiles}
+    for root, depth, full in _machine_roots() + [(r, SWEEP_DEPTH, True) for r in _shell_folder_roots()]:
+        if any(_cf(root).startswith(h + "\\") or _cf(root).startswith(h + "/") or _cf(root) == h
+               for h in homes):
+            continue   # already covered by the profile sweeps
+        out += _sweep(ctx, root, depth, seen, full_hash=full,
+                      skip_dirs={_cf(x) for x in _machine_skip_dirs()})
+    return out
+
+
+def _machine_skip_dirs() -> list[str]:
+    sd = os.environ.get("SystemDrive", "C:") + "\\"
+    names = ["Windows", "Program Files", "Program Files (x86)", "ProgramData", "Users",
+             "$Recycle.Bin", "System Volume Information", "Recovery", "$WinREAgent", "PerfLogs"]
+    return [sd + n for n in names]
+
+
+def _machine_roots() -> list[tuple[str, int, object]]:
+    """(folder, depth, hash-everything) for the machine-wide sweep. Windows only."""
+    if not IS_WINDOWS:
+        return []
+    sd = os.environ.get("SystemDrive", "C:") + "\\"
+    roots = [(os.environ.get("ProgramData", sd + "ProgramData"), 6, ""),
+             (os.path.join(os.environ.get("SystemRoot", sd + "Windows"), "Temp"), 4, "exe"),
+             (sd, 6, "")]
+    try:
+        mask = ctypes.windll.kernel32.GetLogicalDrives()
+        for i in range(26):
+            if mask & (1 << i):
+                d = f"{chr(65 + i)}:\\"
+                if d.casefold() != sd.casefold() and ctypes.windll.kernel32.GetDriveTypeW(d) == 3:
+                    roots.append((d, 5, ""))   # DRIVE_FIXED only, never network / USB
+    except Exception:
+        pass
+    return roots
+
+
+def _shell_folder_roots() -> list[str]:
+    """Downloads / Desktop / Documents of every loaded user, as Windows really has
+    them (they can be moved to D:\\ through the folder's Location tab)."""
+    if not IS_WINDOWS:
+        return []
+    names = {"Desktop", "Personal", "{374DE290-123F-4565-9164-39C4925E467B}"}
+    out = []
+    for rv in _enum_hku_values("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders"):
+        if rv.name in names and rv.data and os.path.isdir(rv.data):
+            out.append(rv.data)
+    return sorted(set(out), key=str.casefold)
+
+
+def _enum_hku_values(subkey: str) -> list[RunValue]:
+    out: list[RunValue] = []
+    if not IS_WINDOWS:
+        return out
+    i = 0
+    while True:
+        try:
+            sid = winreg.EnumKey(winreg.HKEY_USERS, i)
+        except OSError:
+            break
+        i += 1
+        if not sid.casefold().endswith("_classes"):
+            out += _enum_values("HKU", winreg.HKEY_USERS, sid + "\\" + subkey, 0)
     return out
 
 
@@ -765,26 +1039,43 @@ def _size(path: str) -> int:
         return 1 << 62
 
 
-def _zip_contains_known(path: str) -> Optional[str]:
-    """Hash the .exe members of a zip WITHOUT extracting them to disk."""
+def _zip_contains_known(path: str, _data: Optional[bytes] = None, _nested: bool = False) -> Optional[str]:
+    """Look inside a zip WITHOUT extracting it to disk: hash its members (any
+    name), look one level into zips inside it, and for password-protected zips
+    compare the stored names and sizes with the known files."""
+    import io
     try:
-        with zipfile.ZipFile(path) as zf:
+        with zipfile.ZipFile(io.BytesIO(_data) if _data is not None else path) as zf:
             for info in zf.infolist():
-                if info.is_dir() or info.file_size > MAX_HASH_BYTES:
+                if info.is_dir():
                     continue
-                if not info.filename.casefold().endswith(".exe"):
+                name = info.filename.replace("\\", "/")
+                base = name.rsplit("/", 1)[-1].casefold()
+                ext = os.path.splitext(base)[1]
+                if info.flag_bits & 0x1:   # encrypted: names and sizes are still readable
+                    if ind.KNOWN_SIZES.get(info.file_size, "").casefold() == base:
+                        return (f"the password-protected zip contains '{info.filename}' with exactly the "
+                                f"size of a known Matcha file ({info.file_size} bytes)")
+                    continue
+                if ext == ".zip" and not _nested and info.file_size <= MAX_NESTED_ZIP_BYTES:
+                    try:
+                        inner = _zip_contains_known(path, zf.read(info), _nested=True)
+                    except (RuntimeError, zipfile.BadZipFile, OSError, NotImplementedError, ValueError):
+                        inner = None
+                    if inner:
+                        return f"it contains '{info.filename}', and {inner}"
+                    continue
+                if info.file_size > MAX_HASH_BYTES and info.file_size not in ind.KNOWN_SIZES:
+                    continue
+                if ext not in SWEEP_EXTS and info.file_size not in ind.KNOWN_SIZES:
                     continue
                 h = hashlib.sha256()
-                read = 0
                 try:
                     with zf.open(info) as fh:
                         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-                            read += len(chunk)
-                            if read > MAX_HASH_BYTES:
-                                break
                             h.update(chunk)
                 except (RuntimeError, zipfile.BadZipFile, OSError, NotImplementedError):
-                    continue   # password-protected or unsupported compression
+                    continue   # unsupported compression (e.g. Deflate64)
                 desc = _known_hash(h.hexdigest())
                 if desc:
                     return f"the zip contains '{info.filename}', a known Matcha file ({desc})"
@@ -855,6 +1146,7 @@ def _scan_processes(ctx: _Ctx, exodus_app_dirs: Optional[list[str]] = None) -> l
     hollow = {n.casefold() for n in ind.HOLLOW_TARGETS}
     by_pid = {p.pid: p for p in procs}
     flagged: dict[int, tuple[ProcInfo, str, str, Severity]] = {}
+    proof_pids: set[int] = set()     # flagged because the program FILE is proven Matcha
     denied = 0
 
     # Pass 1: processes whose program file is malware.
@@ -868,6 +1160,8 @@ def _scan_processes(ctx: _Ctx, exodus_app_dirs: Optional[list[str]] = None) -> l
         if v:
             base = _file_title(p.exe, v.hash_desc)
             flagged[p.pid] = (p, f"{base} (running)", v.reason, Severity.CRITICAL)
+            if v.proof:
+                proof_pids.add(p.pid)
         elif any(_starts_with(_parts(p.exe), d) for d in exodus_parts):
             flagged[p.pid] = (p, "Infected Exodus wallet app (running)",
                               "running from the infected Exodus folder", Severity.HIGH)
@@ -892,6 +1186,21 @@ def _scan_processes(ctx: _Ctx, exodus_app_dirs: Optional[list[str]] = None) -> l
             flagged[p.pid] = (p, "Hijacked Windows program (secretly mining)", "; ".join(reasons),
                               Severity.CRITICAL)
 
+    # Pass 3: an unsigned program started by a PROVEN Matcha program, from a
+    # user-writable place (e.g. a rebuilt app.exe that loader.exe launched).
+    for p in procs:
+        if p.pid in flagged or not p.exe or p.pid in (0, 4) or p.name.casefold() in NEVER_KILL:
+            continue
+        parent = by_pid.get(p.ppid) if p.ppid else None
+        if not parent or parent.pid not in proof_pids or parent.create_time > p.create_time:
+            continue
+        if _is_protected(p.exe) or not os.path.isfile(p.exe) or ctx.signature(p.exe) is not False:
+            continue
+        why = f"unsigned program started by the Matcha program (parent PID {parent.pid}: {parent.exe})"
+        ctx.proven.setdefault(_cf(p.exe), why)
+        flagged[p.pid] = (p, "Program started by Matcha (running)", why, Severity.CRITICAL)
+        proof_pids.add(p.pid)
+
     # Anything else talking to a Matcha server is reported but NOT touched.
     for pid, ips in conns.items():
         hit = ips & bad_ips
@@ -909,7 +1218,8 @@ def _scan_processes(ctx: _Ctx, exodus_app_dirs: Optional[list[str]] = None) -> l
             kind=Kind.PROCESS, severity=sev, title=title,
             detail=f"PID {pid}: {p.name}\nProgram: {p.exe or '?'}\nWhy: {why}",
             target=str(pid),
-            extra={"pid": pid, "create_time": p.create_time, "exe": p.exe, "name": p.name}))
+            extra={"pid": pid, "create_time": p.create_time, "exe": p.exe, "name": p.name,
+                   "target_path": p.exe, "proof": pid in proof_pids}))
     return out
 
 
@@ -930,7 +1240,8 @@ def _scan_tasks(ctx: _Ctx) -> list[Finding]:
                     title="Auto-start entry for the malware",
                     detail=f"Scheduled task: {t.full_name}\nRuns: {program} {args}".rstrip()
                            + f"\nWhy: {v.reason}",
-                    target=t.full_name, extra={"task": t.full_name}))
+                    target=t.full_name, extra={"task": t.full_name, "target_path": cand,
+                                               "proof": v.proof}))
                 break
     return out
 
@@ -948,7 +1259,8 @@ def _scan_run_values(ctx: _Ctx) -> list[Finding]:
                     title="Auto-start entry for the malware",
                     detail=f"Registry: {rv.root}\\{rv.subkey}\nValue: {rv.name} = {rv.data}\nWhy: {v.reason}",
                     target=rv.name,
-                    extra={"root": rv.root, "subkey": rv.subkey, "value": rv.name, "view": rv.view}))
+                    extra={"root": rv.root, "subkey": rv.subkey, "value": rv.name, "view": rv.view,
+                           "target_path": cand, "proof": v.proof}))
                 break
     return out
 
@@ -967,22 +1279,313 @@ def _exclusion_is_malware(value: str) -> Optional[str]:
     return _location_reason(path, allow_dir_itself=True)
 
 
-def _scan_defender(ctx: _Ctx) -> list[Finding]:
+# Extensions that no real program needs Windows Security to ignore everywhere.
+RISKY_EXCLUSION_EXTS = {".exe", ".dll", ".sys", ".scr", ".com", ".bat", ".cmd", ".ps1", ".js",
+                        ".vbs", ".msi"}
+
+
+def _too_broad_to_auto_flag(path: str) -> bool:
+    """Drive roots, C:\\Users, a profile, or a profile's main folders: never
+    auto-removed as "made by Matcha" (people exclude these on purpose too)."""
+    parts = _parts(path)
+    if len(parts) <= 1:
+        return True
+    users = _parts(_users_root())
+    if parts == users:
+        return True
+    if _starts_with(parts, users) and len(parts) <= len(users) + 2:
+        return True   # C:\\Users\\x or C:\\Users\\x\\Downloads / Desktop / AppData
+    return False
+
+
+def _scan_defender(ctx: _Ctx, file_findings: Optional[list[Finding]] = None) -> list[Finding]:
     result = _query_defender_exclusions()
     if result is None:
         return []
-    paths, processes = result
+    paths, processes = result[0], result[1]
+    extensions = result[2] if len(result) > 2 else []
+    confirmed = [f.target for f in (file_findings or [])
+                 if f.kind in (Kind.FILE, Kind.DOWNLOAD, Kind.FOLDER)]
+    confirmed_parts = [_parts(t) for t in confirmed]
+    confirmed_names = {os.path.basename(t).casefold() for t in confirmed}
     out = []
+
+    def add(kind: str, value: str, why: str, sev: Severity = Severity.HIGH, selected: bool = True,
+            title: str = "Antivirus blind spot made by the malware") -> None:
+        out.append(Finding(
+            kind=Kind.DEFENDER_EXCLUSION, severity=sev, title=title,
+            detail=f"Windows Defender exclusion ({kind}): {value}\nWhy: {why}",
+            target=value, selected=selected, extra={"exclusion_kind": kind, "value": value}))
+
     for kind, values in (("path", paths), ("process", processes)):
         for value in values:
             why = _exclusion_is_malware(value)
+            path = _expand(value)
+            if not why and ("\\" in value or "/" in value):
+                v = _path_verdict(ctx, path)
+                if v and v.proof:
+                    why = f"it excludes a Matcha file ({v.reason})"
+                elif not _too_broad_to_auto_flag(path):
+                    ep = _parts(path)
+                    for t, tp in zip(confirmed, confirmed_parts):
+                        # the exclusion is the file itself or a folder that holds it
+                        if _starts_with(tp, ep) and len(tp) - len(ep) <= 3:
+                            why = f"it hides the Matcha file {t} from Windows Security"
+                            break
             if why:
-                out.append(Finding(
-                    kind=Kind.DEFENDER_EXCLUSION, severity=Severity.HIGH,
-                    title="Antivirus blind spot made by the malware",
-                    detail=f"Windows Defender exclusion ({kind}): {value}\nWhy: {why}",
-                    target=value, extra={"exclusion_kind": kind, "value": value}))
+                add(kind, value, why)
+                continue
+            if kind == "process" and "\\" not in value and value.casefold() in confirmed_names:
+                add(kind, value, "same name as a Matcha program found on this PC. Untick it if you "
+                                 "added this exclusion yourself.", selected=False)
+            elif kind == "path" and _too_broad_to_auto_flag(path) and \
+                    (_starts_with(_parts(path), _parts(_users_root())) or len(_parts(path)) <= 1):
+                add(kind, value, "Windows Security does not check this whole folder. Malware often "
+                                 "adds exclusions like this; if you didn't, remove it.",
+                    sev=Severity.INFO, selected=False, title="Very broad antivirus exclusion")
+    for ext in extensions:
+        e = "." + ext.strip().lstrip("*").lstrip(".").casefold()
+        if e in RISKY_EXCLUSION_EXTS:
+            add("extension", ext, f"Windows Security ignores every {e} file on this PC. No normal "
+                                  "program needs this.")
     return out
+
+
+# --------------------------------------------- files behind proven programs ---
+
+def _promote_targets(ctx: _Ctx, findings: list[Finding], seen: set[str]) -> list[Finding]:
+    """A running program / task / Run value / service whose FILE is proven Matcha
+    (hash or fingerprint): delete that file too, and sweep its folder for the
+    rest of the bundle (loader.exe, map.exe, the zip...)."""
+    out: list[Finding] = []
+    folders: list[str] = []
+    for f in findings:
+        path = f.extra.get("target_path")
+        if not path or not f.extra.get("proof"):
+            continue
+        path = _expand(path)
+        if not os.path.isfile(path) or _is_protected(path):
+            continue
+        key = _cf(path)
+        if key not in seen:
+            seen.add(key)
+            v = _path_verdict(ctx, path)
+            reason = v.reason if v else ctx.proven.get(key, "used by a proven Matcha program")
+            ctx.proven.setdefault(key, reason)
+            out.append(Finding(
+                kind=Kind.FILE, severity=Severity.CRITICAL if (v and v.hash_desc and
+                                                               v.severity == Severity.CRITICAL)
+                else Severity.HIGH,
+                title=_file_title(path, v.hash_desc if v else None),
+                detail=f"{path}\nWhy: {reason}" + (f"\nSHA-256: {v.sha256}" if v and v.sha256 else ""),
+                target=path, extra={"sha256": v.sha256 if v else None, "proof": True}))
+        folder = os.path.dirname(path)
+        if os.path.basename(folder).casefold() == "usermode":
+            folder = os.path.dirname(folder)
+        if not _too_broad_to_auto_flag(folder) and _cf(folder) not in {_cf(x) for x in folders}:
+            folders.append(folder)
+    for folder in folders:
+        out += _sweep(ctx, folder, 2, seen, full_hash=True, root_is_bundle=True)
+        parent = os.path.dirname(folder)
+        if parent and not _too_broad_to_auto_flag(parent):
+            out += _sweep(ctx, parent, 1, seen, full_hash=True)   # the zip next to the folder
+    return out
+
+
+# --------------------------------------------------------- startup folders ---
+
+STARTUP_REL = os.path.join("AppData", "Roaming", "Microsoft", "Windows", "Start Menu", "Programs",
+                           "Startup")
+
+
+def _startup_dirs(profiles: list[Profile]) -> list[tuple[str, str]]:
+    out = [(os.path.join(p.home, STARTUP_REL), p.name) for p in profiles]
+    pd = os.environ.get("ProgramData")
+    if pd:
+        out.append((os.path.join(pd, "Microsoft", "Windows", "Start Menu", "Programs", "StartUp"), ""))
+    return out
+
+
+def _scan_startup_folders(ctx: _Ctx, profiles: list[Profile], seen: set[str]) -> list[Finding]:
+    """Files and shortcuts in Startup folders that are, or point at, Matcha."""
+    out: list[Finding] = []
+    for folder, user in _startup_dirs(profiles):
+        if not os.path.isdir(folder) or _path_is_link(folder):
+            continue
+        for f in _iter_files(folder, 1, 2000):
+            key = _cf(f)
+            if key in seen:
+                continue
+            target, args = (None, "")
+            if f.casefold().endswith(".lnk"):
+                try:
+                    target, args = _lnk_target(f)
+                except Exception:
+                    target = None
+                cands = ([target] if target else []) + _paths_in_command(args)
+            else:
+                cands = [f]
+            for cand in cands:
+                v = _path_verdict(ctx, cand)
+                if not v:
+                    continue
+                seen.add(key)
+                out.append(Finding(
+                    kind=Kind.FILE, severity=Severity.HIGH, title="Auto-start entry for the malware",
+                    detail=f"Startup folder: {f}" + (f"\nStarts: {cand}" if cand != f else "")
+                           + f"\nWhy: {v.reason}",
+                    target=f, extra={"user": user, "target_path": cand, "proof": v.proof}))
+                break
+    return out
+
+
+def _lnk_target(path: str) -> tuple[Optional[str], str]:
+    """(target path, arguments) of a Windows .lnk shortcut, read without COM."""
+    with open(path, "rb") as fh:
+        data = fh.read(1024 * 1024)
+    if len(data) < 0x4C or struct.unpack_from("<I", data, 0)[0] != 0x4C:
+        return None, ""
+    flags = struct.unpack_from("<I", data, 0x14)[0]
+    pos = 0x4C
+    if flags & 0x01:                       # HasLinkTargetIDList
+        pos += 2 + struct.unpack_from("<H", data, pos)[0]
+    target = None
+    if flags & 0x02:                       # HasLinkInfo
+        li = pos
+        size, hdr, li_flags, _vol, base_off, _net, suffix_off = struct.unpack_from("<IIIIIII", data, li)
+        if li_flags & 0x1:
+            if hdr >= 0x24:
+                uoff = struct.unpack_from("<I", data, li + 0x1C)[0]
+                end = li + uoff
+                while end + 1 < len(data) and data[end:end + 2] != b"\0\0":
+                    end += 2
+                target = data[li + uoff:end].decode("utf-16-le", "replace")
+            else:
+                target = data[li + base_off:data.index(b"\0", li + base_off)].decode("mbcs" if IS_WINDOWS else "latin-1", "replace")
+            suffix = data[li + suffix_off:data.index(b"\0", li + suffix_off)].decode("latin-1", "replace")
+            target = (target or "") + suffix
+        pos += size
+    unicode = bool(flags & 0x80)
+    strings = {}
+    for bit, name in ((0x04, "name"), (0x08, "rel"), (0x10, "workdir"), (0x20, "args"), (0x40, "icon")):
+        if flags & bit and pos + 2 <= len(data):
+            n = struct.unpack_from("<H", data, pos)[0]
+            pos += 2
+            raw = data[pos:pos + (n * 2 if unicode else n)]
+            pos += len(raw)
+            strings[name] = raw.decode("utf-16-le" if unicode else "latin-1", "replace")
+    if not target and strings.get("rel") and strings.get("workdir"):
+        target = os.path.join(strings["workdir"], strings["rel"])
+    return target, strings.get("args", "")
+
+
+# ------------------------------------------------------ services / drivers ---
+
+@dataclass
+class ServiceInfo:
+    name: str
+    image_path: str             # as stored, e.g. \??\C:\Users\x\AppData\Local\Temp\abc.sys
+    type: int                   # 1 = kernel driver, 2 = file-system driver, 16/32 = own process
+    start: int
+
+
+def _service_image(raw: str) -> Optional[str]:
+    """Turn a service ImagePath into a real file path."""
+    p = (raw or "").strip()
+    if not p:
+        return None
+    if p.startswith('"'):
+        p = p[1:].split('"', 1)[0]
+    else:
+        m = _FIRST_EXE_RE.match(p) or re.match(r"(.+?\.sys)(?=\s|$)", p, re.IGNORECASE)
+        p = m.group(1) if m else p
+    for prefix in ("\\??\\", "\\\\?\\"):
+        if p.startswith(prefix):
+            p = p[len(prefix):]
+    sysroot = os.environ.get("SystemRoot", "C:\\Windows")
+    if p.casefold().startswith("\\systemroot\\"):
+        p = sysroot + p[len("\\SystemRoot"):]
+    elif p.casefold().startswith("system32\\"):
+        p = os.path.join(sysroot, p)
+    return _expand(p)
+
+
+def _user_writable(path: str) -> bool:
+    parts = _parts(path)
+    return (_starts_with(parts, _parts(_users_root())) or "temp" in parts or
+            _starts_with(parts, _parts(os.environ.get("ProgramData", "C:\\ProgramData"))))
+
+
+def _scan_services(ctx: _Ctx) -> list[Finding]:
+    """Services / drivers whose program is Matcha (map.exe can load a kernel
+    driver). Unknown drivers in user folders are only reported, never removed."""
+    out: list[Finding] = []
+    for svc in _query_services():
+        path = _service_image(svc.image_path)
+        if not path:
+            continue
+        v = _path_verdict(ctx, path)
+        driver = svc.type in (1, 2)
+        if v:
+            out.append(Finding(
+                kind=Kind.SERVICE, severity=Severity.HIGH,
+                title="Matcha driver" if driver else "Auto-start service for the malware",
+                detail=f"Service: {svc.name}\nProgram: {svc.image_path}\nWhy: {v.reason}",
+                target=svc.name, extra={"service": svc.name, "target_path": path, "proof": v.proof}))
+        elif driver and _user_writable(path):
+            exists = os.path.isfile(path)
+            out.append(Finding(
+                kind=Kind.SERVICE, severity=Severity.INFO, selected=False,
+                title="Unusual driver in a user folder (please check)",
+                detail=f"Driver service: {svc.name}\nFile: {path}"
+                       + ("" if exists else " (file already deleted)")
+                       + "\nWhy: real drivers live in C:\\Windows. Tools that load hidden kernel "
+                         "drivers (like Matcha's map.exe) use folders like this. Not removed "
+                         "automatically because it is not proven to be Matcha.",
+                target=svc.name, extra={"service": svc.name, "target_path": path}))
+    return out
+
+
+def _query_services() -> list[ServiceInfo]:
+    if not IS_WINDOWS:
+        return []
+    out = []
+    base = "SYSTEM\\CurrentControlSet\\Services"
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, base) as root:
+            i = 0
+            while True:
+                try:
+                    name = winreg.EnumKey(root, i)
+                except OSError:
+                    break
+                i += 1
+                try:
+                    with winreg.OpenKey(root, name) as k:
+                        img = winreg.QueryValueEx(k, "ImagePath")[0]
+                        typ = int(winreg.QueryValueEx(k, "Type")[0])
+                        try:
+                            start = int(winreg.QueryValueEx(k, "Start")[0])
+                        except OSError:
+                            start = -1
+                    if isinstance(img, str):
+                        out.append(ServiceInfo(name, img, typ, start))
+                except (OSError, ValueError, TypeError):
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def _delete_service(name: str) -> tuple[bool, str]:
+    if not IS_WINDOWS:
+        return False, "only supported on Windows"
+    sc = _sys32("sc.exe")
+    _run([sc, "stop", name])
+    rc, out, err = _run([sc, "delete", name])
+    text = (err or out).strip()
+    # 1072 = already marked for deletion (gone after restart); 1060 = does not exist
+    return (rc == 0 or "1072" in text or "1060" in text), text
 
 
 # ============================================================== remove ===
@@ -1040,6 +1643,13 @@ def remove(findings: list[Finding], progress: Optional[ProgressCallback] = None,
                                  f.extra.get("view", 0))
             record(f, ok, "Removed from auto-start" if ok else fail_msg("Could not remove", err), err=err)
 
+        # 3b) Services / drivers proven to be Matcha.
+        prog("Removing malware services...", 0.35)
+        for f in of(Kind.SERVICE):
+            ok, err = _safe_call(_delete_service, f.extra.get("service", f.target))
+            record(f, ok, "Service removed (fully gone after you restart your PC)" if ok
+                   else fail_msg("Could not remove the service", err), ok, err=err)
+
         # 4) Defender exclusions.
         prog("Fixing Windows Security settings...", 0.4)
         for f in of(Kind.DEFENDER_EXCLUSION):
@@ -1056,7 +1666,8 @@ def remove(findings: list[Finding], progress: Optional[ProgressCallback] = None,
         # 6) Files first, then the folders that held them.
         prog("Deleting malware files...", 0.6)
         for f in of(Kind.FILE, Kind.DOWNLOAD) + of(Kind.FOLDER):
-            ok, reboot, err = _safe_call3(_delete_path, f.target)
+            proven = f.kind != Kind.FOLDER and bool(f.extra.get("proof"))
+            ok, reboot, err = _safe_call3(_delete_path, f.target, proven)
             if ok and reboot:
                 msg = "Will be deleted when you restart your PC"
             elif ok:
@@ -1467,14 +2078,15 @@ def _delete_run_value(root: str, subkey: str, name: str, view: int = 0) -> tuple
 
 # ------------------------------------------------------------- Defender ---
 
-def _query_defender_exclusions() -> Optional[tuple[list[str], list[str]]]:
-    """(ExclusionPath, ExclusionProcess) from Get-MpPreference, or None if unavailable."""
+def _query_defender_exclusions() -> Optional[tuple]:
+    """(ExclusionPath, ExclusionProcess, ExclusionExtension) from Get-MpPreference,
+    or None if unavailable."""
     if not IS_WINDOWS:
         return None
     rc, out, err = _powershell(
         "$p = Get-MpPreference -ErrorAction Stop;"
         "ConvertTo-Json -Compress -InputObject ([pscustomobject]@{"
-        "P = @($p.ExclusionPath); X = @($p.ExclusionProcess)})")
+        "P = @($p.ExclusionPath); X = @($p.ExclusionProcess); E = @($p.ExclusionExtension)})")
     if rc != 0 or not out.strip():
         return None   # Defender missing / replaced by another antivirus
     data = json.loads(out)
@@ -1482,13 +2094,13 @@ def _query_defender_exclusions() -> Optional[tuple[list[str], list[str]]]:
     def clean(v) -> list[str]:
         # Without admin rights Windows returns "N/A: Must be an administrator ..."
         return [s for s in _json_list(v) if isinstance(s, str) and s and not s.startswith("N/A")]
-    return clean(data.get("P")), clean(data.get("X"))
+    return clean(data.get("P")), clean(data.get("X")), clean(data.get("E"))
 
 
 def _remove_defender_exclusion(kind: str, value: str) -> tuple[bool, str]:
     if not IS_WINDOWS:
         return False, "only supported on Windows"
-    param = "-ExclusionProcess" if kind == "process" else "-ExclusionPath"
+    param = {"process": "-ExclusionProcess", "extension": "-ExclusionExtension"}.get(kind, "-ExclusionPath")
     rc, out, err = _powershell(f"Remove-MpPreference {param} {_ps_quote(value)} -ErrorAction Stop")
     return (rc == 0), (err or out).strip()
 
@@ -1575,8 +2187,15 @@ def _delete_one(path: str, is_dir: bool) -> tuple[bool, bool, str]:
     return False, False, last
 
 
-def _delete_path(path: str) -> tuple[bool, bool, str]:
-    """Delete a file or a whole folder. (ok, needs_reboot, error)."""
+def _delete_path(path: str, proven_file: bool = False) -> tuple[bool, bool, str]:
+    """Delete a file or a whole folder. (ok, needs_reboot, error).
+
+    Normally only inside a user profile. `proven_file`: a single FILE proven to
+    be Matcha by its content (hash / fingerprint) may also be deleted elsewhere
+    (D:\\, C:\\Games, ProgramData), but never a folder and never a protected path."""
+    if proven_file and path and not _is_protected(path) and os.path.isfile(path) \
+            and not _path_is_link(path) and len(_parts(path)) >= 2:
+        return _delete_one(path, is_dir=False)
     if not _safe_to_delete(path):
         return False, False, f"refused: {path} is not inside a user folder or is protected"
     if not os.path.lexists(path):

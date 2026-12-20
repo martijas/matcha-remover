@@ -178,14 +178,37 @@ real software).
 | `%LOCALAPPDATA%\Microsoft\GameDVR\` | Folder deleted (agent, logs, state files) |
 | `%LOCALAPPDATA%\Microsoft\EdgeWebView\Application\133.0.3065.92\` | Folder deleted (miner). Its parent folders are removed only if empty. |
 | Matcha file names in `%LOCALAPPDATA%\Microsoft\...` and `%LOCALAPPDATA%\Temp` | Deleted (names listed in `indicators.py`) |
-| `Matcha External.zip` / `loader.exe` in Downloads or Desktop | Deleted when the SHA-256 matches |
+| `Matcha External.zip` / `loader.zip` and the unpacked `loader\loader\` folder (`loader.exe`, `app.exe`, `map.exe`, `usermode\app.exe`), anywhere in the profile (Downloads, Desktop, OneDrive, Documents, Temp extraction folders) | Deleted when the SHA-256 matches, the zip contains a known file, or the file is a re-packed copy of the second build (see below) |
+| The same files on other drives, in `C:\ProgramData` or in folders like `C:\Games` | Deleted when the size and SHA-256 match, or by fingerprint |
+| Startup-folder programs and shortcuts (`.lnk`) that are or point at a Matcha file | Deleted |
+| Windows services / kernel drivers whose file is a Matcha file | Stopped and deleted (finished after a restart) |
+| Unknown drivers loaded from a user or Temp folder | **Reported only**, unticked: not proven to be Matcha |
+| Unsigned programs started by a proven Matcha program from a user folder | Stopped and deleted |
 | Exodus wallet app (`%LOCALAPPDATA%\exodus\app-*\resources\app.asar`) patched by Matcha | Infected `app.asar` is renamed to `app.asar.matcha-infected` (wallet data is not touched), so the trojaned Exodus can't run. Reinstall Exodus from its official site. Your funds should still be moved to a new wallet. |
-| Windows Defender exclusions added for Matcha's folders | Removed |
+| Windows Defender exclusions for Matcha's folders or files, and extension exclusions such as `.exe` | Removed |
+| Very broad Defender exclusions (a whole drive, `C:\Users`, your Downloads) | **Reported only**, unticked |
 | Windows Firewall | **Optional** (checkbox, on by default): adds one outbound block rule named `Matcha Remover - block Matcha servers` for the IPs below |
 | Report | Written to your Desktop only when you click **Save report** |
 
 Files that are locked are scheduled for deletion at the next restart; that's
 why the tool may ask you to restart.
+
+**Re-packed builds.** The second Matcha build (`loader.zip`) is packed with a
+VMProtect-style protector and may be rebuilt for every download, which changes
+its SHA-256. Matcha Remover also reads the file header (without running it) and
+flags a file only when all three match: the same protector layout, the same
+import fingerprint as a known Matcha file, and no valid signature. Other
+programs packed with the same protector (many games and anti-cheats) do not
+match the import fingerprint and are left alone.
+
+**"Scan not finished".** If the scan was not run as administrator, a check
+failed, or a folder had too many files to check completely, the result is
+**Scan not finished**, never "clean".
+
+**Known limits.** `.rar` and `.7z` archives can't be opened (the archive itself
+is still recognised by its SHA-256). A kernel driver that was loaded and then
+deleted leaves no file to find; if you ran `map.exe`, reinstalling Windows is
+the only way to be sure.
 
 To remove the firewall rule later (admin PowerShell):
 
@@ -242,6 +265,19 @@ All values live in [`matcha_remover/indicators.py`](matcha_remover/indicators.py
 | `ec53baa8000c1867c5f567c286a550a2833f6aeccd41f9cb98650d72eba049d7` | `Matcha External.zip`: the download containing `loader.exe` |
 | `a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9` | `GameDVR.exe`: stealer / remote-control agent |
 | `e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef` | `msedgewebview2.exe`: fake WebView wrapping the XMRig miner |
+| `2fb299f6d50146d09d403045481e5244668b18fee6f13f477a817bcad33c9aae` | `loader.zip`: second build |
+| `3ad44d0b739b43078efc8a7f794e58a4a27a54cb59b2bdd825fb831e9b40940b` | `loader\loader\loader.exe` (second build) |
+| `fc35ece35f81b712ad18f2f7580b5d80c3800e39791e0daa82b55feef9950abf` | `loader\loader\app.exe` (second build) |
+| `41e42d138a63848cb421892c770a3842cfca4e3e44a7bb4701e10aadfe1e3520` | `loader\loader\usermode\app.exe` (second build) |
+| `87626a126256bdfd04f9fe5ae1e3dfdd25ef12d7cf752dbf3db5069022cb0a11` | `loader\loader\map.exe` (second build, requires admin; likely loads a kernel driver) |
+
+**Import fingerprints of the second build** (MD5 of the ordered import list as `dll.function`, lower case, ordinals written as `ordN`; computed by `matcha_remover/pe.py`, close to but not always equal to pefile's imphash; used together with the protector layout and the missing signature)
+
+| Fingerprint | File |
+|---|---|
+| `db06c467dce77a6c99fdd8865db066bf` | `loader.exe` |
+| `d74936154e42598b5df7366d09a38d99` | `app.exe`, `usermode\app.exe` |
+| `6a45b0d1ff89b82dde02e7a56603d1fe` | `map.exe` |
 
 **Paths** (relative to `%LOCALAPPDATA%`)
 

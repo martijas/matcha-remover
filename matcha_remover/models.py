@@ -18,6 +18,7 @@ class Kind(str, Enum):
     DOWNLOAD = "download"          # Matcha External.zip / loader.exe in Downloads/Desktop
     EXODUS = "exodus_patch"        # infected Exodus wallet app
     DEFENDER_EXCLUSION = "defender_exclusion"
+    SERVICE = "service"            # Windows service / kernel driver entry
     FIREWALL = "firewall_block"    # not malware: our optional protective rule
 
 
@@ -51,10 +52,24 @@ class ScanReport:
     findings: list[Finding]
     is_admin: bool
     errors: list[str] = field(default_factory=list)   # non-fatal problems while scanning
+    # Why the scan could not check everything (not admin, a step failed, a
+    # folder was too big...). Empty = the scan finished every check.
+    incomplete: list[str] = field(default_factory=list)
 
     @property
     def infected(self) -> bool:
         return any(f.severity in (Severity.CRITICAL, Severity.HIGH) for f in self.findings)
+
+    @property
+    def complete(self) -> bool:
+        return not self.incomplete
+
+    @property
+    def download_only(self) -> bool:
+        """Only the download / unpacked client was found, nothing it installed."""
+        bad = [f for f in self.findings if f.severity in (Severity.CRITICAL, Severity.HIGH)]
+        # "bundle" marks files of the unpacked download found by the file sweeps.
+        return bool(bad) and all(f.kind == Kind.DOWNLOAD or f.extra.get("bundle") for f in bad)
 
 
 # progress(message, fraction_0_to_1)

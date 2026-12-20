@@ -27,6 +27,31 @@ KNOWN_HASHES = {
     "87626a126256bdfd04f9fe5ae1e3dfdd25ef12d7cf752dbf3db5069022cb0a11": "Matcha map.exe (second build, needs admin)",
 }
 
+# Byte sizes of known files (same order as above, where known). Used to hash
+# only same-size files when sweeping big folders (Documents, other drives...).
+KNOWN_SIZES = {
+    7496704: "loader.exe",                      # first build
+    116496287: "loader.zip",                    # second build
+    14841344: "loader.exe",
+    54162432: "app.exe",
+    53396480: "app.exe",                        # usermode\\app.exe
+    12617216: "map.exe",
+}
+
+# Second build: every file is re-packed with a VMProtect-style protector, so its
+# SHA-256 can change per download. Import fingerprints (pe.pe_info()["imphash"])
+# of the known files. A file is only treated as Matcha when it is ALSO packed
+# the same way (pe.protector_like) and not validly signed.
+KNOWN_IMPORT_FINGERPRINTS = {
+    "db06c467dce77a6c99fdd8865db066bf": "Matcha loader.exe (second build, re-packed copy)",
+    "d74936154e42598b5df7366d09a38d99": "Matcha app.exe (second build, re-packed copy)",
+    "6a45b0d1ff89b82dde02e7a56603d1fe": "Matcha map.exe (second build, re-packed copy)",
+}
+
+# How the second build is laid out after unzipping (relative to its folder).
+# Used only next to a file that is already proven to be Matcha.
+BUNDLE_LAYOUT = ["loader.exe", "app.exe", "map.exe", "usermode\\app.exe"]
+
 # ------------------------------------------------------------ locations ---
 # Paths are relative to a user's %LOCALAPPDATA% (C:\Users\<name>\AppData\Local).
 # The REAL Microsoft Edge WebView2 lives in "C:\Program Files (x86)\Microsoft\EdgeWebView"

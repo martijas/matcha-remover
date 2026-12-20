@@ -166,9 +166,9 @@ def fake(tmp_path, monkeypatch):
 
     real_delete = engine._delete_path
 
-    def delete_path(path):
+    def delete_path(path, proven_file=False):
         f.calls.append(("file", str(path)))
-        return real_delete(path)
+        return real_delete(path, proven_file)
 
     m(engine, "_suspend_process", lambda pid, ct: (True, ""))
     m(engine, "_kill_process_tree", kill)
@@ -227,7 +227,8 @@ def test_scan_finds_second_build_nested_in_downloads(fake, monkeypatch):
     with zipfile.ZipFile(other_zip, "w") as zf:
         zf.writestr("a.exe", b"MZ nothing")
 
-    found = targets(engine.scan(), Kind.DOWNLOAD)
+    report = engine.scan()
+    found = targets(report, Kind.DOWNLOAD) | targets(report, Kind.FILE)
     assert {nc(app), nc(user_app), nc(z)} <= found
     assert nc(harmless) not in found and nc(other_zip) not in found
 

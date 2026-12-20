@@ -69,6 +69,7 @@ PLAIN_KIND_TEXT = {
     Kind.EXODUS: "Your Exodus wallet app was changed so it can steal your crypto.",
     Kind.DEFENDER_EXCLUSION: "Matcha told Windows Security to stop checking it.",
     Kind.FIREWALL: "A safety rule that blocks Matcha's servers.",
+    Kind.SERVICE: "A Windows service or driver that starts Matcha.",
 }
 
 SEVERITY_ORDER = {Severity.CRITICAL: 0, Severity.HIGH: 1, Severity.INFO: 2}
@@ -394,8 +395,41 @@ class App:
         assert report is not None
         if report.infected:
             self._show_infected(report)
+        elif not report.complete:
+            self._show_incomplete(report)
         else:
             self._show_clean(report)
+
+    def _show_incomplete(self, report: ScanReport) -> None:
+        """Nothing found, but the scan could not check everything: never say "clean"."""
+        self._clear()
+        self._banner("Scan not finished",
+                     "Nothing was found in the places we could check, but some places could not be "
+                     "checked. This does NOT mean your PC is clean.", ORANGE)
+        bar = self._button_bar()
+        body = self._body(scroll=True)
+        if not report.is_admin:
+            self._admin_warning(body, "Run Matcha Remover as administrator. Without it, hidden programs, "
+                                      "services and Windows Security settings can't be checked.")
+        WrapLabel(body, text="What couldn't be checked", style="Head.TLabel").pack(fill="x", pady=(0, 4))
+        self._bullets(body, report.incomplete)
+        self._info_findings(body, report)
+        WrapLabel(body, text="Fix the problem above and scan again. If you ran “Matcha External”, "
+                             "protect your accounts now anyway.").pack(fill="x", pady=(12, 0))
+        self._big_button(body, "Protect your accounts", self.show_protect, BLUE, BLUE_DARK).pack(pady=20)
+        ttk.Button(bar, text="Close", command=self._on_close).pack(side="right")
+        ttk.Button(bar, text="Save report", command=self.save_report).pack(side="right", padx=8)
+        ttk.Button(bar, text="Scan again", command=self.start_scan).pack(side="left")
+
+    def _info_findings(self, parent: tk.Misc, report: ScanReport) -> None:
+        """Things that are not proof of Matcha but worth a look (unticked by default)."""
+        info = [f for f in report.findings if f.severity == Severity.INFO]
+        if not info:
+            return
+        WrapLabel(parent, text="Worth checking", style="Head.TLabel").pack(fill="x", pady=(14, 4))
+        for f in info:
+            WrapLabel(parent, text=f.title, style="Bold.TLabel").pack(fill="x")
+            WrapLabel(parent, text=f.detail, style="Muted.TLabel").pack(fill="x", pady=(0, 6))
 
     def _show_clean(self, report: ScanReport) -> None:
         self._clear()
@@ -410,6 +444,7 @@ class App:
             self._warning(body, "Some checks couldn't finish. Save the report to see which ones.")
 
         WrapLabel(body, text="Good news! Your PC looks clean.", style="Head.TLabel").pack(fill="x", pady=(0, 8))
+        self._info_findings(body, report)
         WrapLabel(body, text="But if you ever ran \u201cMatcha External\u201d (or another free cheat), your "
                              "logins could already have been stolen before it was removed. Please read the "
                              "tips on how to protect your accounts.").pack(fill="x")
@@ -444,7 +479,11 @@ class App:
         if not report.is_admin:
             self._admin_warning(top, "Matcha Remover is not running as administrator, so some things may "
                                      "not be removed. Restart it as administrator first.")
-        if report.errors:
+        if report.download_only:
+            self._warning(top, "We found the Matcha download, but none of the parts it installs. If you "
+                               "ran it, some parts may be hidden in ways we can't detect yet: protect your "
+                               "accounts and consider reinstalling Windows after removing it.")
+        if report.errors or not report.complete:
             WrapLabel(top, text="Note: some checks couldn't finish. The report has the details.",
                       style="Muted.TLabel").pack(fill="x")
 
@@ -538,8 +577,12 @@ class App:
         reboot = any(r.needs_reboot for r in results)
         crashed = self.results is None
 
+        download_only = bool(self.report and self.report.download_only)
         if crashed or failed:
             self._banner("Almost done", "Matcha Remover couldn't clean everything. See below.", ORANGE)
+        elif download_only:
+            self._banner("Download removed",
+                         "Your PC may still be infected if you ran it. Please read below.", ORANGE)
         else:
             self._banner("\u2714  Matcha has been removed", "Nice work. One more important step is left.", GREEN)
 
@@ -552,6 +595,12 @@ class App:
         if reboot:
             self._warning(body, "Restart your PC to finish. Some parts of Matcha can only be removed "
                                 "while Windows starts up. You can restart after the next screen.")
+        if download_only and not crashed:
+            WrapLabel(body, text="We removed the Matcha files we found, but none of the programs it installs "
+                                 "were found. Newer Matcha builds can load a hidden driver (map.exe), which "
+                                 "nothing can fully check from inside Windows. If you ran it: protect your "
+                                 "accounts from another device, and reinstall Windows to be sure.",
+                      ).pack(fill="x", pady=(0, 10))
         if crashed:
             WrapLabel(body, text="The removal stopped because of an error. Restart your PC and run Matcha "
                                  "Remover again. If it keeps happening, save the report and ask an adult "
