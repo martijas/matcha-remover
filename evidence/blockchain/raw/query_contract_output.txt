@@ -1,0 +1,46 @@
+RPC: https://mainnet.base.org
+Contract: 0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b
+
+latest block: 72782388
+runtime bytecode: 1792 bytes
+selector 5e280f11 present in bytecode (endpoint()): True
+selector aed8e967 present in bytecode (getEndpoint()): True
+selector 7cc96380 present in bytecode (revision()): True
+selector 8da5cb5b present in bytecode (owner()): True
+selector bc856b98 present in bytecode (setEndpoint(string)): True
+selector f2fde38b present in bytecode (transferOwnership(address)): True
+
+-- current state (eth_call / eth_getStorageAt at latest) --
+endpoint()     = '7f45021b56574f5a720a430b587d5b07'  -> decoded (hex, XOR with loader key 'Mk7#xbytC2v1k'): '2.58.56.185:3000'  matches known C2: True
+getEndpoint()  = '7f45021b56574f5a720a430b587d5b07'  -> decoded (hex, XOR with loader key 'Mk7#xbytC2v1k'): '2.58.56.185:3000'  matches known C2: True
+revision()     = 2
+owner()        = 0x1f8f858933c39dc1557af92c11c860b31c6279ca
+storage slot 0: 0x0000000000000000000000001f8f858933c39dc1557af92c11c860b31c6279ca
+storage slot 1: 0x0000000000000000000000000000000000000000000000000000000000000041
+storage slot 2: 0x0000000000000000000000000000000000000000000000000000000000000002
+storage slot 3: 0x0000000000000000000000000000000000000000000000000000000000000000
+owner 0x1f8f858933c39dc1557af92c11c860b31c6279ca has sent 2 transaction(s) in total
+
+-- known transactions --
+0x9a7f85078d213ae746b8ae9737247c01034c5056df59edc00396c9e8bd1bbee9
+  block 54267967 (2026-11-07 09:32:49 UTC) from 0x2cff890f0378a11913b6129b2e97417a2c302680 to 0x1f8f858933c39dc1557af92c11c860b31c6279ca value 1771827224863426 wei status 0x1
+0xb6dba1044f5336dc88120effcfc5a8570aa6bdeaf7a3f97bc121979c9e3236e3
+  block 54268823 (2026-11-07 09:35:40 UTC) from 0x1f8f858933c39dc1557af92c11c860b31c6279ca to None value 0 wei status 0x1 created 0xcf85aee0a9d2b98dbac529a2b25b1d102b20466b
+  event EndpointUpdated(endpoint='2.58.56.185:3000', revision=1, by=0x1f8f858933c39dc1557af92c11c860b31c6279ca) -> decoded ('2.58.56.185:3000', 'plaintext')
+0x5038f6dd572d368ab48e43875d33a4d5ef7bb39eb1c58e0ca4067284e363f2bf
+  block 54270090 (2026-11-07 09:39:53 UTC) from 0x1f8f858933c39dc1557af92c11c860b31c6279ca to 0xcf85aee0a9d2b98dbac529a2b25b1d102b20466b value 0 wei status 0x1
+  calldata setEndpoint('7f45021b56574f5a720a430b587d5b07') -> ('2.58.56.185:3000', "hex, XOR with loader key 'Mk7#xbytC2v1k'")
+  event EndpointUpdated(endpoint='7f45021b56574f5a720a430b587d5b07', revision=2, by=0x1f8f858933c39dc1557af92c11c860b31c6279ca) -> decoded ('2.58.56.185:3000', "hex, XOR with loader key 'Mk7#xbytC2v1k'")
+
+-- history by binary search over archive state --
+code first present at block 54268823 (2026-11-07 09:35:40 UTC)
+revision() reached 1 at block 54268823 (2026-11-07 09:35:40 UTC)
+  endpoint() at block 54268823: '2.58.56.185:3000' -> ('2.58.56.185:3000', 'plaintext')
+revision() reached 2 at block 54270090 (2026-11-07 09:39:53 UTC)
+  endpoint() at block 54270090: '7f45021b56574f5a720a430b587d5b07' -> ('2.58.56.185:3000', "hex, XOR with loader key 'Mk7#xbytC2v1k'")
+revision() now: 2 (no further updates if 2)
+owner nonce reached 1 at block 54268823
+owner nonce reached 2 at block 54270090
+owner first held ETH at block 54267967 (2026-11-07 09:32:49 UTC)
+
+saved 26 raw request/response files to raw/

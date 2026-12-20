@@ -1,0 +1,36 @@
+{
+ "rpc_url": "https://mainnet.base.org",
+ "queried_utc": "2026-12-20T06:07:39+00:00",
+ "request": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "eth_getTransactionByHash",
+  "params": [
+   "0x5038f6dd572d368ab48e43875d33a4d5ef7bb39eb1c58e0ca4067284e363f2bf"
+  ]
+ },
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "type": "0x0",
+   "chainId": "0x2105",
+   "nonce": "0x1",
+   "gasPrice": "0x5b8d80",
+   "gas": "0xed9f",
+   "to": "0xcf85aee0a9d2b98dbac529a2b25b1d102b20466b",
+   "value": "0x0",
+   "input": "0xbc856b98000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000203766343530323162353635373466356137323061343330623538376435623037",
+   "r": "0xa15e29d0e76231e21d5018c00670f0334944986589d28599b0087007c6e4a04f",
+   "s": "0x38f676154a37178c70c0234e26c25076e430a84ceba8a288d3577c5db19d8fbb",
+   "v": "0x422d",
+   "hash": "0x5038f6dd572d368ab48e43875d33a4d5ef7bb39eb1c58e0ca4067284e363f2bf",
+   "blockHash": "0x846b1d7b35e25be10aa9f36728a62c53c0f7e4c17986e0c568b8bcf0fe81f2e2",
+   "blockNumber": "0x33c188a",
+   "transactionIndex": "0xd",
+   "blockTimestamp": "0x6aeef1e9",
+   "blockTimestampMs": "0x1a1b560f880",
+   "from": "0x1f8f858933c39dc1557af92c11c860b31c6279ca"
+  }
+ }
+}

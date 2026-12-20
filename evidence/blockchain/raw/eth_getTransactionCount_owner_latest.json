@@ -1,0 +1,18 @@
+{
+ "rpc_url": "https://mainnet.base.org",
+ "queried_utc": "2026-12-20T06:07:36+00:00",
+ "request": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "eth_getTransactionCount",
+  "params": [
+   "0x1f8f858933c39dc1557af92c11c860b31c6279ca",
+   "latest"
+  ]
+ },
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x2"
+ }
+}

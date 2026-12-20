@@ -135,7 +135,7 @@ The malware **encrypts all its important text**. Each string is stored as 64-bit
 | `0x17f138` | `https://ipwho.is` (looks up your IP address and location) |
 | `0x1a6129` | `computerId`, `username` (identifies the victim to the C2) |
 
-> **Blockchain backup C2 (EtherHiding):** the contract address, Base RPC URLs, `jsonrpc`/`result` handling and the `.c2_registry` cache all sit in the C2-connection code. The most likely reading: if `2.58.56.185` goes down, the malware reads the **current C2 address from that smart contract**. A domain or VPS can be taken down; a blockchain record can't. *(This is an inference from code structure. We did not query the contract.)*
+> **Blockchain backup C2 (EtherHiding):** the contract address, Base RPC URLs, `jsonrpc`/`result` handling and the `.c2_registry` cache all sit in the C2-connection code. The most likely reading: if `2.58.56.185` goes down, the malware reads the **current C2 address from that smart contract**. A domain or VPS can be taken down; a blockchain record can't. *(The fallback role is an inference from code structure. On 2026-12-20 we read the contract on the public chain: it was created on 2026-11-07, updated once, and still stores `2.58.56.185:3000`, XOR-obfuscated with the loader's own string `Mk7#xbytC2v1k`. See [blockchain/BASE-CONTRACT.md](blockchain/BASE-CONTRACT.md).)*
 
 **Remote-control commands the attacker can send** (`replyId` / `requestId` protocol)
 | Command / response | What it lets the attacker do |
@@ -265,6 +265,8 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 | 6 | The `.loader_install` marker and the miner's folder were created **in the same 100-ns tick**, and the miner 3.7 s later. | Forensic timing |
 | 7 | The loader's code contains the **exact fake VCRUNTIME140 error** and the `installer exit after decoy` log line. | Code-level |
 | 8 | The download was Matcha's **official, paid, latest-version** release, not a third-party copy (see *Provenance* at the top). | Purchaser's account |
+| 9 | Public sandboxes (Recorded Future Triage, Hybrid Analysis) ran the **identical** `loader.exe` between 2026-11-20 and 2026-12-17 and recorded the same chain: the GameDVR backdoor, its self-update from `2.58.56.185:3000/latest-version`, the same miner hash, the Notepad injection and miner check-ins to `2.58.56.185:8090/api/miners/submit` ([third-party/CORROBORATION.md](third-party/CORROBORATION.md)). | Independent third parties |
+| 10 | The Base contract named in the loader exists. It was created on 2026-11-07, updated once, and still stores `2.58.56.185:3000` (XOR-obfuscated with the loader's own string `Mk7#xbytC2v1k`) ([blockchain/BASE-CONTRACT.md](blockchain/BASE-CONTRACT.md)). | Public blockchain record |
 
 ---
 
@@ -274,10 +276,16 @@ There are six autostarts plus a "watcher" that restarts the backdoor, so deletin
 
 **Not proven:**
 - *Exactly what* was sent to the attacker. There was no network capture, but assume everything listed in Section 5.3 was taken.
-- That the blockchain lookup was used. It's present in the code; we didn't query the contract.
+- That the loader actually performed the blockchain lookup during this infection (there was no network capture). The contract itself was read on 2026-12-20: it exists and points to the same C2 (see [blockchain/BASE-CONTRACT.md](blockchain/BASE-CONTRACT.md)).
 - *Who* Matcha's developers are by name. The malware shipped in Matcha's official release, but the wallet is redacted in the source data, and the IP and contract don't name a person.
 - Every hidden string. Some are XORed with keys loaded from memory and were only partly recovered (e.g. the second Base RPC host ending in `…tapi.io`).
 - Nothing was executed and no attacker server was contacted during this analysis.
+
+**Independent corroboration (added 2026-12-20).** Full table with links: [third-party/CORROBORATION.md](third-party/CORROBORATION.md).
+- Public sandboxes reproduced the behaviour of this exact `loader.exe` weeks before this infection (see row 9 above). They also show it drops `TokenBroker.exe` (Run value "Windows Token Broker Service") and that port 8090 on the C2 host is the miner's reporting endpoint.
+- After installing the malware, the loader writes and starts `%TEMP%\MSVCRuntime\loader.exe`, which is the second build's `loader.exe` (`3ad44d0b…`). The second-build files (a VMProtect-packed loader, an overlay program and `map.exe`, which loads a kernel driver) were publicly seen from April–May 2026. On their own, sandboxes saw them do no stealing, mining or C2 contact. The most likely reading is that they are the cheat itself, started by the malicious loader. That is an inference.
+- In fairness: one public sandbox copy (2026-12-10) has the identical malicious loader inside an archive under the name `Xeno.exe`, another Roblox executor. Fake "Matcha External" copies spreading other malware also exist. The finding in this report rests on the purchaser's official download, not on those copies.
+- `104.243.43.115` is a long-running public SupportXMR pool node used by many miners, not attacker-owned infrastructure. `2.58.56.185` has no public abuse listing yet.
 
 ---
 
@@ -294,13 +302,15 @@ E2FB7715CBD0EB7F1980F6FF62ED8E33E025C5481F432CF3F2990912ACE69FEF  msedgewebview2
 ```
 ws://2.58.56.185:3000/ws        C2 (WebSocket)
 http://2.58.56.185:3000/        C2 (HTTP / downloads)
-2.58.56.185:8090                seen in TIME_WAIT, same host
+2.58.56.185:8090                miner reporting endpoint (/api/miners/submit)
+http://2.58.56.185:3000/latest-version   agent self-update download
 104.243.43.115:443              Monero pool endpoint (hijacked Notepad)
 pool.supportxmr.com:443         configured XMR pool
 rvn.2miners.com:6060            configured RVN pool (GPU, off)
 https://ipwho.is                victim IP geolocation
 https://mainnet.base.org        Base blockchain RPC (backup C2 lookup)
-0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b   Base smart contract (backup C2)
+0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b   Base smart contract (backup C2; stores 2.58.56.185:3000)
+0x1F8F858933C39DC1557aF92C11c860B31c6279ca   contract deployer / owner
 gofile.io / store10.gofile.io   distribution
 ```
 **Files** (under `%LOCALAPPDATA%`)
@@ -314,6 +324,8 @@ exodus\app-*\resources\app.asar   (patched; contains dvr-config.js)
 ```
 **Persistence**
 ```
+Run value "Windows Token Broker Service" (TokenBroker.exe), seen in public sandboxes
+%TEMP%\MSVCRuntime\loader.exe   (second build, started by the loader)
 Tasks: "Host Process for Windows Tasks", MicrosoftEdgeWebViewUpdate, …Elevated, …Maintenance, WindowsUpdateTask
 HKCU\Software\Microsoft\Windows\CurrentVersion\Run\MicrosoftEdgeWebView
 Mutex: Local\TaskHostWindow

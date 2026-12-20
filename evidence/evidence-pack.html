@@ -38,8 +38,11 @@ command-and-control (C2) server at <b><code>2.58.56.185:3000</code></b>; and
 (2) installed a <b>hidden Monero (XMR) miner</b> (XMRig, disguised as Microsoft Edge WebView) that is injected into
 <code>notepad.exe</code> and mines on <code>pool.supportxmr.com</code>.
 It also stores a backup C2 lookup in a smart contract on the Base blockchain
-(<code>0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b</code>).
-Both components were observed running and connected on the victim PC (section 4).
+(<code>0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b</code>), created 2026-11-07, which still stores the same C2,
+<code>2.58.56.185:3000</code> (XOR-obfuscated with a key from the loader; read-only check in <code>blockchain/BASE-CONTRACT.md</code>).
+Both components were observed running and connected on the victim PC (section 4). Public sandboxes (Recorded Future Triage,
+Hybrid Analysis) ran the identical <code>loader.exe</code> from 2026-11-20 onward and recorded the same backdoor, miner and C2
+(<code>third-party/CORROBORATION.md</code>).
 </div>
 
 <h2>1. Files (SHA-256)</h2>

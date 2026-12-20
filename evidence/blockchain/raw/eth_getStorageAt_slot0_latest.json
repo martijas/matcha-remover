@@ -1,0 +1,19 @@
+{
+ "rpc_url": "https://mainnet.base.org",
+ "queried_utc": "2026-12-20T06:07:35+00:00",
+ "request": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "eth_getStorageAt",
+  "params": [
+   "0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b",
+   "0x0",
+   "latest"
+  ]
+ },
+ "response": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x0000000000000000000000001f8f858933c39dc1557af92c11c860b31c6279ca"
+ }
+}
