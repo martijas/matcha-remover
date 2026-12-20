@@ -210,6 +210,37 @@ def test_scan_finds_malware_files(fake):
     assert agent.title == "Password-stealing program"
 
 
+def test_scan_finds_second_build_nested_in_downloads(fake, monkeypatch):
+    """loader.zip extracted to Downloads\\loader\\loader\\ (incl. usermode\\app.exe), zip not named Matcha."""
+    app_bytes, user_bytes = b"MZ stand-in app.exe", b"MZ stand-in usermode app.exe"
+    monkeypatch.setitem(indicators.KNOWN_HASHES, sha(app_bytes), "Matcha app.exe (test)")
+    monkeypatch.setitem(indicators.KNOWN_HASHES, sha(user_bytes), "Matcha usermode app.exe (test)")
+    dl = fake.users / "kid" / "Downloads"
+    base = dl / "loader" / "loader"
+    app = write(base / "app.exe", app_bytes)
+    user_app = write(base / "usermode" / "app.exe", user_bytes)
+    harmless = write(base / "readme.exe", b"MZ unrelated")
+    z = dl / "loader.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("loader/loader/app.exe", app_bytes)
+    other_zip = dl / "photos.zip"
+    with zipfile.ZipFile(other_zip, "w") as zf:
+        zf.writestr("a.exe", b"MZ nothing")
+
+    found = targets(engine.scan(), Kind.DOWNLOAD)
+    assert {nc(app), nc(user_app), nc(z)} <= found
+    assert nc(harmless) not in found and nc(other_zip) not in found
+
+
+def test_real_second_build_hashes_are_known():
+    for h in ("3ad44d0b739b43078efc8a7f794e58a4a27a54cb59b2bdd825fb831e9b40940b",
+              "fc35ece35f81b712ad18f2f7580b5d80c3800e39791e0daa82b55feef9950abf",
+              "41e42d138a63848cb421892c770a3842cfca4e3e44a7bb4701e10aadfe1e3520",
+              "87626a126256bdfd04f9fe5ae1e3dfdd25ef12d7cf752dbf3db5069022cb0a11",
+              "2fb299f6d50146d09d403045481e5244668b18fee6f13f477a817bcad33c9aae"):
+        assert h in indicators.KNOWN_HASHES
+
+
 def test_scan_ignores_legit_lookalikes(fake):
     report = engine.scan()
     everything = {os.path.normcase(x.target) for x in report.findings}

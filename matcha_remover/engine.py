@@ -100,7 +100,8 @@ MAX_HASH_BYTES = 100 * 1024 * 1024       # never hash files bigger than this
 MAX_ASAR_BYTES = 1024 * 1024 * 1024      # Exodus app.asar marker search limit
 MAX_WALK_DEPTH = 8                       # how deep we walk %LOCALAPPDATA%\Microsoft
 MAX_WALK_FILES = 50_000                  # safety stop for huge folders
-DOWNLOAD_DEPTH = 2                       # Downloads\<folder>\loader.exe
+DOWNLOAD_DEPTH = 4                       # Downloads\loader\loader\usermode\app.exe
+MAX_ZIP_SCAN_BYTES = 512 * 1024 * 1024   # look inside zips in Downloads / Desktop up to this size
 
 CREATE_NO_WINDOW = 0x08000000            # no console window flashes in the GUI exe
 FILE_ATTRIBUTE_NORMAL = 0x80
@@ -744,7 +745,8 @@ def _scan_downloads(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Finding]:
             why = None
             if desc:
                 why = f"SHA-256 matches a known Matcha file: {desc}"
-            elif ext == ".zip" and "matcha" in name:
+            elif ext == ".zip" and _size(f) <= MAX_ZIP_SCAN_BYTES:
+                # Any zip, not just "Matcha*.zip": builds ship as e.g. "loader.zip".
                 why = _zip_contains_known(f)
             if why:
                 seen.add(_cf(f))
@@ -754,6 +756,13 @@ def _scan_downloads(ctx: _Ctx, prof: Profile, seen: set[str]) -> list[Finding]:
                     detail=f"{f}\nWhy: {why}" + (f"\nSHA-256: {sha}" if sha else ""),
                     target=f, extra={"user": prof.name, "sha256": sha}))
     return out
+
+
+def _size(path: str) -> int:
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 1 << 62
 
 
 def _zip_contains_known(path: str) -> Optional[str]:

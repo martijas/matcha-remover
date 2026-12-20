@@ -19,6 +19,12 @@ KNOWN_HASHES = {
     "ec53baa8000c1867c5f567c286a550a2833f6aeccd41f9cb98650d72eba049d7": "Matcha External.zip (download that contains loader.exe)",
     "a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9": "GameDVR.exe (stealer / remote-control agent)",
     "e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef": "msedgewebview2.exe (fake WebView, XMRig crypto miner)",
+    # Second build, shipped as loader.zip -> loader\loader\ (all four files heavily packed).
+    "2fb299f6d50146d09d403045481e5244668b18fee6f13f477a817bcad33c9aae": "Matcha loader.zip (second build: loader.exe, app.exe, map.exe, usermode\\app.exe)",
+    "3ad44d0b739b43078efc8a7f794e58a4a27a54cb59b2bdd825fb831e9b40940b": "Matcha loader.exe (second build)",
+    "fc35ece35f81b712ad18f2f7580b5d80c3800e39791e0daa82b55feef9950abf": "Matcha app.exe (second build)",
+    "41e42d138a63848cb421892c770a3842cfca4e3e44a7bb4701e10aadfe1e3520": "Matcha usermode\\app.exe (second build)",
+    "87626a126256bdfd04f9fe5ae1e3dfdd25ef12d7cf752dbf3db5069022cb0a11": "Matcha map.exe (second build, needs admin)",
 }
 
 # ------------------------------------------------------------ locations ---
