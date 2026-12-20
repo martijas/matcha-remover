@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# PyInstaller (the .spec file IS tracked)
+build/
+dist/
+
+# Reports the tool writes
+MatchaRemover-report-*.txt
+
+# Never commit malware samples
+*.exe
+*.zip
+*.rar
+*.7z
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

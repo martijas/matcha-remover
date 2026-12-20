@@ -1,0 +1,233 @@
+# Matcha Remover
+
+**A free, open-source tool that removes the "Matcha External" malware from Windows PCs.**
+
+No command line. Download it, double-click it, press **Scan my PC**, then **Remove everything**.
+
+---
+
+## What is Matcha?
+
+"Matcha External" pretends to be a free Roblox cheat (an "external"). It is
+actually malware. When you run its `loader.exe`, it secretly installs **two** things:
+
+1. **A password stealer with remote control.** It steals your Roblox login,
+   your Discord login, passwords and cards saved in your browser, and crypto
+   wallets. The attacker can also see your screen and run commands on your PC.
+2. **A hidden crypto miner.** It uses your PC to make money for the attacker,
+   which makes your PC slow, hot and loud. It hides inside Notepad so Task
+   Manager just says "Notepad".
+
+## Am I infected?
+
+You might be if **you ran "Matcha External"** or a `loader.exe` from it, and:
+
+- **Notepad is using a lot of CPU** in Task Manager (often 30% or more), even
+  though you didn't open Notepad. Real Notepad uses almost nothing.
+- Your PC got **slow, hot or loud** for no reason, even when you're not playing.
+- There is a hidden file called **`msedgewebview2.exe`** inside
+  `AppData\Local\Microsoft\EdgeWebView\Application\133.0.3065.92\`.
+  (The *real* Microsoft Edge WebView lives in `C:\Program Files (x86)`, not in AppData.)
+- There is a file called **`GameDVR.exe`** inside `AppData\Local\Microsoft\GameDVR\`.
+- Your Roblox or Discord account suddenly logged out, traded items, or sent
+  messages you didn't send.
+
+Not sure? Just run Matcha Remover. The scan only **looks**; it doesn't delete
+anything until you click Remove.
+
+## How to use it
+
+1. Go to the [**Releases**](https://github.com/martijas/matcha-remover/releases)
+   page and download **`MatchaRemover.exe`**. Only download it from there.
+2. **Double-click** `MatchaRemover.exe`.
+3. Windows asks *"Do you want to allow this app to make changes?"* Click **Yes**.
+   (It needs admin rights to remove the hidden parts of Matcha.)
+4. Click **Scan my PC** and wait about a minute.
+5. If Matcha is found, click **Remove everything**.
+6. **Restart your PC** if the tool asks you to.
+7. **Protect your accounts** (very important, see below).
+
+### "Windows protected your PC"?
+
+Windows might show a blue box that says **"Windows protected your PC"**
+(this is called SmartScreen). Click **More info**, then **Run anyway**.
+
+**Why does this happen?** Windows shows this for programs that don't have a
+paid "code signing" certificate and haven't been downloaded by many people
+yet. Matcha Remover is a free, volunteer, open-source project, so it isn't
+signed. Everything it does is in this repository for anyone to read, and the
+`.exe` is built automatically by GitHub from that code (see
+[`.github/workflows/build.yml`](.github/workflows/build.yml)).
+
+To be extra sure your download is the real one, check its fingerprint:
+
+### Check the SHA-256 (optional, for the careful)
+
+Each release has a `SHA256SUMS.txt` file. In the folder where you downloaded
+the exe, open PowerShell and run:
+
+```powershell
+Get-FileHash .\MatchaRemover.exe -Algorithm SHA256
+```
+
+The long code it shows must match the one in `SHA256SUMS.txt` (upper/lower
+case doesn't matter). If it doesn't match, **don't run it**; download it again
+from the Releases page.
+
+## After removing: protect your accounts
+
+**Removing Matcha does not un-steal anything.** Whatever it took before you
+removed it is already with the attacker. Do these steps **on a different
+device** (your phone or a family member's computer), starting today:
+
+1. **Email:** change your email password first, then turn on 2-step verification (2FA).
+2. **Roblox:** Settings → Security → **"Log out of all other sessions"**, then change your password.
+3. **Discord:** change your password (this kills the stolen login token), then
+   User Settings → Devices → log out of all other devices.
+4. **Browser passwords:** change every password you had saved in your browser.
+5. **Credit cards:** if a card was saved in your browser, **tell a parent**
+   so they can block it. You won't be in trouble for telling.
+6. **Crypto:** make a **new** wallet on a clean device and move everything to it.
+7. **Riot Games (Valorant / League):** change your password.
+
+**For 100% safety, reinstall Windows.** Matcha's remote-control part could run
+*any* command the attacker wanted. Matcha Remover removes everything we know
+about, but nobody can promise nothing else was added. Back up your files
+(photos, schoolwork, not programs) and reinstall Windows; ask an adult to help.
+
+---
+
+## For parents, techs and the curious
+
+### What the tool changes
+
+Only things that belong to Matcha, and only after you click **Remove**. The
+engine follows a strict rule: **nothing is removed by name alone**. A file must
+be in a known Matcha location, and a task / startup entry must point at one,
+before it is touched (generic names like `WindowsUpdateTask` are also used by
+real software).
+
+| What | Action |
+|---|---|
+| Running Matcha programs (`GameDVR.exe`, the fake `msedgewebview2.exe`, ...) | Stopped |
+| `notepad.exe` / `RuntimeBroker.exe` with the miner injected | Stopped **only** if connected to a Matcha server/pool IP or started from the fake WebView folder. Never by name alone. |
+| Scheduled tasks `MicrosoftEdgeWebViewUpdate`, `...Elevated`, `...Maintenance`, `WindowsUpdateTask`, `Host Process for Windows Tasks` | Deleted, **only** if their action points at a Matcha location or a known-bad file |
+| `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` values `MicrosoftEdgeWebView`, `Host Process for Windows Tasks` | Deleted, same rule |
+| `%LOCALAPPDATA%\Microsoft\GameDVR\` | Folder deleted (agent, logs, state files) |
+| `%LOCALAPPDATA%\Microsoft\EdgeWebView\Application\133.0.3065.92\` | Folder deleted (miner). Its parent folders are removed only if empty. |
+| Matcha file names in `%LOCALAPPDATA%\Microsoft\...` and `%LOCALAPPDATA%\Temp` | Deleted (names listed in `indicators.py`) |
+| `Matcha External.zip` / `loader.exe` in Downloads or Desktop | Deleted when the SHA-256 matches |
+| Exodus wallet app (`%LOCALAPPDATA%\exodus\app-*\resources\app.asar`) patched by Matcha | Infected `app.asar` is renamed to `app.asar.matcha-infected` (wallet data is not touched), so the trojaned Exodus can't run. Reinstall Exodus from its official site. Your funds should still be moved to a new wallet. |
+| Windows Defender exclusions added for Matcha's folders | Removed |
+| Windows Firewall | **Optional** (checkbox, on by default): adds one outbound block rule named `Matcha Remover - block Matcha servers` for the IPs below |
+| Report | Written to your Desktop only when you click **Save report** |
+
+Files that are locked are scheduled for deletion at the next restart; that's
+why the tool may ask you to restart.
+
+To remove the firewall rule later (admin PowerShell):
+
+```powershell
+netsh advfirewall firewall delete rule name="Matcha Remover - block Matcha servers"
+```
+
+### What it will never touch
+
+- The **real** Microsoft Edge WebView2 in `C:\Program Files (x86)\Microsoft\EdgeWebView`
+- Anything in `C:\Windows` / `System32`, including the real Notepad
+- Roblox, Discord, your games, your browsers, or your saved passwords
+  (it doesn't delete them, and it doesn't read or send them)
+- Your documents, pictures and other personal files
+- The internet: Matcha Remover never connects anywhere and has no telemetry
+
+### Building from source
+
+PyInstaller can't cross-compile, so build on Windows with Python 3.12:
+
+```powershell
+git clone https://github.com/martijas/matcha-remover
+cd matcha-remover
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt pyinstaller pytest pillow
+python -m pytest
+pyinstaller matcha_remover.spec --noconfirm --clean
+# -> dist\MatchaRemover.exe
+```
+
+Run the window from source without building: `python -m matcha_remover`
+(open the terminal as administrator for a full scan).
+
+The spec builds a single-file, windowed exe that requests admin via UAC,
+embeds honest version info (`CompanyName: Matcha Remover contributors`,
+never Microsoft), draws its icon with Pillow at build time, and disables UPX
+(UPX causes antivirus false positives). Official releases are built by
+[GitHub Actions](.github/workflows/build.yml) on `windows-latest`, which also
+runs the tests and publishes `SHA256SUMS.txt`.
+
+### Technical indicators
+
+All values live in [`matcha_remover/indicators.py`](matcha_remover/indicators.py).
+
+**SHA-256 hashes**
+
+| SHA-256 | File |
+|---|---|
+| `208ac4fa617877d45ac7fefb6c50de269f9fa3b463023274ec28acd58bf15596` | `loader.exe`: Matcha dropper + stealer agent |
+| `ec53baa8000c1867c5f567c286a550a2833f6aeccd41f9cb98650d72eba049d7` | `Matcha External.zip`: the download containing `loader.exe` |
+| `a3daa065e9bf9b24d89a4bcf6d56b128c9e0b7f64f03edd3b5216d85b573fcb9` | `GameDVR.exe`: stealer / remote-control agent |
+| `e2fb7715cbd0eb7f1980f6ff62ed8e33e025c5481f432cf3f2990912ace69fef` | `msedgewebview2.exe`: fake WebView wrapping the XMRig miner |
+
+**Paths** (relative to `%LOCALAPPDATA%`)
+
+| Path | Purpose |
+|---|---|
+| `Microsoft\GameDVR\` | Agent folder: `GameDVR.exe`, `.bootstrap.log`, `.loader_install`, `.cards_clk`, `.c2_registry`, `ap.log`, `dvr-config.js` |
+| `Microsoft\EdgeWebView\Application\133.0.3065.92\` | Miner folder: hidden, unsigned `msedgewebview2.exe` + `manifest.json` |
+| `Microsoft\`, `Microsoft\WindowsApps\`, `Temp\` | Other drop names: `GameDVR.upd.exe`, `TokenBroker.exe`, `taskhostw.exe`, `taskhostw.upd.exe`, `wuauclt.exe`, `XMUpd.exe` (+ `.part` variants) |
+| `exodus\app-*\resources\app.asar` | Exodus wallet patched by Matcha (contains `dvr-config.js`) |
+
+The loader and agent carry fake version info (`OriginalFilename: taskhostw.exe`,
+`FileDescription: Host Process for Windows Tasks`) while living outside System32
+and being unsigned. The agent holds the mutex `Local\TaskHostWindow`.
+
+**Persistence**
+
+| Type | Name | Starts |
+|---|---|---|
+| Scheduled task | `MicrosoftEdgeWebViewUpdate` | miner, at logon |
+| Scheduled task | `MicrosoftEdgeWebViewUpdateElevated` | miner, highest privileges |
+| Scheduled task | `MicrosoftEdgeWebViewUpdateMaintenance` | miner, every 2 hours |
+| Scheduled task | `WindowsUpdateTask` | miner, highest privileges |
+| Scheduled task | `Host Process for Windows Tasks` | `GameDVR.exe` agent, highest privileges |
+| HKCU Run value | `MicrosoftEdgeWebView` | miner |
+| HKCU Run value | `Host Process for Windows Tasks` | Matcha (same name as the agent task) |
+
+**Network**
+
+| Indicator | Role |
+|---|---|
+| `2.58.56.185` (`ws://2.58.56.185:3000/ws`) | Command-and-control server for the agent |
+| `104.243.43.115:443` | Monero mining pool endpoint the hijacked Notepad connected to |
+| `pool.supportxmr.com` | Configured Monero (XMR) pool |
+| `rvn.2miners.com` | Configured Ravencoin (RVN) GPU pool |
+| `0xCF85AeE0A9D2b98DBAC529A2b25b1d102b20466b` (Base blockchain) | Smart contract used as a backup C2 address lookup. It can't be blocked by IP. |
+
+**Hollowing targets:** the miner injects itself into `notepad.exe` or
+`RuntimeBroker.exe`.
+
+### The investigation
+
+For how every indicator was found, the timeline and the evidence, see the
+investigation report (`REPORT.md`, one folder above this repository in the
+original evidence bundle).
+
+### Disclaimer
+
+Matcha Remover is provided as-is, without warranty. It removes the Matcha
+variants we know about. It is not a full antivirus; keep Windows Security
+turned on. If in doubt, reinstall Windows.
+
+## License
+
+[MIT](LICENSE) © 2026 Matcha Remover contributors
