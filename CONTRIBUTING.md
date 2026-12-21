@@ -1,6 +1,6 @@
 # Contributing to Matcha Remover
 
-Thanks for helping! A few rules keep this tool safe for the kids who use it.
+Thanks for helping! A few rules keep this tool safe for the people who use it.
 
 ## Ground rules
 
@@ -9,7 +9,7 @@ Thanks for helping! A few rules keep this tool safe for the kids who use it.
    Run value has to point at one (see the header of `matcha_remover/indicators.py`).
    A false positive that deletes a real program is worse than a missed file.
 2. **Plain language.** Anything shown in the main window must be understandable
-   by a 10-year-old. Technical details belong behind "Advanced: show details"
+   by a kid who tried cheats and now is worried that he has a virus.. Technical details belong behind "Advanced: show details"
    or in the saved report.
 3. **No new runtime dependencies** unless there is no other way. The GUI is
    plain Tkinter on purpose.
